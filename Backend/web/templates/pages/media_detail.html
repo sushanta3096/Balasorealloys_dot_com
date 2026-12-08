@@ -1,0 +1,16 @@
+{% load static cms_tags %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ item.title }}</title>
+<link rel="stylesheet" href="{% static 'css/style_main.css' %}"></head>
+<body>
+<div id="details">
+  <div class="details_closer">
+    <span class="title">{{ item.title }}</span>
+    <span class="close"><a href="#" onclick="return parent.parent.GB_hide()"><img src="{% static 'images/popclose.png' %}" alt="Close"></a></span>
+    <div class="clr"></div>
+  </div>
+  <div class="pop_details">
+    {% if item.date %}<div class="date">{{ item.date|ordinal_date }}</div>{% endif %}
+    {{ item.content|safe }}
+  </div>
+</div>
+</body></html>

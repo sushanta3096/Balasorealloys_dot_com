@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Search | Balasore Alloys Limited{% endblock %}
+{% block banner %}{% endblock %}
+{% block breadcrumb %}<li>Search</li>{% endblock %}
+{% block content %}
+<h2 class="page_title">Search</h2>
+<form method="get" action="{% url 'cms:search' %}" class="site-search">
+  <input type="text" name="query" value="{{ query }}" class="input_text" aria-label="Search" required minlength="2">
+  <input type="submit" value="Search" class="submit">
+</form>
+{% if query %}
+  <p>{{ total }} result{{ total|pluralize }} for <strong>{{ query }}</strong></p>
+  <ol class="search-results" start="{{ page_obj.start_index }}">
+  {% for r in page_obj %}<li><a href="{{ r.url }}"><strong>{{ r.title }}</strong></a><br><span>{{ r.snippet }}</span></li>{% endfor %}
+  </ol>
+  {% if page_obj.paginator.num_pages > 1 %}<div class="pagination pag_top">
+    {% for n in page_obj.paginator.page_range %}{% if n == page_obj.number %}<span class="pagination-selected">{{ n }}</span>{% else %}<a href="?query={{ query|urlencode }}&page={{ n }}">{{ n }}</a>{% endif %}{% endfor %}
+  </div>{% endif %}
+{% endif %}
+{% endblock %}

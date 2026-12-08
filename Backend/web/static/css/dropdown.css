@@ -1,0 +1,36 @@
+
+		#dhtmlgoodies_tree li{
+		list-style-type:none;
+		font-family: arial;
+		font-size:12px;
+		color:#FF0000;
+		font-weight: normal !important;
+		}
+		#dhtmlgoodies_topNodes{
+			margin-left:0px;
+			padding-left:0px;
+		}
+		#dhtmlgoodies_topNodes ul{
+			margin-left:20px !important;
+			padding-left:0px;
+			display:none;
+		}
+		#dhtmlgoodies_tree .tree_link{
+			line-height:25px !important;
+			padding-left:5px !important;
+		}
+		#dhtmlgoodies_tree img{
+			padding-top:0px !important;
+			display:none !important;
+		}
+		#dhtmlgoodies_tree a{
+		    font-family: Arial, Helvetica, sans-serif;
+	        font-size: 12px;
+			color:#666666;
+			text-decoration:none;
+		}
+		.activeNodeLink{
+			background-color: #316AC5;
+			color: #FFFFFF;
+			font-weight:bold;
+		}

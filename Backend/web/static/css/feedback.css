@@ -1,0 +1,264 @@
+/* ============================================================
+   CUSTOMER FEEDBACK FORM — NAVY #143a7b REDESIGN
+   Pure CSS over existing classes. No PHP / name / id changes.
+============================================================ */
+.feedback_page {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #2b313a;
+}
+
+/* Page title */
+.feedback_page .page_title {
+  color: #143a7b;
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 4px solid #143a7b;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+}
+
+/* Intro paragraph callout */
+.feedback_page > form > p:first-of-type,
+.feedback_page form p i {
+  line-height: 1.7;
+}
+.feedback_page form > p:first-child i,
+.feedback_page form p:first-of-type {
+  display: block;
+}
+
+/* ---- General form text inputs / textareas ---- */
+.feedback_page .form-field-style,
+.feedback_page .form-border,
+.feedback_page input[type="text"],
+.feedback_page input[type="number"],
+.feedback_page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #d6dde8;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #2b313a;
+  background: #fdfefe;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.feedback_page .form-field-style:focus,
+.feedback_page .form-border:focus,
+.feedback_page input:focus,
+.feedback_page textarea:focus {
+  outline: none;
+  border-color: #143a7b;
+  box-shadow: 0 0 0 3px rgba(20,58,123,0.12);
+  background: #ffffff;
+}
+
+/* number inputs in the rating grids: keep them compact + centered */
+.feedback_page table input[type="number"] {
+  text-align: center;
+  padding: 8px 4px;
+}
+
+/* ---- Top respondent details table (.table1) ---- */
+.feedback_page .table1 {
+  background: #f7f9fc;
+  border: 1px solid #e4e8ef;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(20,58,123,0.08);
+}
+.feedback_page .table1 td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+.feedback_page .table1 tr td:first-child {
+  font-weight: 600;
+  color: #143a7b;
+  width: 250px;
+}
+.feedback_page .table1 tr:not(:last-child) td {
+  border-bottom: 1px solid #e9edf3;
+}
+
+/* ---- Scoring legend tables (.hl1 / .hl2) ---- */
+.feedback_page .hl1,
+.feedback_page .hl2 {
+  background: #ffffff;
+  border: 1px solid #e4e8ef;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(20,58,123,0.08);
+  margin-bottom: 8px;
+}
+.feedback_page .hl1 td,
+.feedback_page .hl2 td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #eef1f6;
+}
+.feedback_page .hl1 tr:first-child td,
+.feedback_page .hl2 tr:first-child td {
+  background: linear-gradient(135deg, #143a7b 0%, #0d2650 100%);
+  color: #ffffff;
+}
+.feedback_page .hl1 tr:first-child td strong,
+.feedback_page .hl2 tr:first-child td strong {
+  color: #ffffff;
+}
+.feedback_page .hl1 tr:nth-child(even):not(:first-child),
+.feedback_page .hl2 tr:nth-child(even):not(:first-child) {
+  background: #f7f9fc;
+}
+.feedback_page .hl1 td strong,
+.feedback_page .hl2 td strong {
+  color: #143a7b;
+}
+
+/* ---- The big A–H comparison/scoring tables ---- */
+.feedback_page form > table {
+  border: 1px solid #e4e8ef;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(20,58,123,0.08);
+  margin-bottom: 8px;
+}
+/* header row of each comparison table = navy */
+.feedback_page form > table > tbody > tr:first-child > td {
+  background: linear-gradient(135deg, #143a7b 0%, #0d2650 100%);
+  color: #ffffff;
+  padding: 14px 12px;
+  vertical-align: middle;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.feedback_page form > table > tbody > tr:first-child > td strong {
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+/* the leftmost header cell (section letter) a touch bolder */
+.feedback_page form > table > tbody > tr:first-child > td:first-child strong {
+  font-size: 14px;
+}
+/* body rows */
+.feedback_page form > table > tbody > tr:not(:first-child) > td {
+  padding: 12px;
+  border-bottom: 1px solid #eef1f6;
+  border-right: 1px solid #f1f4f8;
+  vertical-align: top;
+}
+/* zebra striping on data rows */
+.feedback_page form > table > tbody > tr:nth-child(odd):not(:first-child) > td {
+  background: #f7f9fc;
+}
+.feedback_page form > table > tbody > tr:nth-child(even):not(:first-child) > td {
+  background: #ffffff;
+}
+/* first column (the question label) navy + readable */
+.feedback_page form > table > tbody > tr:not(:first-child) > td:first-child {
+  color: #2b313a;
+  font-weight: 500;
+  line-height: 1.5;
+}
+/* comments textareas inside the grids */
+.feedback_page form > table textarea {
+  min-height: 100px;
+}
+
+/* ---- Standalone section prompts (bold <strong> paragraphs) ---- */
+.feedback_page form > p strong {
+  color: #143a7b;
+}
+.feedback_page form > p {
+  line-height: 1.6;
+  margin: 14px 0;
+}
+
+/* ---- Submit / Reset buttons ---- */
+.feedback_page .submit {
+  background: linear-gradient(135deg, #143a7b 0%, #0d2650 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 34px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(20,58,123,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-left: 10px;
+}
+.feedback_page .submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(20,58,123,0.4);
+}
+.feedback_page .reset {
+  background: #ffffff;
+  color: #143a7b;
+  border: 2px solid #143a7b;
+  border-radius: 8px;
+  padding: 11px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.feedback_page .reset:hover {
+  background: #f0f4fa;
+}
+
+/* error / success messages keep contrast */
+.feedback_page .error { color: #c4161c; }
+.feedback_page .success { color: #1e8a3c; }
+/* ---- Submit / Reset buttons ---- */
+.feedback_page .submit,
+.feedback_page input[type="submit"] {
+  background: linear-gradient(135deg, #143a7b 0%, #0d2650 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 13px 36px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  line-height: normal !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(20,58,123,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-left: 10px;
+  display: inline-block;
+  vertical-align: middle;
+  width: auto !important;
+}
+.feedback_page .submit:hover,
+.feedback_page input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(20,58,123,0.4);
+}
+.feedback_page .reset,
+.feedback_page input[type="reset"] {
+  background: #ffffff !important;
+  color: #143a7b !important;
+  border: 2px solid #143a7b !important;
+  border-radius: 8px !important;
+  padding: 12px 30px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  line-height: normal !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: inline-block;
+  vertical-align: middle;
+  width: auto !important;
+}
+.feedback_page .reset:hover,
+.feedback_page input[type="reset"]:hover {
+  background: #f0f4fa !important;
+}

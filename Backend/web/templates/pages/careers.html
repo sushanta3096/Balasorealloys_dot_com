@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load cms_tags %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<h2 class="page_title">{% section_name category %}</h2>
+{% for job in positions %}
+<div class="career_chunk"><div class="career_box">
+  <div class="career_row border_bottom"><div class="sub_heading">Position</div><div class="career_details pos">{{ job.position }}</div></div>
+  {% if job.pcode %}<div class="career_row"><div class="sub_heading">Job code</div><div class="career_details">{{ job.pcode }}</div></div>{% endif %}
+  {% if job.location %}<div class="career_row"><div class="sub_heading">Location</div><div class="career_details">{{ job.location }}</div></div>{% endif %}
+  {% if job.qualification %}<div class="career_row"><div class="sub_heading">Qualification</div><div class="career_details">{{ job.qualification|safe }}</div></div>{% endif %}
+  {% if job.experience %}<div class="career_row"><div class="sub_heading">Experience</div><div class="career_details">{{ job.experience|safe }}</div></div>{% endif %}
+  {% if job.responsibility %}<div class="career_row"><div class="sub_heading">Responsibility</div><div class="career_details">{{ job.responsibility|safe }}</div></div>{% endif %}
+</div></div>
+{% empty %}<p>There are no current openings. You can still send us your resume below.</p>
+{% endfor %}
+<br class="clear"><br class="clear">
+<h2 class="page_title">Apply Online :</h2>
+{% include "partials/form_body.html" %}
+{% endblock %}

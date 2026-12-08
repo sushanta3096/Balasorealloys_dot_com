@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Unclaimed and unpaid dividends | Balasore Alloys Limited{% endblock %}
+{% block banner %}{% endblock %}
+{% block breadcrumb %}<li>Unclaimed dividends</li>{% endblock %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<h2 class="page_title">Statement of unclaimed and unpaid dividends</h2>
+{% if rows is not None %}
+  <a href="{% url 'cms:shareholder_due' %}">Back to Folio Search</a><br><br>
+  {% if rows %}
+  <div style="width:100%;overflow:auto"><table class="display">
+    <thead><tr><th>Name</th><th>Father / Husband Name</th><th>Address</th><th>Folio Number</th><th>Investment Type</th><th>Amount Due (Rs.)</th><th>Proposed Date of transfer to IEPF</th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td>{{ r.fname|default:'' }} {{ r.mname|default:'' }} {{ r.lname|default:'' }}</td>
+      <td>{{ r.gfname|default:'' }} {{ r.gmname|default:'' }} {{ r.glname|default:'' }}</td>
+      <td>{{ r.address|default:'' }}{% if r.district %}, {{ r.district }}{% endif %}{% if r.state %}, {{ r.state }}{% endif %} {{ r.pin|default:'' }} {{ r.country|default:'' }}</td>
+      <td>{{ r.folio }}</td><td>{{ r.invt|default:'' }}</td><td>{{ r.adue|default:'' }}</td><td>{{ r.transfer_date }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>No record found for folio number <strong>{{ folio }}</strong>.</p>{% endif %}
+{% else %}
+<form method="post">{% csrf_token %}
+  <div><label for="folio">Enter Your Folio number</label></div><br>
+  <input name="folio" id="folio" type="text" class="input_text" required maxlength="60">&nbsp;&nbsp;<input type="submit" value="Submit" class="submit">
+</form>
+{% endif %}
+{% endblock %}

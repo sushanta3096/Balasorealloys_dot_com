@@ -1,0 +1,143 @@
+{% load static %}
+<script type="text/javascript">
+function pops(url,w,h)
+{
+var url=url;
+var w=w;
+var h=h;
+var wood;
+ww=w/2;
+hh=h/2;
+wood = eval("window.open(url,'','width="+w+",height="+h+",scrollbars=yes,menubar=no')");
+wood.moveTo(screen.width/2-ww,screen.height/2-hh);
+<div id="footer_links">
+	<div id="footer_links_wrap">
+        <div class="blocks">
+        	<h5>About Us</h5>
+            <ul>
+                <li><a href="/Profile">Profile</a></li>
+     <li><a href="/Vision-Mission-Values">Vision, Mission &amp; Values</a></li>
+                <li><a href="/Board-of-Directors">Board of Directors</a></li>
+                <li><a href="/Business-Excellence">Business Excellence</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Facilities</h5>
+            <ul>
+            	<li><a href="/Business-Activities">Business Activities</a></li>
+                <li><a href="/Technology-Adoption">Technology Adoption</a></li>
+                <li><a href="/Production-Process">Production Process</a></li>
+            	<li><a href="/Ore-Mining-Facilities">Ore Mining Facilities</a></li>
+                <li><a href="/Benefication-Facilities">Beneficiation Facilities</a></li>
+                <li><a href="/Metal-Recovery-Facilities">Metal Recovery Facilities</a></li>
+                <li><a href="/Port-Facility">Port Facility</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Products</h5>
+            <ul>
+            	<li><a href="/Products">Overview</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Quality Assurance</h5>
+            <ul>
+            	<li><a href="/Quality-Assurance">ISO</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Customers</h5>
+            <ul>
+            	<li><a href="/Our-Valued-Customers">Some Valued Customers</a></li>
+                <li><a href="{% url 'enquiries:customer_connect' %}">Customer Connect</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Investors</h5>
+            <ul>
+                <li><a href="/Financial-Reports">Financial Reports</a></li>
+                <li><a href="/Annual-Reports">Annual Reports</a></li>
+                <li><a href="/Stock-Exchange">Stock Exchange</a></li>
+                <li><a href="/Shareholders-information">Investor Information</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Sustainability</h5>
+            <ul>
+            	<li><a href="/Health-Safety-Environment">Health Safety &amp; Environment</a></li>
+                <li><a href="/Occupational-Health">Occupational Health</a></li>
+                <li><a href="/CSR">CSR</a></li>
+                <li><a href="/Environment-Policy">Environment Policy</a></li>
+				<li><a href="/Sustainability-in-Action">Sustainability in Action</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Media</h5>
+            <ul>
+            	<li><a href="/Current-News">Current News</a></li>
+                <li><a href="/Events">Events</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Career</h5>
+            <ul>
+            	<li><a href="https://careers.balasorealloys.com/">Current Openings</a></li>
+				<li><a href="/Learning-Development">Learning & Development</a></li>
+            </ul>
+        </div>
+        <div class="vert_line_small">&nbsp;</div>
+        <div class="blocks">
+        	<h5>Contact</h5>
+            <ul>
+                <li><a href="/Location-with-Road-Map">Location</a></li>
+                <li><a href="{% url 'enquiries:enquiry' %}">Enquiry Form</a></li>
+            </ul>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+<div id="footer_middle">
+	<div class="block1">
+        <h3>Interested suppliers can contact for the following products</h3>
+        <ul>
+        	<li><a href="{% url 'enquiries:vendor_raw_materials' %}">Raw materials</a></li>
+            <li><a href="{% url 'enquiries:vendor_consumables' %}">Consumables</a></li>
+            <li><a href="{% url 'enquiries:vendor_registration' %}">Vendor Registration</a></li>
+        </ul>
+    </div>
+<div class="block2" style="display:flex;gap:20px;justify-content:center;align-items:center; transform:translateX(-100px);">
+    <a href="https://odisha.gov.in/en/all-tenders"  target="_blank">
+        <img src="{% static 'images/tender.jpg' %}"
+             alt="Tender"
+             style="width:150px;height:80px;object-fit:cover;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15);display:block;" />
+    </a>
+    <a href="https://intranet.balasorealloys.in/" target="_blank">
+        <img src="{% static 'images/Intranet.jpg' %}"
+             alt="Intranet Login"
+             style="width:150px;height:80px;object-fit:cover;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15);display:block;" />
+    </a>
+</div>
+</div><!--/footer_middle-->
+<br class="clear" />
+<br class="clear" />
+<div id="footer_bottom">
+<b>Corporate Identity Number (CIN): L27101OR1984PLC001354</b>
+	Copyright {{ current_year }} Balasore Alloys Limited <br class="footer_brk"> All rights reserved. <br class="footer_brk"> &nbsp; <a href="{% url 'cms:sitemap' %}">Site Map</a> | <a href="javascript:pops('{% url 'cms:disclaimer' %}','570','570')">Disclaimer</a> | <a href="javascript:pops('{% url 'cms:privacy_policy' %}','570','570')">Privacy Policy</a>
+</div>
+{% if ZOPIM_KEY %}
+<script>
+window.$zopim||(function(d,s){var z=$zopim=function(c){z._.push(c)},$=z.s=
+d.createElement(s),e=d.getElementsByTagName(s)[0];z.set=function(o){z.set.
+_.push(o)};z._=[];z.set._=[];$.async=!0;$.setAttribute("charset","utf-8");
+$.src="//v2.zopim.com/?{{ ZOPIM_KEY|urlencode }}";z.t=+new Date;$.
+type="text/javascript";e.parentNode.insertBefore($,e)})(document,"script");
+</script>
+{% endif %}

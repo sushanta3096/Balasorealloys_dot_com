@@ -1,0 +1,10 @@
+{% load cms_tags %}{% if page_obj.paginator.num_pages > 1 %}
+<div class="pagination pag_top">
+  {% if page_obj.has_previous %}<a href="{% querystring pagenum=page_obj.previous_page_number %}">&lsaquo;&lsaquo; Prev</a>{% endif %}
+  {% for n in page_obj.paginator.page_range %}
+    {% if n == page_obj.number %}<span class="pagination-selected">{{ n }}</span>
+    {% else %}<a href="{% querystring pagenum=n %}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}<a href="{% querystring pagenum=page_obj.next_page_number %}">Next &rsaquo;&rsaquo;</a>{% endif %}
+</div>
+{% endif %}

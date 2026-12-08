@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+# Holds the real DB password, Django secret key and the revalidate secret: bind-mounted at
+# runtime instead, so it never becomes an image layer.
+.env
+*.sqlite3
+staticfiles/
+logs/
+.git
+README.md

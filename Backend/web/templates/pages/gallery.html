@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load static cms_tags %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<h2 class="page_title">{% section_name category %}</h2>
+{% if show_csr_policy %}<div align="left"><a href="/upload/media/CSR/CSR_Policy_Final.pdf" target="_blank"><b style="font-size:12px;">Click to download CSR Policy</b></a></div><br><br>{% endif %}
+{% if albums|length > 1 %}
+<div class="category">
+  <a href="{{ category.get_absolute_url }}"{% if not selected_album or selected_album == '99999' %} class="red"{% endif %}>All</a>
+  {% for album in albums %} | <a href="{{ category.get_absolute_url }}?photo_catid={{ album.pk }}"{% if selected_album == album.pk|stringformat:'s' %} class="red"{% endif %}>{{ album.title }}</a>{% endfor %}
+</div>
+{% endif %}
+<br class="clear">
+<div class="gallery_chunk_wrap">
+  {% for photo in photos %}
+  <div class="gallery_chunk">
+    <div class="gallery_img_wrap"><a href="{{ photo.image_url }}" title="{{ photo.caption }}" rel="gb_imageset[gallery_pics]"><img src="{{ photo.image_url }}" alt="{{ photo.caption }}"><span class="magnify"></span></a></div>
+    <div class="gallery_txt">{{ photo.caption }}</div>
+  </div>
+  {% empty %}<p>No photos yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

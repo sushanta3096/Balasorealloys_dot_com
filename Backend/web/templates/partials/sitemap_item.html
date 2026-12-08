@@ -1,0 +1,1 @@
+{% load cms_tags %}{% with node=item.node %}<li>{% if node.get_absolute_url %}<a href="{{ node.get_absolute_url }}">{% section_name node %}</a>{% else %}{% section_name node %}{% endif %}{% if item.children %}<ul>{% for child in item.children %}{% include "partials/sitemap_item.html" with item=child %}{% endfor %}</ul>{% endif %}</li>{% endwith %}

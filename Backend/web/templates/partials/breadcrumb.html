@@ -1,0 +1,1 @@
+{% load cms_tags %}{% for node in breadcrumb %}{% if forloop.last %}<li>{% section_name node %}</li>{% elif node.get_absolute_url %}<li><a href="{{ node.get_absolute_url }}">{% section_name node %}</a></li>{% else %}<li>{% section_name node %}</li>{% endif %}{% endfor %}

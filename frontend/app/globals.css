@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* headings / dark surfaces */
+  --color-ink-50: #f6f7f9;
+  --color-ink-100: #eceef2;
+  --color-ink-200: #d5d9e1;
+  --color-ink-400: #8a93a6;
+  --color-ink-500: #5f6b80;
+  --color-ink-600: #475166;
+  --color-ink-700: #2c3548;
+  --color-ink-800: #1a2133;
+  --color-ink-900: #0f1626;
+  --color-ink-950: #0a0f1c;
+
+  /* accent gold */
+  --color-gold-50: #fcf8ec;
+  --color-gold-100: #f7eecf;
+  --color-gold-200: #eedc9c;
+  --color-gold-300: #e3c766;
+  --color-gold-400: #d6b043;
+  --color-gold-500: #c49a2c;
+  --color-gold-600: #a67f1f;
+  --color-gold-700: #86651a;
+  --color-gold-800: #6b5118;
+
+  /* logo colours */
+  --color-logo-red: #e0262b;
+  --color-logo-blue: #1d8fd8;
+
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), "Segoe UI", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(15 22 38 / 0.04), 0 10px 30px -14px rgb(15 22 38 / 0.18);
+  --shadow-card-hover: 0 2px 4px rgb(15 22 38 / 0.05), 0 22px 44px -18px rgb(15 22 38 / 0.28);
+  --shadow-gold: 0 8px 22px -8px rgb(196 154 44 / 0.6);
+}
+
+/* in the base layer, so utility classes (text-white on dark sections) still win */
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
+  body { @apply bg-ink-50 font-sans text-ink-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-ink-900; }
+  ::selection { @apply bg-gold-200 text-ink-900; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8; }
+
+  /* gold text used to highlight words in headings */
+  .text-gold {
+    background: linear-gradient(100deg, var(--color-gold-600), var(--color-gold-400) 55%, var(--color-gold-600));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-200 bg-gold-50/80 px-4 py-1.5
+           text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-700 backdrop-blur;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white;
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover { @apply transition duration-300 hover:-translate-y-0.5; }
+  .card-hover:hover { box-shadow: var(--shadow-card-hover); }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-ink-900
+           transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500
+           disabled:opacity-60;
+    background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-300) 60%, var(--color-gold-400));
+    box-shadow: var(--shadow-gold);
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-5 py-2.5 text-sm
+           font-semibold text-ink-800 transition hover:border-gold-300 hover:bg-gold-50;
+  }
+  .chip {
+    @apply rounded-full border border-ink-200 bg-white px-4 py-1.5 text-sm font-medium text-ink-600 transition
+           hover:border-gold-300 hover:text-gold-700;
+  }
+  .chip-active { @apply border-gold-400 bg-gold-400 text-ink-900 hover:text-ink-900; }
+
+  .icon-tile {
+    @apply flex h-12 w-12 items-center justify-center rounded-xl border border-gold-100 bg-gold-50 text-gold-600;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-800 shadow-sm transition
+           placeholder:text-ink-400 focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-100;
+  }
+}
+
+/* soft decorative background used behind page heroes */
+.hero-bg {
+  background:
+    radial-gradient(60rem 22rem at 50% -6rem, rgb(255 255 255 / 0.95), transparent 70%),
+    radial-gradient(28rem 18rem at 12% 30%, rgb(227 199 102 / 0.12), transparent 70%),
+    radial-gradient(30rem 20rem at 88% 10%, rgb(29 143 216 / 0.07), transparent 70%),
+    var(--color-ink-50);
+}
+.hero-grid {
+  background-image: linear-gradient(rgb(15 22 38 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 22 38 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+
+/* HTML coming from the CMS (legacy markup: tables, inline styles, images) */
+.cms-content { overflow-wrap: anywhere; }
+.cms-content img { height: auto; max-width: 100%; display: inline-block; border-radius: 0.75rem; }
+.cms-content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cms-content td, .cms-content th { border: 1px solid var(--color-ink-100); padding: 0.55rem 0.8rem; vertical-align: top; }
+.cms-content tr:first-child td, .cms-content th { background: var(--color-ink-50); }
+/* Editors sometimes build whole layouts with inline styles (coloured banners, stat cards):
+   text inside an element that sets its own colour keeps that colour instead of the prose defaults. */
+.cms-content [style*="color"] :is(h1, h2, h3, h4, h5, h6, p, li, strong, b, em, span, a, td, th, blockquote, div) { color: inherit; }
+.cms-content [style*="background"] :is(h1, h2, h3, h4, h5, h6) { margin-top: 0; }
+.cms-content iframe { max-width: 100%; border-radius: 0.75rem; }
+.cms-content a[href$=".pdf"] { font-weight: 600; }
+.cms-content a[href$=".pdf"]::before { content: "📄 "; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

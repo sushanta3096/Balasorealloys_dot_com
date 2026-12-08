@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Site Map | Balasore Alloys Limited{% endblock %}
+{% block banner_image %}<img src="{% static 'images/sitemap.jpg' %}" alt="">{% endblock %}
+{% block breadcrumb %}<li>Site Map</li>{% endblock %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<h2 class="page_title">Site Map</h2>
+<ul id="sitemap">
+  <li><a href="{% url 'cms:home' %}">Home</a></li>
+  {% for item in nav_tree %}{% include "partials/sitemap_item.html" %}{% endfor %}
+</ul>
+{% endblock %}

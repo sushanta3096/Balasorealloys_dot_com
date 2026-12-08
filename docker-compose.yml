@@ -1,0 +1,149 @@
+# Deployment for the Balasore Alloys website on server 192.168.10.29 — reached directly by
+# IP, no domain/TLS in front by default (deploy/nginx/www.balasorealloys.com.host.conf adds
+# that later if wanted).
+#
+#   Website:  http://192.168.10.29:3079          (nginx -> Next.js + Django)
+#   Admin:    http://192.168.10.29:3079/wadmin/
+#   Backend:  http://192.168.10.29:8107          (Django direct, for debugging)
+#
+# ---------------------------------------------------------------------------------------
+# network_mode: host on every service — deliberately, not a custom bridge network.
+#
+# This is the same host that runs Finance Automation, where a bridge network hit a
+# confirmed Docker/kernel-level problem: return traffic for OUTBOUND connections from the
+# container (there, to the corporate MySQL server) never made it back through the bridge,
+# after ruling out ufw, masquerade, TTL, conntrack capacity, rp_filter and a full network
+# recreation. This stack makes exactly that kind of outbound connection — Django talks to
+# the shared PostgreSQL server at 192.168.10.30:5432 — so it uses host networking too,
+# sharing the host's network stack directly, which is how a native process on this host
+# already worked.
+#
+# Consequences:
+#   * `ports:` mappings do not apply. Each service binds its final port itself (APP_PORT
+#     for the backend, PORT for the frontend, `listen` in the nginx config).
+#   * There is no Docker DNS, so services address each other as 127.0.0.1, never by name.
+#   * Next.js binds 127.0.0.1:3180 (loopback only) — it is not reachable from outside the
+#     server; nginx on 3079 is the public door.
+#
+# The PostgreSQL database is NOT run here: it is the existing shared dev server
+# (192.168.10.30, database devappdb, schema balasore_cms), reached with the credentials in
+# Backend/.env.
+#
+# This host has GPUs, but nothing in this stack uses them — a Django site and a Next.js
+# renderer are CPU-only, so no nvidia runtime, `deploy.resources.devices` or CUDA base
+# image is involved.
+#
+# Before the first run, on the server:
+#   1. Backend/.env must exist with the real DJANGO_SECRET_KEY, DB_* credentials and
+#      REVALIDATE_SECRET (copy Backend/.env.example and fill it in). It is git-ignored,
+#      never built into the image, and only bind-mounted at runtime.
+#   2. A .env file must exist NEXT TO THIS FILE holding REVALIDATE_SECRET — docker compose
+#      reads it automatically to fill the ${REVALIDATE_SECRET} references below. Copy
+#      .env.deploy.example to .env and paste in the same value Backend/.env uses; if the
+#      two differ, saving a page in the admin will not refresh the public site. Docker
+#      compose warns and substitutes an empty string if the file is missing, which turns
+#      the refresh endpoint off (it rejects every call when the secret is blank).
+#   3. Database migrations are NOT run automatically by these containers. Apply them
+#      yourself once the stack is up and you are ready:
+#        docker compose exec backend python manage.py migrate
+# ---------------------------------------------------------------------------------------
+
+services:
+  backend:
+    build: ./Backend
+    image: balasorealloys-backend
+    container_name: balasorealloys-backend
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      # serve.py (waitress) reads these; 8107 is this deployment's backend port.
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8107"
+      APP_THREADS: "8"
+
+      # Production settings. These are set here rather than in Backend/.env on purpose:
+      # config/settings.py loads the .env file with python-dotenv, which does NOT override
+      # variables already present in the environment, so whatever the server's .env happens
+      # to say about DEBUG or hosts, the deployed stack still runs with these.
+      DJANGO_DEBUG: "False"
+      # Every name/IP the site answers to. Add the hostname here too when putting a domain
+      # in front (deploy/nginx/www.balasorealloys.com.host.conf).
+      DJANGO_ALLOWED_HOSTS: "192.168.10.29,localhost,127.0.0.1"
+      # Origins allowed to POST the admin and the website forms. The browser sends the
+      # address in its URL bar, which is the nginx port, not Django's.
+      DJANGO_CSRF_TRUSTED_ORIGINS: "http://192.168.10.29:3079,http://192.168.10.29:8107"
+      FRONTEND_ORIGINS: "http://192.168.10.29:3079"
+      # "View on site" links in the admin, and the target of the refresh-after-save call.
+      FRONTEND_URL: "http://192.168.10.29:3079"
+      # From the .env file beside this one; must match the frontend service below and
+      # Backend/.env. Never hard-code the value here — this file is committed.
+      REVALIDATE_SECRET: "${REVALIDATE_SECRET}"
+      # Switch to "True" ONLY once HTTPS terminates in front (secure cookies, HSTS and an
+      # https redirect); over plain http on :3079 it would redirect in a loop.
+      DJANGO_SECURE: "False"
+
+      # Uploaded files. The default in settings.py is <repo>/upload, which inside the
+      # container would resolve to /upload (one level above /app) — pinned here to the
+      # mount below instead, which is the same host folder nginx serves /upload/ from.
+      MEDIA_ROOT: /app/upload
+      # Django can still serve /upload/ itself, as a fallback for anything nginx's
+      # try_files does not find on disk.
+      SERVE_MEDIA: "True"
+
+      ADMIN_URL: "wadmin/"
+      LOG_LEVEL: INFO
+    volumes:
+      # Read-only: nothing in the backend writes to .env (unlike Finance Automation, which
+      # regenerates its JWT secret into it on first run).
+      - ./Backend/.env:/app/.env:ro
+      # Bind mounts into the git checkout rather than Docker-managed named volumes, so the
+      # uploaded files and error logs stay directly browsable and backup-able on the host
+      # without `docker volume inspect` to find where Docker put them.
+      - ./upload:/app/upload
+      - ./Backend/logs:/app/logs
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Compiled into the image by next build — see the long note in frontend/Dockerfile.
+        # Changing any of these needs `docker compose up -d --build frontend`.
+        BACKEND_URL: http://127.0.0.1:8107
+        NEXT_PUBLIC_SITE_URL: http://192.168.10.29:3079
+        NEXT_PUBLIC_GA_ID: ""
+    image: balasorealloys-frontend
+    container_name: balasorealloys-frontend
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      # Read by the standalone server.js. Loopback only: nginx is the public door on 3079.
+      HOSTNAME: 127.0.0.1
+      PORT: "3180"
+      # Server-side fetches from lib/api.ts. (The build-time copy above covers the rewrite
+      # rules; this covers the data fetching at runtime.)
+      BACKEND_URL: http://127.0.0.1:8107
+      # Checked by app/revalidate/route.ts against the header Django sends after a save —
+      # must equal the backend service's value above.
+      REVALIDATE_SECRET: "${REVALIDATE_SECRET}"
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    container_name: balasorealloys-nginx
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      # The stock nginx image's default site would also listen on 80 and collide with
+      # whatever else this busy host already serves there, so the whole conf.d is replaced
+      # with just this project's config.
+      - ./deploy/nginx/balasorealloys.conf:/etc/nginx/conf.d/default.conf:ro
+      # Outside conf.d on purpose: everything in conf.d is auto-included by the image's
+      # http block, and this file is meant to be included per-location instead.
+      - ./deploy/nginx/proxy_headers.conf:/etc/nginx/proxy_headers.conf:ro
+      # Same folder the backend writes uploads into, so nginx can serve /upload/ off disk.
+      - ./upload:/srv/upload:ro
+      - ./.well-known:/srv/.well-known:ro
+    depends_on:
+      - backend
+      - frontend

@@ -1,0 +1,11 @@
+/* Additions for the Django version (everything else comes from the legacy CSS) */
+.site-messages p { padding: 10px 14px; margin: 10px 0; border-radius: 4px; }
+.site-messages .success { background: #e7f6ea; color: #006600; font-weight: bold; }
+.site-messages .error { background: #fdecea; color: #990000; font-weight: bold; }
+.form .error, .feedback_page .error { color: #cc0000; font: bold 12px/16px Arial, Helvetica, sans-serif; }
+.search-results li { margin: 0 0 14px; }
+.feedback-grid { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+.feedback-grid td { border: 1px solid #dfe4ec; padding: 6px; vertical-align: top; }
+.feedback-grid tr:first-child td { background: #143a7b; color: #fff; }
+.feedback-grid input[type=number] { width: 56px; }
+.feedback-grid textarea { width: 100%; min-width: 160px; }

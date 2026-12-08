@@ -1,0 +1,131 @@
+@charset "utf-8";
+/* CSS Document */
+
+@media (min-width: 1px) and (max-width: 1199px)
+
+{	
+	#header_wrap{padding:40px 0 0 0;}
+	
+	#logo{padding:20px 5px 5px 5px; text-align:center; max-width:100%; display:block;}
+	#logo img{max-width:251px; width:100%;}
+
+	#language{position:absolute; top:145px; padding:0 5px;}
+	
+	.search_txt{width:auto;}
+	
+	#main_slider{max-width:892px; margin:80px auto 0px auto;}
+
+	
+	#news_video{float:none; max-width:none; width:98%; display:block; margin:0px auto; clear:both; padding:10px 0 0 0;}
+	.tabs{ margin:20px 0 0 0; padding:0px; max-width:none;}
+	.tabs2{margin:10px 0 0 0; padding:0px; max-width:none;}
+	
+	.index_news {
+		border-top:1px solid #dfdfdf;
+		}
+	
+	ul.tabNavigation li a {
+        height:28px; padding:10px 25px 4px 26px; display:block; float:left; text-decoration:none; font-family:TwCenMTCondensedRegular, Tahoma, Geneva, sans-serif; color:#8a8888;  border-bottom: solid 1px #fff; font-size:22px; border-top:solid 1px #dfdfdf; border-right:solid 1px #dfdfdf;}
+
+ul.tabNavigation li a.tab-selected { height:28px; color:#2f2c2c; background-color:#fff; border-bottom: solid 1px #fff; border-top:solid 1px #dfdfdf; -webkit-box-shadow: none;
+box-shadow:none;}
+
+
+	
+	#section1{max-width:none; display:block; vertical-align:top; position:relative; min-height:inherit; width:98%;clear:both; margin:auto; padding:10px 0 0 0;}
+	#section2{max-width:none; display:block; font-size:13px; color:#9d9b9b; vertical-align:top; position:relative; min-height:inherit; width:98%; clear:both; margin:auto; padding:10px 0 0 0;}
+	#section3{max-width:none; display:block; vertical-align:top; position:relative; min-height:inherit; width:98%; clear:both; margin:auto; padding:10px 0 0 0;}
+	#section4{max-width:none; display:block; vertical-align:top; position:relative; min-height:inherit; float:none; width:98%; clear:both; margin:auto; padding:10px 0 0 0;}
+
+	.vert_line{display:none;}
+	
+	#section1 img{max-width:100%;}
+	
+	.readmore2{display:block; width:auto; position:relative; margin:10px 0; }
+	
+	#footer_links_wrap{max-width:none; margin:0 auto; display:block; width:98%; text-align:center; }
+	
+	#footer_middle{max-width:none; margin:0 auto; display:block; width:98%;}
+	
+	.blocks{display:inline-block; vertical-align:top; text-align:left; width:120px; margin:0 10px;}
+	
+	.vert_line_small{display:none;}
+	
+	.block1, .block2{float:none;}
+	
+	.login_buttons{display:block; margin:5px 0; max-width:231px; width:100%; max-height:49px;}
+	.login_buttons a{position:relative; top:28%; font-size:20px;}
+	.padding-right{padding:0 0px 0 0;}
+	
+	.footer_brk{display:block;}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	#inner_banner{height:auto; margin:80px 0 0 0;}
+	
+	#bread_soc_wrap{width:98%; margin:auto;}
+	#breadcrumb{display:block; width:auto;}
+	#subpage_social{font-size:12px; float:none; width:auto; display:block; margin:15px 0 0 0;}
+	
+	
+	.content_wrap{width:98%; margin:auto;}
+	
+	.sub_heading{display:block; width:auto; text-align:left; border-right:none;}
+	.career_details{display:block; max-width:none; text-align:left; padding:10px 0 0 0px; color:#9a9898;}
+	.pos{font-family:TwCenMTCondensedRegular, Tahoma, Geneva, sans-serif; color:#fe5959; font-size:24px; font-weight:normal;}
+	
+	
+	.tender_details{display:block; max-width:none; text-align:left; padding:10px 0 0 0px; color:#9a9898;}
+	
+
+	.gallery_chunk_wrap{text-align:center;}
+	.gallery_chunk{margin:0px 10px 18px 10px;}
+	.gallery_img_wrap img{height:100%;}
+	
+	
+	.media_details{display:block; max-width:none; text-align:left; padding:0 0 0 40px; color:#9a9898;}
+	.media_heading{display:block; max-width:none; text-align:left; vertical-align:top; font-family:TwCenMTCondensedRegular, Tahoma, Geneva, sans-serif; color:#2f2c2c; font-size:19px; font-weight:normal; padding:10px 0 0 0px;}
+	.media_date{display:inline-block; width:auto; text-align:left; vertical-align:top; font-family:TwCenMTCondensedRegular, Tahoma, Geneva, sans-serif; color:#fe5959; font-size:24px; font-weight:normal; border-right:none;}
+	
+	
+	.media_img{display:block; vertical-align:top; padding:0 0px 0 0; border-right:none;}
+	.media_content{display:block; padding:0 0 0 0px;}
+	
+	.product_chunk_wrap{text-align:center;}
+	.product_chunk{margin:12px;}
+	.product_img_wrap img{height:100%;}
+
+
+
+	
+.form{padding:10px; display:inline-block;}
+.form_left{border-right:none; display:block; width:auto; padding:0px; vertical-align:top;}
+.form_right{display:block; width:auto; padding:0px; vertical-align:top;}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}

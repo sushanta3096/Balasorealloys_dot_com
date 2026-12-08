@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ form.title }} | Balasore Alloys Limited{% endblock %}
+{% block banner_image %}<img src="{% static 'images/banners/enquiry_form.jpg' %}" alt="">{% endblock %}
+{% block breadcrumb %}<li>{{ form.title }}</li>{% endblock %}
+{% block content %}
+<h2 class="page_title">{{ form.title }}</h2>
+{% include "partials/form_body.html" %}
+{% endblock %}

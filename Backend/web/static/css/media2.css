@@ -1,0 +1,303 @@
+/* ============================================================
+   MEDIA LISTING PAGE — NAVY THEME  (no-date variant)
+   Mirrors the Events page navy design exactly.
+   Differences from events page:
+     - No year filter bar
+     - Uses .media_heading2 (not .media_heading)
+     - Uses show_media_listing_without_date()
+     - numresult = 4000 (show all, minimal pagination)
+   ============================================================ */
+
+.media2-page {
+  --navy-900:#0a1d44;
+  --navy-800:#0f2a5f;
+  --navy-700:#143a7a;
+  --navy-600:#1b4691;
+  --ink:#23314e;
+  --muted:#5d6b86;
+  --line:#e6eaf2;
+  --surface:#f4f6fa;
+  --white:#ffffff;
+  --radius:16px;
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.media2-page *{box-sizing:border-box;}
+
+/* Hide old CMS page title — hero replaces it */
+.content_wrap > h2.page_title{display:none !important;}
+
+/* ============================================================
+   HERO — identical to events page
+   ============================================================ */
+.media2-page .m2-hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-700) 100%);
+  border-radius:var(--radius);
+  padding:52px 48px;
+  margin:0 0 34px;
+  box-shadow:0 20px 42px -20px rgba(10,29,68,.6);
+}
+.media2-page .m2-hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 140% at 88% -10%,rgba(99,150,255,.30) 0%,rgba(99,150,255,0) 55%);
+  pointer-events:none;
+}
+.media2-page .m2-hero::after{
+  content:"";position:absolute;left:48px;bottom:30px;
+  width:64px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,#5b8cff,#9fc0ff);
+}
+.media2-page .m2-hero__eyebrow{
+  position:relative;display:inline-block;
+  color:#bcd0ff;font-size:12.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px;
+}
+.media2-page .m2-hero__title{
+  position:relative;margin:0;color:#fff !important;
+  font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.5px;
+}
+.media2-page .m2-hero__sub{
+  position:relative;margin:16px 0 0;max-width:620px;
+  color:#cdd8ee;font-size:16px;line-height:1.6;
+}
+
+/* ============================================================
+   PAGINATION — right-aligned
+   ============================================================ */
+.media2-page .pagination{
+  display:flex !important;flex-wrap:wrap;gap:8px;
+  justify-content:flex-end !important;
+  margin:6px 0 26px;float:none !important;
+  clear:both;
+}
+.media2-page .pagination *{float:none !important;}
+.media2-page .pagination a,
+.media2-page .pagination span{
+  display:inline-flex !important;align-items:center;justify-content:center;
+  min-width:40px;height:40px;padding:0 14px !important;
+  border:1.5px solid var(--line) !important;border-radius:10px !important;
+  background:#fff !important;color:var(--navy-800) !important;
+  font-size:14px !important;font-weight:700 !important;
+  text-decoration:none !important;transition:all .16s ease;
+}
+.media2-page .pagination a:hover{
+  border-color:var(--navy-600) !important;
+  color:var(--navy-600) !important;
+}
+.media2-page .pagination a.pagination-selected,
+.media2-page .pagination .pagination-selected{
+  background:linear-gradient(135deg,var(--navy-800),var(--navy-600)) !important;
+  border-color:transparent !important;color:#fff !important;
+  box-shadow:0 8px 18px -10px rgba(15,42,95,.7) !important;
+}
+
+/* ============================================================
+   CARD — .media_chunk  (no-date variant)
+   Uses .media_heading2 instead of .media_heading
+   ============================================================ */
+.media2-page .media_chunk{
+  position:relative;
+  background:var(--white) !important;
+  border:1px solid var(--line) !important;
+  border-left:4px solid var(--navy-700) !important;
+  border-radius:14px !important;
+  padding:18px 22px !important;
+  margin:0 0 22px !important;
+  overflow:hidden;width:auto !important;
+  box-shadow:0 8px 22px -16px rgba(15,42,95,.35);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.media2-page .media_chunk:hover{
+  transform:translateY(-3px);
+  box-shadow:0 18px 36px -20px rgba(15,42,95,.5);
+  border-left-color:var(--navy-600) !important;
+}
+
+/* Inner wrappers — reset CMS defaults */
+.media2-page .media_chunk .media_box{
+  background:transparent !important;border:0 !important;
+  padding:0 !important;margin:0 !important;
+  width:auto !important;float:none !important;
+}
+.media2-page .media_chunk .media_row{
+  border:0 !important;padding:0 !important;margin:0 !important;
+}
+.media2-page .media_chunk .media_row.border_bottom{
+  display:block;overflow:hidden;margin:0 0 4px !important;
+}
+
+/* Image wrapper — left float */
+.media2-page .media_chunk .media_img{
+  float:left;
+  width:280px;
+  margin:0 24px 10px 0;
+  position:relative;
+  cursor:zoom-in;
+  border-radius:10px;
+  overflow:hidden;
+}
+.media2-page .media_chunk .media_img:empty{display:none;}
+
+/* Zoom icon on hover */
+.media2-page .media_chunk .media_img:not(:empty)::after{
+  content:"\26F6";
+  position:absolute;bottom:8px;right:8px;
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(10,29,68,.75);
+  backdrop-filter:blur(4px);
+  color:#fff;font-size:16px;line-height:32px;text-align:center;
+  opacity:0;transform:scale(.85);
+  transition:opacity .2s ease,transform .2s ease;
+  pointer-events:none;z-index:2;
+}
+.media2-page .media_chunk:hover .media_img:not(:empty)::after{
+  opacity:1;transform:scale(1);
+}
+
+/* Image itself */
+.media2-page .media_chunk .media_img img,
+.media2-page .media_chunk .media_row img{
+  width:100% !important;height:auto !important;
+  border:0 !important;border-radius:10px !important;
+  display:block;
+  transition:transform .35s ease;
+}
+.media2-page .media_chunk:hover .media_img img{
+  transform:scale(1.05);
+}
+
+/* media_content wrapper — flex column keeps button with text, not below image */
+.media2-page .media_chunk .media_content{
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Title — .media_heading2 (this page's variant) */
+.media2-page .media_chunk .media_heading2{
+  color:var(--navy-800) !important;
+  font-family:inherit !important;
+  font-size:21px !important;line-height:1.3 !important;
+  font-weight:700 !important;letter-spacing:-.2px;
+  margin:0 0 10px !important;padding:0 !important;
+  float:none !important;
+}
+.media2-page .media_chunk .media_heading2 a{
+  color:var(--navy-800) !important;text-decoration:none !important;
+}
+.media2-page .media_chunk .media_heading2 a:hover{
+  color:var(--navy-600) !important;
+}
+
+/* Blue accent line under title */
+.media2-page .media_chunk .media_heading2::after{
+  content:"";display:block;
+  width:36px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,#3b6fd4,#00c8ff);
+  margin-top:8px;
+}
+
+/* Excerpt text */
+.media2-page .media_chunk .media_row:not(.border_bottom){
+  color:var(--muted) !important;
+  font-size:15px !important;line-height:1.65 !important;
+}
+.media2-page .media_chunk .media_row:not(.border_bottom) p{
+  margin:0 !important;
+  color:var(--muted) !important;
+  font-size:15px !important;line-height:1.65 !important;
+}
+
+/* Read more — inside media_content, no clear needed */
+.media2-page .media_chunk .apply_now{
+  margin:14px 0 0 !important;padding:0 !important;
+  float:none !important;text-align:left !important;
+}
+.media2-page .media_chunk .apply_now .readmore img{display:none !important;}
+.media2-page .media_chunk .apply_now .readmore{
+  display:inline-flex !important;align-items:center;gap:6px;
+  color:var(--navy-700) !important;
+  font-size:14px !important;font-weight:700 !important;
+  text-decoration:none !important;letter-spacing:.02em;
+  border:1.5px solid var(--navy-700);
+  padding:8px 18px;border-radius:8px;
+  transition:background .16s,color .16s;
+}
+.media2-page .media_chunk .apply_now .readmore::after{
+  content:"›";font-size:18px;line-height:1;
+  transition:transform .16s;
+}
+.media2-page .media_chunk .apply_now .readmore:hover{
+  background:var(--navy-700) !important;
+  color:#fff !important;
+}
+.media2-page .media_chunk .apply_now .readmore:hover::after{
+  transform:translateX(3px);
+}
+
+/* ============================================================
+   LIGHTBOX — shared with events page, same IDs
+   ============================================================ */
+#bal-lightbox{
+  display:none;position:fixed;inset:0;z-index:99999;
+  background:rgba(8,18,40,.92);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;cursor:zoom-out;
+}
+#bal-lightbox.is-open{display:flex;}
+#bal-lightbox-inner{
+  position:relative;max-width:90vw;max-height:88vh;
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 100px -20px rgba(0,0,0,.9);
+  transform:scale(.92);opacity:0;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .22s ease;
+}
+#bal-lightbox.is-open #bal-lightbox-inner{transform:scale(1);opacity:1;}
+#bal-lightbox-inner img{
+  display:block;max-width:90vw;max-height:88vh;
+  width:auto;height:auto;object-fit:contain;
+  border-radius:14px;user-select:none;
+}
+#bal-lightbox-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:12px 18px;
+  background:linear-gradient(to top,rgba(8,18,40,.85),transparent);
+  color:#cdd8ee;font-size:13px;font-weight:600;letter-spacing:.02em;
+  pointer-events:none;
+}
+#bal-lightbox-close{
+  position:absolute;top:14px;right:14px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(4px);
+  border:1.5px solid rgba(255,255,255,.25);
+  color:#fff;font-size:20px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .18s,transform .18s;z-index:2;
+}
+#bal-lightbox-close:hover{background:rgba(255,255,255,.28);transform:rotate(90deg);}
+#bal-lightbox-hint{
+  position:absolute;bottom:14px;right:18px;
+  color:rgba(255,255,255,.35);font-size:11px;letter-spacing:.04em;
+  pointer-events:none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:820px){
+  .media2-page .m2-hero{padding:40px 28px;}
+  .media2-page .m2-hero__title{font-size:34px;}
+  .media2-page .m2-hero::after{left:28px;}
+  .media2-page .media_chunk .media_img{float:none;width:100%;margin:0 0 14px;}
+}
+@media (max-width:480px){
+  .media2-page .m2-hero__title{font-size:28px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .media2-page *,.media2-page *::after{transition:none !important;}
+  #bal-lightbox-inner{transition:opacity .18s ease !important;}
+}

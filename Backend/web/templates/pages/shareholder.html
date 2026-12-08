@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Unclaimed and unpaid dividends | Balasore Alloys Limited{% endblock %}
+{% block banner %}{% endblock %}
+{% block breadcrumb %}<li>Unclaimed dividends</li>{% endblock %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<h2 class="page_title">Statement of unclaimed and unpaid dividends</h2>
+<table class="display" style="width:100%">
+  <tbody>
+  {% for s in statements %}<tr><td>{{ s.title }}</td><td><a href="{{ s.file.url }}" target="_blank">Download</a></td></tr>
+  {% empty %}<tr><td colspan="2">No statements published.</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p><a href="{% url 'cms:shareholder_due' %}">Search by folio number</a></p>
+{% endblock %}

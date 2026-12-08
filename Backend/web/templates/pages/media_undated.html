@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load static cms_tags %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/media2.css' %}">{% endblock %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<div class="media2-page">
+  <div class="m2-hero">
+    <span class="m2-hero__eyebrow">Balasore Alloys Limited</span>
+    <h1 class="m2-hero__title">{% section_name category %}</h1>
+    <p class="m2-hero__sub">Explore our collection &mdash; stories, highlights and milestones from across the Balasore Alloys family.</p>
+  </div>
+  {% include "partials/pagination.html" %}
+  <br class="clear">
+  {% for item in page_obj %}
+  <div class="media_chunk"><div class="media_box padding_top">
+    <div class="media_img">{% if item.image_url %}<div class="chunk_img"><img src="{{ item.image_url }}" width="193" alt="{{ item.title }}"></div>{% endif %}</div>
+    <div class="media_content">
+      <div class="media_row border_bottom"><div class="media_heading2">{{ item.title }}</div></div>
+      <div class="media_row">{{ item.brief|safe }}</div>
+      <div class="apply_now"><a href="{{ item.get_absolute_url }}" rel="gb_page_fs[]" class="readmore"><img src="{% static 'images/readmore2.png' %}" alt="Read more"></a></div>
+    </div>
+  </div></div>
+  {% empty %}<p>No items to show yet.</p>
+  {% endfor %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
+{% block after_content %}{% include "partials/lightbox.html" %}<script src="{% static 'js/media2-lightbox.js' %}"></script>{% endblock %}

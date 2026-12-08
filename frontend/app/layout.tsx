@@ -1,0 +1,50 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Outfit } from "next/font/google";
+import Script from "next/script";
+
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import ScrollTop from "@/components/ScrollTop";
+import { SITE_URL } from "@/lib/html";
+import "./globals.css";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+// Self-hosted at build time by next/font (no request to Google from visitors' browsers).
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", weight: ["500", "600", "700", "800"] });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Ferrochrome Producer | Manufacturer | Balasore Alloys Limited",
+    template: "%s | Balasore Alloys Limited",
+  },
+  description:
+    "Balasore Alloys Ltd is one of the largest manufacturers and suppliers of high carbon ferrochrome across the world, producing 1,50,000 MT per annum with multiple furnaces of different capacity.",
+  openGraph: { siteName: "Balasore Alloys Limited", type: "website", locale: "en_IN" },
+};
+
+export const viewport: Viewport = { themeColor: "#143a7b" };
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:shadow">Skip to content</a>
+        <Header />
+        <main id="main" className="flex-1">{children}</main>
+        <Footer />
+        <ScrollTop />
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
+      </body>
+    </html>
+  );
+}

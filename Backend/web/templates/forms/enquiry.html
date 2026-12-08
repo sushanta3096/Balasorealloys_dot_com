@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Enquiry Form | Balasore Alloys Limited{% endblock %}
+{% block extra_head %}<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">{% endblock %}
+{% block banner_image %}<img src="{% static 'images/banners/enquiry_form.jpg' %}" alt="">{% endblock %}
+{% block breadcrumb %}<li><a href="/Contact">Contact</a></li><li>Enquiry Form</li>{% endblock %}
+{% block content %}
+<h2 class="page_title">Enquiry Form</h2>
+<div class="container">
+<div class="row">
+<div class="col-sm-11">
+<p class="fw-semibold">Balasore Alloys Limited is proud to announce the launch of BALASORE Connect — our integrated digital procurement platform designed to simplify and strengthen ferrochrome sourcing for global customers and partners. The platform offers structured enquiries, faster commercial response timelines, product visibility, and enhanced customer engagement through a secure, user-friendly interface.</p>
+<p> For more Information, <a href="https://connect.balasorealloys.in/" target="_blank" class="fw-semibold">Click Here</a></p>
+</div>
+<div class="col-sm-1"></div>
+<div class="col-sm-12">
+<div id="inner_banner">
+	 <a href="https://connect.balasorealloys.in/" target="_blank"><img src="{% static 'images/banners/Banner_Light_Hexagon_BG.jpg' %}" style="width:80%; height:450px; object-fit:cover;"></a>
+</div><!--/inner_banner-->
+</div>
+</div>
+</div>
+{% endblock %}

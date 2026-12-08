@@ -1,0 +1,1 @@
+{% load cms_tags %}{% with node=item.node %}<li id="{{ node.pk }}"><a href="{{ node.get_absolute_url|default:'#' }}">{% section_name node %}{% if top %}<span class="sub_txt"></span>{% endif %}</a>{% if item.children %}<ul>{% for child in item.children %}{% include "partials/nav_item.html" with item=child top=False %}{% endfor %}</ul>{% endif %}</li>{% endwith %}

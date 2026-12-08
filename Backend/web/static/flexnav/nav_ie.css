@@ -1,0 +1,116 @@
+@font-face {
+    font-family: 'tw_cen_mt_cond';
+    src: url('../fonts/tw_cen_mt_condensed.eot');
+    src: url('../fonts/tw_cen_mt_condensed.eot?#iefix') format('embedded-opentype'),
+         url('../fonts/tw_cen_mt_condensed.woff') format('woff'),
+         url('../fonts/tw_cen_mt_condensed.ttf') format('truetype'),
+         url('../fonts/tw_cen_mt_condensed.svg#tw_cen_mt_cond') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+ol, ul, li {
+  margin: 0;
+  padding: 0;
+}
+
+
+ol, ul {
+  list-style: none;
+}
+
+a img {
+  border: none;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section, summary {
+  display: block;
+}
+
+
+#nav_container{width:auto; display:inline-block; vertical-align:top; float:right;}
+
+.flexnav li .touch-button{width:auto; background:none;}
+.flexnav li .touch-button img{display:none;}
+.flexnav li li .touch-button img{display:inline-block;}
+
+  .flexnav {
+    overflow: visible;
+  }
+
+
+  .flexnav li {
+    position: relative;
+    list-style: none;
+    display: inline-block; vertical-align:top;
+    width: auto;
+  }
+	
+	
+  .flexnav li a {
+	 background:none;
+	}
+	
+  .flexnav li a:hover{text-decoration:none; background:url(../images/menu_bg.jpg) repeat-x #fbfbfb center top;}
+  
+  .selected{background:url(../images/menu_bg.jpg) repeat-x #fbfbfb center top; }
+	
+  .flexnav li:hover > ul {
+    visibility: visible;
+    opacity: 1;
+    height: auto;
+    display: block;
+    position: absolute; width:150px; text-align:left; font-size:15px;
+  }
+
+  .flexnav.lg-screen li:hover > ul, .flexnav.sm-screen li:hover > ul {
+    display: none;
+  }
+
+  .flexnav li a {
+    border-left: none;
+    border-bottom: none;
+  }
+  
+  .flexnav li li{border-bottom:1px solid #efefef; display:block;}
+  .flexnav li li a{padding:15px;}
+
+  .flexnav li > ul {
+    position: absolute;
+    top: auto;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+  }
+
+  .flexnav li ul li ul {
+    top: 0;
+  }
+
+  .flexnav li ul li a {
+    border-bottom: none;
+  }
+
+  .flexnav li ul.open {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+  }
+
+  .flexnav li ul.open ul.open {
+    margin-left: 100%;
+    top: 0;
+  }
+
+  .flexnav ul li:hover ul {
+    margin-left: 100%;
+    top: 0;
+  }
+
+
+  .menu-button {
+    display: none;
+  }

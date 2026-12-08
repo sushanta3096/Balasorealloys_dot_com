@@ -1,0 +1,26 @@
+{% load static %}
+<form class="form" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="error">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% if form.errors and not form.non_field_errors %}<p class="error">Please correct the highlighted fields.</p>{% endif %}
+  <div class="form_left">
+    {% for field in form.left_column %}{% include "partials/form_row.html" %}{% endfor %}
+  </div>
+  <div class="form_right">
+    {% for field in form.right_column %}{% include "partials/form_row.html" %}{% endfor %}
+    <div class="section_left">Security check : <span>*</span></div>
+    <div class="section_right"><label for="{{ form.captcha.id_for_label }}">{{ form.captcha.help_text }}</label><br>{{ form.captcha }}
+      {% for e in form.captcha.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+    <div class="clear"></div>
+    {{ form.website_url }}
+    <div class="section_left">&nbsp;</div>
+    <div class="section_right">
+      <input type="submit" value="Submit" class="submit">
+      <input type="reset" value="Reset" class="reset">
+    </div>
+    <div class="clear"></div>
+    <div class="text_right"><span class="red">*</span> mandatory fields</div>
+    <div class="clear"></div>
+  </div>
+  <div class="clear"></div>
+</form>

@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Customer Feedback | Balasore Alloys Limited{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/feedback.css' %}">{% endblock %}
+{% block banner_image %}<img src="{% static 'images/banners/enquiry_form.jpg' %}" alt="">{% endblock %}
+{% block breadcrumb %}<li>Customers</li><li>Customer Feedback</li>{% endblock %}
+{% block content %}
+<div class="feedback_page">
+<h2 class="page_title">Customer Feedback</h2>
+<form method="post" novalidate>
+{% csrf_token %}
+<p><i>Dear Esteemed Customer,<br>In our dedication to become an even better supplier, we kindly ask you to complete this questionnaire, where we ask for feedback on how your company looks upon us as a supplier. We would therefore highly appreciate if you could spend a few minutes to answer the questions in the table below. This will help us to take necessary actions for improving our products / services.</i></p>
+
+{% if form.errors %}<p class="error">Please correct the errors below.</p>{% for e in form.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}{% endif %}
+
+<table class="table1">
+  {% for field in form %}{% if field.name in "respondent company_name address email phone survey_date" %}
+  <tr><td><label for="{{ field.id_for_label }}">{{ field.label }}</label>{% if field.field.required %} <span class="red">*</span>{% endif %} :</td>
+      <td>{{ field }}{% for e in field.errors %}<div class="error">{{ e }}</div>{% endfor %}</td></tr>
+  {% endif %}{% endfor %}
+</table>
+<br>
+<p><strong>{{ form.other_suppliers.label }}:</strong></p>
+{{ form.other_suppliers }}
+<br><br>
+<table class="hl1">
+  <tr><td colspan="5"><strong>Please put score on a scale of 5 &ndash; 1, on the following factors :</strong></td></tr>
+  <tr><td><strong>Excellent</strong><br>5</td><td><strong>Good</strong><br>4</td><td><strong>Satisfactory</strong><br>3</td><td><strong>Somewhat Bad</strong><br>2</td><td><strong>Extremely Bad</strong><br>1</td></tr>
+</table>
+<div class="clear"></div><br>
+<table class="hl2">
+  <tr><td colspan="2"><p><strong>Please attribute the weightage percentage you will give to a ferro alloy manufacturer on the below four factors for performance evaluation. Sum total of these four factors should be 100%.</strong></p></td></tr>
+  {% for field in form %}{% if field.name in "weight_quality weight_reputation weight_execution weight_service" %}
+  <tr><td><p><strong>{{ field.label }}</strong></p></td><td>{{ field }}{% for e in field.errors %}<div class="error">{{ e }}</div>{% endfor %}</td></tr>
+  {% endif %}{% endfor %}
+  <tr><td><p><strong>TOTAL</strong></p></td><td><output id="weight_total" class="form-field-style">0</output> %</td></tr>
+</table>
+<div class="clear"></div><br>
+<p><strong>Please give appropriate scores to all the producers mentioned below: (Same score can be given to more than one producer)</strong></p>
+{% for heading, comment, rows in form.sections %}
+<table class="feedback-grid">
+  <tr><td><strong>{{ heading }}</strong></td><td><strong>Balasore Alloys Limited</strong></td><td><strong>Other Indian Producers</strong></td><td><strong>Chinese Producers</strong></td><td><strong>South African Producers</strong></td><td><strong>Any Other Origin</strong></td><td><strong>Comments for improvement wherever you rate us low compared to competitor</strong></td></tr>
+  {% for label, fields in rows %}
+  <tr><td>{{ forloop.counter }}. {{ label }}</td>
+    {% for f in fields %}<td>{{ f }}{% for e in f.errors %}<div class="error">{{ e }}</div>{% endfor %}</td>{% endfor %}
+    {% if forloop.first %}<td rowspan="{{ rows|length }}">{{ comment }}</td>{% endif %}
+  </tr>
+  {% endfor %}
+</table><br>
+{% endfor %}
+<p><strong>{{ form.specific_attribute.label }}</strong></p>{{ form.specific_attribute }}
+<p><strong>{{ form.strategy_comment.label }}</strong></p>{{ form.strategy_comment }}
+<p><strong>ILLUSTRATION</strong><br>Marks ranging from 5-1 can be given against each producer. Same scores can be given to multiple producers. Example: 5 can be given to Balasore and South African producers. But if you are giving a lower score to Balasore Alloys, please mention the reason so that we can take steps to improve on the particular attribute.</p>
+<p><label for="{{ form.captcha.id_for_label }}"><strong>Security check:</strong> {{ form.captcha.help_text }}</label> {{ form.captcha }}{% for e in form.captcha.errors %}<span class="error"> {{ e }}</span>{% endfor %}</p>
+{{ form.website_url }}
+<p><input type="submit" value="Submit" class="submit"> <input type="reset" value="Reset" class="reset"></p>
+</form>
+</div>
+<script>
+(function(){
+  var inputs = document.querySelectorAll('.feedback_page input.weight'), out = document.getElementById('weight_total');
+  function sum(){ var t = 0; inputs.forEach(function(i){ t += parseInt(i.value || 0, 10) || 0; }); out.textContent = t; }
+  inputs.forEach(function(i){ i.addEventListener('input', sum); }); sum();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+# Python / Django
+Backend/.venv/
+__pycache__/
+*.pyc
+Backend/.env
+Backend/staticfiles/
+Backend/*.sqlite3
+# legacy uploads are large and contain personal data (resumes)
+upload/
+Backend/logs/
+
+# Deployment secrets for docker compose (REVALIDATE_SECRET) - keep off git
+.env

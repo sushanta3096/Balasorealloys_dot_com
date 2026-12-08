@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.git
+# Local dev settings incl. REVALIDATE_SECRET; the deployed value comes from
+# docker-compose.yml instead.
+.env.local
+.env*.local
+*.tsbuildinfo
+README.md
+AGENTS.md

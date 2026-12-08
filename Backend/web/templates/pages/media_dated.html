@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load static cms_tags %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/events.css' %}">{% endblock %}
+{% block subpage_social %}{% endblock %}
+{% block content %}
+<div class="events-page">
+  <div class="events-hero">
+    <span class="events-hero__eyebrow">Balasore Alloys Limited</span>
+    <h1 class="events-hero__title">{% section_name category %}</h1>
+    <p class="events-hero__sub">Events and milestones from across our plants and mines &mdash; celebrating the people and progress behind Balasore Alloys.</p>
+  </div>
+  {% if years %}
+  <div class="select_year">
+    <span class="filter-label">Filter by year</span>
+    <span class="year_wrap">
+      <select class="styled" onchange="window.location=this.value" aria-label="Filter by year">
+        <option value="{{ category.get_absolute_url }}">All Year</option>
+        {% for y in years %}<option value="{{ category.get_absolute_url }}?year={{ y }}"{% if y == selected_year %} selected{% endif %}>{{ y }}</option>{% endfor %}
+      </select>
+    </span>
+  </div>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+  <br class="clear">
+  {% for item in page_obj %}
+    {% if raw_content_only %}{{ item.content|safe }}
+    {% else %}
+    <div class="event-card">
+      <div class="event-card__media">{% if item.image_url %}<div class="chunk_img"><img src="{{ item.image_url }}" width="193" alt="{{ item.title }}"></div>{% endif %}</div>
+      <div class="event-card__body">
+        <span class="event-card__date">{{ item.date|ordinal_date }}</span>
+        <h3 class="event-card__title">{{ item.title }}</h3>
+        <div class="event-card__excerpt">{{ item.brief|safe }}</div>
+        <a href="{{ item.get_absolute_url }}" rel="gb_page_fs[]" class="event-card__readmore">Read more <span class="arw">&rsaquo;</span></a>
+      </div>
+    </div>
+    {% endif %}
+  {% empty %}<p>No items to show yet.</p>
+  {% endfor %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
+{% block after_content %}{% include "partials/lightbox.html" %}<script src="{% static 'js/events-lightbox.js' %}"></script>{% endblock %}

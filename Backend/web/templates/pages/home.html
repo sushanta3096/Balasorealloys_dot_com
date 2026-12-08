@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+{% load static cms_tags %}
+{% block title %}Ferrochrome Producer | Manufacturer | Balasore Alloys Limited{% endblock %}
+{% block meta_description %}Ferrochrome producer, Balasore Alloys ltd is one of the largest manufacturer and supplier of high carbon ferrochrome across the world. It Produces 1,50,000 MT per annum with multiple furnaces of different capacity.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/camera.css' %}" media="all">
+<link rel="stylesheet" href="{% static 'css/jquery.bxslider.css' %}">{% endblock %}
+{% block banner %}{% endblock %}
+{% block breadcrumb_wrap %}{% endblock %}
+{% block content %}
+<div id="main_slider">
+
+	<div class="camera_wrap" id="camera_wrap">
+
+    <div data-src="{% static 'images/banners/4.jpg' %}"
+         data-link="https://connect.balasorealloys.in/"
+         data-target="_blank"></div>
+    <div data-src="{% static 'images/banners/advanced_tech.jpg' %}"></div>
+    <div data-src="{% static 'images/banners/products_new.jpg' %}"></div>
+    <div data-src="{% static 'images/banners/3.jpg' %}"></div>
+
+    </div><!-- #camera_wrap_1 -->
+    <script type='text/javascript' src="{% static 'js/jquery.mobile.customized.min.js' %}"></script>
+	<script type='text/javascript' src="{% static 'js/jquery.easing.1.3.js' %}"></script> 
+    <script type='text/javascript' src="{% static 'js/camera.min.js' %}"></script> 
+    
+    <script>
+        jQuery(function(){
+            jQuery('#camera_wrap').camera({
+                loader: '',
+                fx: 'mosaicReverse',
+                pagination: false,
+                thumbnails: false
+            });
+        });
+    </script>
+
+</div><!--/main_slider-->
+
+<div id="news_video">
+
+	<div class="tabs">
+
+        <ul class="tabNavigation">
+          <li><a class="tab-selected border-right" href="#videos">News</a></li>
+          <li><a class="" href="#news">Events</a></li>
+        </ul>
+          
+  		
+        
+        <div class="index_news" id="videos">
+            
+        
+        	<div id="carousel">
+            
+                    {% if home_news %}<div class="slide">
+<p class="tab_title">{{ home_news.title }}</p>
+<p>{{ home_news.brief|striptags|truncatewords:40 }}</p>
+<a href="{{ home_news_url }}"><img src="{% static 'images/readmore.jpg' %}" width="79" alt="Read more"></a>
+</div>{% else %}<div class="slide">
+                        <p class="tab_title">Balasore Alloys Wins Kalinga Environment Excellence National Award 2025</p>
+                        <!--<p class="tab_date">5th April 2013</p>-->
+                       
+                        <p>Balasore Alloys Limited has been honoured with the Kalinga Environment Excellence National Award 2025...</p>
+                        <a href="/Current-News" ><img src="{% static 'images/readmore.jpg' %}" width="79"></a>
+                    </div><!--/slide-->{% endif %}
+                    
+                   
+                    
+                    
+             </div><!--/carousel-->
+             
+            <br>
+           <!-- <p><a href="#" class="red">View all Videos</a></p>-->
+            
+            
+            
+        </div><!--/videos-->
+        
+        
+        
+        
+                
+        <div class="index_news" id="news">
+            
+            
+                {% if home_event %}<p class="tab_title">{{ home_event.title }}</p>
+<p class="tab_date">{{ home_event.date|ordinal_date }}</p>
+<p>{{ home_event.brief|striptags|truncatewords:40 }}</p>
+<a href="{{ home_event_url }}"><img src="{% static 'images/readmore.jpg' %}" width="79" alt="Read more"></a>
+{% else %}<p class="tab_title">The International Day of Yoga</p>
+                <p class="tab_date">21st June 2026</p>
+                <p>Balasore Alloys Limited (BAL) joined the nation in observing the 12th International Day of Yoga on 21 June 2026, embracing this year's theme, "Yoga for Healthy Ageing"</p>
+                <a href="/Events" ><img src="{% static 'images/readmore.jpg' %}" width="79"></a>
+                
+              
+             
+                
+              
+                
+             
+         {% endif %}
+<!--   <p><a href="#" class="red">View all News</a></p>-->
+            
+            
+        </div><!--/news-->	
+		
+        	
+       
+    </div><!--/tabs-->
+    
+    
+     
+             
+            
+    
+    <!--Tabs-->
+    
+    <script type="text/javascript" src="{% static 'js/jquery.bxslider.js' %}"></script>
+    <script type="text/javascript">
+	$(document).ready(function(){
+	$('#carousel').bxSlider({
+	minSlides: 1,
+	maxSlides: 1,
+	slideMargin: 5
+	});
+	
+	});
+	</script>
+    
+    <script type="text/javascript" charset="utf-8">
+    
+            $(function () {
+				
+                var tabContainers = $('div.tabs > div');
+                tabContainers.hide().filter(':first').show();
+                
+                $('div.tabs ul.tabNavigation a').click(function () {
+                    tabContainers.hide();
+                    tabContainers.filter(this.hash).show();
+                    $('div.tabs ul.tabNavigation a').removeClass('tab-selected');
+                    $(this).addClass('tab-selected');
+                    return false;
+                }).filter(':first').click();
+				
+            });
+			
+			$(function () {
+				
+                var tabContainers = $('div.tabs2 > div');
+                tabContainers.hide().filter(':first').show();
+                
+                $('div.tabs2 ul.tabNavigation a').click(function () {
+                    tabContainers.hide();
+                    tabContainers.filter(this.hash).show();
+                    $('div.tabs2 ul.tabNavigation a').removeClass('tab-selected');
+                    $(this).addClass('tab-selected');
+                    return false;
+                }).filter(':first').click();
+				
+            });
+            
+    </script>
+    
+   <!--Tabs-->
+   
+   
+   
+   
+   <div class="clear">&nbsp;</div>
+   
+   <div id="social">
+   	{% include "partials/social.html" %}
+   </div><!--/social-->
+    
+
+
+</div><!--/news_video-->
+
+<div class="clear"></div>
+
+
+{% endblock %}
+{% block after_content %}
+<div id="lower_content">
+
+	<div id="lower_content_wrap">
+    
+    	<div id="section1">
+        	<h4>Ferro Chrome</h4>
+            <p><img src="{% static 'images/ferro_chrome.png' %}" class="float_left"> Ferrochrome (FeCr) is an alloy of chromium and iron containing between 50% and 70% chromium. The Producer of stainless steel &amp; tool steel are the largest consumer of ferrochrome and charge chrome.It is chromium that confers upon stainless steel its remarkable corrosion resistance. <br/><br/>
+
+
+Out of the total world chrome ore output about 95% is used to produce ferrochrome for the metallurgical industry, with 2% used in chemical industry and the balance 3% in the refractory and foundry industry...</p>
+		<div class="readmore2"><a href="/Products"><img src="{% static 'images/readmore2.png' %}"></a></div>
+        </div><!--/section1-->
+        
+        <div class="vert_line">&nbsp;</div>
+        
+        <div id="section2">
+        	<h4>Facilities</h4>
+            <ul>
+            	<li><a href="/Ore-Mining-Facilities">Ore Mining Facilities</a></li>
+                <li><a href="/Benefication-Facilities">Beneficiation Facilities</a></li>
+                <li><a href="/Port-Facility">Port Facility</a></li>
+                <li><a href="/Power-Sourcing">Power Sourcing</a></li>
+                <li><a href="/Production-Process">Production Process</a></li>
+                <li><a href="/Technology-Adoption">Technology Adoption</a></li>
+                <li><a href="/Metal-Recovery-Facilities">Metal Recovery Facilities</a></li>
+            </ul>
+            <h4>Global Presence</h4>
+            <p><img src="{% static 'images/global_presence.png' %}"></p>
+            <div class="readmore2"><a href="/Location-with-Road-Map"><img src="{% static 'images/readmore2.png' %}"></a></div>
+        </div><!--/section2-->
+        
+        <div class="vert_line">&nbsp;</div>
+        
+        <div id="section3">
+        
+        	
+            <div class="tabs2">
+
+                <ul class="tabNavigation">
+                  <li><a class="tab-selected border-right" href="#about">Profile</a></li>
+                  <li><a class="" href="#mission">Vision &amp; Mission</a></li>
+                </ul>
+          
+  		
+        
+                <div class="index_news" id="about">
+                    <p>Balasore Alloys, formerly Ispat Alloys Limited is part of the renowned Ispat group of Companies, a major business house in the country, promoted by the Mittals. The group's companies are spread across several countries besides India.<br><br>
+Balasore Alloys was incorporated in the year 1984 at Balasore, Odisha and at present it has two plants with six submerged electric arc furnace (75MVA/145K MT capacity) per annum, planned to increase to 175,000 MTPA. <br><br>
+With multiple furnaces of different capacities, the company has the flexibility to produce different types of Ferro Alloys as per market dynamics. <br><br>
+This adds to the competitive advantage of the same...</p>
+				<div class="readmore2"><a href="/Profile"><img src="{% static 'images/readmore2.png' %}"></a></div>
+                </div><!--/about-->
+                
+                
+                        
+                <div class="index_news" id="mission">
+                    <p><strong>Vision :</strong><br>
+                      To be an organization that continuously achieves Value Creation by optimizing resources through operational excellence, enabled by technology and driven by innovation to meet customer satisfaction and to maximize the value of all the stakeholders.<br><br>
+
+                    <strong>Mission :</strong> <br>
+                    To be amongst the world’s Top Five new generations Ferrochrome Manufacturing companies: in our products, in the manner in which we service our clients, in our work ethics, and in our culture of societal integration.</p>
+				<div class="readmore2"><a href="/Vision-Mission-Values"><img src="{% static 'images/readmore2.png' %}"></a></div>
+              </div><!--/mission-->	
+		
+        	
+       
+            </div><!--/tabs2-->
+            
+        
+        </div><!--/section3-->
+        
+        <div id="section4">
+        
+        	<h4>CSR</h4>
+            <img src="{% static 'images/csr_pic.jpg' %}">
+            <p>Various corporate social responsibility activities done by Balasore alloys..</p>
+            <div class="readmore"><a href="/CSR"><img src="{% static 'images/readmore2.png' %}"></a></div>
+            <hr>
+            
+            <h4>Clients</h4>
+            
+            <img src="{% static 'images/pos.jpg' %}" style="border-right:1px solid #dfdfdf; padding:0 4px 0 0;">
+            <img src="{% static 'images/mukand2.jpg' %}">
+            <img src="{% static 'images/kores.jpg' %}">
+            
+            <div class="readmore2"><a href="/Our-Valued-Customers" target="_blank"><img src="{% static 'images/viewmore.png' %}"></a></div>
+        
+        </div><!--/section4-->
+    
+    </div><!--/lower_content_wrap-->
+
+</div><!--/lower_content-->
+{% endblock %}

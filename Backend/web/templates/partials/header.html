@@ -1,0 +1,29 @@
+{% load static %}
+<a href="#" class="scrollup">Scroll</a>
+<div id="header">
+  <div id="header_wrap">
+    <div id="logo"><a href="{% url 'cms:home' %}"><img src="{% static 'images/balasore_logo.png' %}" alt="Balasore Alloys Limited"></a></div>
+    <nav id="nav_container">
+      <div class="menu-button"><img src="{% static 'images/menu-icon.png' %}" alt="Menu"></div>
+      <ul id="menu" class="flexnav" data-breakpoint="1199">
+        <li><a href="{% url 'cms:home' %}"><span class="home_icon"></span><span class="sub_txt">Welcome</span></a></li>
+        {% for item in nav_tree %}{% include "partials/nav_item.html" with item=item top=True %}{% endfor %}
+      </ul>
+      <script src="{% static 'flexnav/jquery.flexnav.min.js' %}"></script>
+      <script>$(".flexnav").flexNav({'animationSpeed': 150});</script>
+    </nav>
+    <div class="clear"></div>
+    <div id="main_search">
+      <form method="get" action="{% url 'cms:search' %}" role="search">
+        <input type="text" name="query" placeholder="Search" class="search_txt" aria-label="Search" value="{{ query|default:'' }}">
+        <input type="submit" class="search_button" value="">
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+$(function(){
+  $(window).scroll(function(){ if ($(this).scrollTop() > 100) { $('.scrollup').fadeIn(); } else { $('.scrollup').fadeOut(); } });
+  $('.scrollup').click(function(){ $("html, body").animate({ scrollTop: 0 }, 600); return false; });
+});
+</script>
