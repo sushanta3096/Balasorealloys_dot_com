@@ -45,6 +45,8 @@ cd /path/to/balasorealloys
 
 # 1. Backend secrets — not in git, never baked into an image.
 cp Backend/.env.example Backend/.env
+#    Check DB_SCHEMA reads balasore_cms with an UNDERSCORE — a wrong spelling does not
+#    error, it just makes every table look missing.
 #    Fill in DJANGO_SECRET_KEY, DB_HOST/DB_NAME/DB_USER/DB_PASSWORD, DB_SCHEMA=balasore_cms,
 #    REVALIDATE_SECRET. Leave DJANGO_DEBUG/ALLOWED_HOSTS alone — docker-compose.yml
 #    overrides those with production values regardless of what the file says.
@@ -56,10 +58,16 @@ cp .env.deploy.example .env
 # 3. Build and start.
 docker compose up -d --build
 
-# 4. Apply migrations yourself, when ready — the containers never run them automatically.
-docker compose exec backend python manage.py migrate
+# 4. Check what the database already holds — read-only, changes nothing.
+docker compose exec backend python manage.py db_check
 
-# 5. If this is a fresh database, create an admin login.
+# 5. Set up the schema, when ready. The containers never do this automatically, and the
+#    order matters: this app READS the existing legacy content tables, so 0001 is faked
+#    rather than applied (it describes tables that are already there). A plain `migrate`
+#    on its own would try to create them and fail. See Backend/README.md.
+docker compose exec backend python manage.py migrate cms 0001 --fake
+docker compose exec backend python manage.py migrate
+docker compose exec backend python manage.py setup_aliases
 docker compose exec backend python manage.py createsuperuser
 ```
 
