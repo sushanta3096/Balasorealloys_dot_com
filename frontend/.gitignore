@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...but the templates carry no values and belong in the repo, so that whoever
+# deploys can see which variables have to be set. Real .env/.env.local/
+# .env.production files stay ignored by the line above.
+!.env.example
+!.env.production.example
 
 # vercel
 .vercel
