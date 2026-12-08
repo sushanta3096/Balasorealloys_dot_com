@@ -75,14 +75,6 @@ export default function Footer() {
               );
             })}
           </div>
-          <div className="flex gap-3">
-            <a href="https://odisha.gov.in/en/all-tenders" target="_blank" rel="noopener" className="overflow-hidden rounded-xl ring-1 ring-white/10 transition hover:ring-gold-400/50">
-              <img src="/images/tender.jpg" alt="Tenders" className="h-14 w-28 object-cover" />
-            </a>
-            <a href="https://intranet.balasorealloys.in/" target="_blank" rel="noopener" className="overflow-hidden rounded-xl ring-1 ring-white/10 transition hover:ring-gold-400/50">
-              <img src="/images/Intranet.jpg" alt="Intranet login" className="h-14 w-28 object-cover" />
-            </a>
-          </div>
         </div>
       </div>
 

@@ -11,3 +11,6 @@ Backend/logs/
 
 # Deployment secrets for docker compose (REVALIDATE_SECRET) - keep off git
 .env
+
+# transfer archives of upload/ (multi-GB, and the folder itself is ignored above)
+*.tar.gz
