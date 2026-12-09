@@ -10,9 +10,9 @@ import type { NavItem } from "@/lib/types";
 const isExternal = (url: string) => /^https?:\/\//i.test(url);
 
 /** Highlighted menu entry (Balasore Connect). */
-function HighlightLink({ item }: { item: NavItem }) {
+function HighlightLink({ item, onClick }: { item: NavItem; onClick?: () => void }) {
   return (
-    <a href={item.url ?? "#"} target="_blank" rel="noopener"
+    <a href={item.url ?? "#"} target="_blank" rel="noopener" onClick={onClick}
        className="mt-1 flex items-center gap-3 rounded-xl border border-gold-200 bg-gradient-to-r from-gold-50 to-gold-100 px-3 py-2.5 transition hover:border-gold-400 hover:shadow-[var(--shadow-gold)]">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-gold-400 to-gold-500 text-white">
         <Globe2 className="h-5 w-5" aria-hidden />
@@ -27,12 +27,13 @@ function HighlightLink({ item }: { item: NavItem }) {
   );
 }
 
-function ItemLink({ item, className, children }: { item: NavItem; className: string; children?: React.ReactNode }) {
+function ItemLink({ item, className, children, onClick }:
+  { item: NavItem; className: string; children?: React.ReactNode; onClick?: () => void }) {
   const body = children ?? item.title;
   if (!item.url) return <span className={className}>{body}</span>;
   if (isExternal(item.url))
-    return <a href={item.url} target="_blank" rel="noopener" className={className}>{body}</a>;
-  return <Link href={item.url} className={className}>{body}</Link>;
+    return <a href={item.url} target="_blank" rel="noopener" className={className} onClick={onClick}>{body}</a>;
+  return <Link href={item.url} className={className} onClick={onClick}>{body}</Link>;
 }
 
 /** Desktop (xl+): centred menu with hover/focus dropdown cards. Smaller screens: slide-down panel. */
@@ -40,6 +41,12 @@ export default function Nav({ items }: { items: NavItem[] }) {
   const pathname = decodeURIComponent(usePathname()).toLowerCase();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<number | null>(null);
+  // desktop dropdown closed by a click on one of its links; it reopens once the mouse leaves and comes back
+  const [dismissed, setDismissed] = useState<number | null>(null);
+  const dismiss = (id: number) => {
+    setDismissed(id);
+    (document.activeElement as HTMLElement | null)?.blur();
+  };
 
   // close the mobile menu after navigating (state reset during render, no effect needed)
   const [lastPath, setLastPath] = useState(pathname);
@@ -61,9 +68,10 @@ export default function Nav({ items }: { items: NavItem[] }) {
             const active = isActive(item);
             const align = index < items.length / 2 ? "left-0" : "right-0"; // keep dropdowns on screen
             return (
-              <li key={item.id} className="group relative">
+              <li key={item.id} className="group relative" onMouseLeave={() => { if (dismissed === item.id) setDismissed(null); }}>
                 <ItemLink
                   item={item}
+                  onClick={item.children.length > 0 ? () => dismiss(item.id) : undefined}
                   className={`relative flex items-center gap-1 whitespace-nowrap px-2.5 py-6 text-[13.5px] font-medium transition-colors 2xl:px-3.5 2xl:text-[14.5px]
                     ${active ? "text-gold-600" : "text-ink-700 hover:text-gold-600"}`}
                 >
@@ -74,13 +82,14 @@ export default function Nav({ items }: { items: NavItem[] }) {
                 </ItemLink>
                 {item.children.length > 0 && (
                   <div className={`invisible absolute ${align} top-full z-50 translate-y-1 pt-1 opacity-0 transition
-                                  group-hover:visible group-hover:translate-y-0 group-hover:opacity-100
-                                  group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100`}>
+                                  ${dismissed === item.id ? "" : `group-hover:visible group-hover:translate-y-0 group-hover:opacity-100
+                                  group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100`}`}>
                     <ul className={`card grid gap-0.5 p-2 ${item.children.length > 6 ? "w-[30rem] grid-cols-2" : "w-72"}`}>
                       {item.children.map((child) => (
                         <li key={child.id} className={child.highlight ? "col-span-full" : ""}>
-                          {child.highlight ? <HighlightLink item={child} /> : <ItemLink
+                          {child.highlight ? <HighlightLink item={child} onClick={() => dismiss(item.id)} /> : <ItemLink
                             item={child}
+                            onClick={() => dismiss(item.id)}
                             className={`block rounded-lg px-3 py-2 text-sm transition hover:bg-gold-50 hover:text-gold-700
                               ${isActive(child) ? "bg-gold-50 font-semibold text-gold-700" : "text-ink-700"}`}
                           />}

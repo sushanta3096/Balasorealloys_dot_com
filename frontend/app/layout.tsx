@@ -31,6 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {/* without JavaScript, show content that would otherwise wait for its scroll animation */}
+        <noscript>
+          <style>{`[data-reveal],[data-reveal]>*,[data-word]{opacity:1!important}`}</style>
+        </noscript>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:shadow">Skip to content</a>
         <Header />
         <main id="main" className="flex-1">{children}</main>

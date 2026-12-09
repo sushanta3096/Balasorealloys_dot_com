@@ -59,7 +59,9 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   const parents = section.breadcrumb.filter((c) => c.id !== section.id);
   const crumbs = [...parents, { id: section.id, title: section.title, url: null }];
   // CMS pages that bring their own designed layout get the full width and no extra card
-  const richHtml = !!data.html && /display:\s*(grid|flex)|linear-gradient|grid-template/i.test(data.html);
+  // (so do pages whose tables lib/html.ts turns into card grids, which also need no outer shadow box)
+  const cardGrid = !!data.html && /class="(info-grid|doc-list)\b/.test(normalizeHtml(data.html));
+  const richHtml = cardGrid || (!!data.html && /display:\s*(grid|flex)|linear-gradient|grid-template/i.test(data.html));
   const href = (q: Query) => {
     const qs = new URLSearchParams(Object.entries({ ...query, ...q }).filter(([, v]) => v) as [string, string][]).toString();
     return qs ? `${base}?${qs}` : base;
@@ -68,7 +70,7 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   let body: React.ReactNode = null;
 
   if (data.html !== undefined) {
-    body = data.html ? <CmsHtml html={data.html} plain={richHtml} className={richHtml ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
+    body = data.html ? <CmsHtml html={data.html} plain={richHtml} className={richHtml && !cardGrid ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
   } else if (data.media) {
     const m = data.media;
     body = (

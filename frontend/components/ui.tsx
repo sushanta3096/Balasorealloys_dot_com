@@ -1,19 +1,9 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 
-/** The B·A·L ring mark of the logo, drawn as SVG so it is sharp at every size. */
+/** The official B·A·L logo (public/images/bal-logo.png, 449×162, transparent background). */
 export function BalMark({ className = "h-10 w-auto" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 114 40" className={className} role="img" aria-label="BAL">
-      {[20, 57, 94].map((cx, i) => (
-        <g key={cx}>
-          <circle cx={cx} cy="20" r="17" fill="#fff" stroke="var(--color-logo-red)" strokeWidth="3.2" />
-          <text x={cx} y="27.5" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700"
-                fontSize="21" fill="var(--color-logo-blue)">{"BAL"[i]}</text>
-        </g>
-      ))}
-    </svg>
-  );
+  return <img src="/images/bal-logo.png" alt="BAL" width={449} height={162} className={className} />;
 }
 
 /** Renders a title with its last word (or the given words) in gold. */

@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 
 import { api } from "@/lib/api";
 import type { NavItem } from "@/lib/types";
+import { ScrollProgress } from "./Motion";
 import Nav from "./Nav";
 import { BalMark } from "./ui";
 
@@ -28,8 +29,8 @@ export default async function Header() {
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Balasore Alloys Limited – home">
           <BalMark className="h-9 w-auto sm:h-10" />
           <span className="hidden leading-tight sm:block xl:hidden 2xl:block">
-            <span className="block font-display text-lg font-bold text-ink-900">Balasore Alloys</span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.28em] text-ink-400">Ferro Alloy Excellence</span>
+            <span className="block font-display text-lg font-bold text-logo-blue">Balasore Alloys</span>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-logo-red">Ferro Alloy Excellence</span>
           </span>
         </Link>
 
@@ -42,6 +43,7 @@ export default async function Header() {
           </Link>
         </div>
       </div>
+      <ScrollProgress />
     </header>
   );
 }
