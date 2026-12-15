@@ -6,7 +6,11 @@
 #   Admin:    https://balasorealloys.in/wadmin/
 #   Internal: http://192.168.10.29:3079          (container nginx; with DJANGO_SECURE on, Django
 #                                                 redirects it to https, so use the domain)
-#   Backend:  http://192.168.10.29:8107          (Django direct, for debugging)
+#   Backend:  http://127.0.0.1:8107              (Django/waitress. The frontend container
+#                                                 fetches its page data here over loopback,
+#                                                 sending X-Forwarded-Proto: https so
+#                                                 DJANGO_SECURE does not redirect it; from a
+#                                                 browser, :8107 now redirects to https too)
 #
 # ---------------------------------------------------------------------------------------
 # network_mode: host on every service — deliberately, not a custom bridge network.

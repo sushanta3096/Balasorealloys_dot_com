@@ -20,7 +20,11 @@ async function get<T>(path: string, { revalidate = REVALIDATE }: { revalidate?: 
     try {
       const res = await fetch(`${BACKEND_URL}/api/${path}`, {
         next: { revalidate },
-        headers: { Accept: "application/json" },
+        // In production Django runs with DJANGO_SECURE (an https redirect that trusts
+        // X-Forwarded-Proto). This server-to-server call on loopback skips nginx, so without
+        // the header Django would redirect it to https://127.0.0.1:8107, where nothing
+        // listens, and every page would lose its data. The visitor's request was https.
+        headers: { Accept: "application/json", "X-Forwarded-Proto": "https" },
       });
       if (res.status === 404) throw new NotFoundError(path);
       if (res.ok) return (await res.json()) as T;
