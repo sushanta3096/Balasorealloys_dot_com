@@ -10,18 +10,18 @@ log = logging.getLogger(__name__)
 
 
 def _post():
-    req = urllib.request.Request(f"{settings.FRONTEND_URL}/revalidate", method="POST", data=b"",
+    req = urllib.request.Request(f"{settings.FRONTEND_INTERNAL_URL}/revalidate", method="POST", data=b"",
                                  headers={"X-Revalidate-Secret": settings.REVALIDATE_SECRET})
     try:
         with urllib.request.urlopen(req, timeout=5) as resp:
             resp.read()
     except Exception as exc:          # the site still refreshes by itself within a minute
-        log.warning("Website refresh failed (%s): %s", settings.FRONTEND_URL, exc)
+        log.warning("Website refresh failed (%s): %s", settings.FRONTEND_INTERNAL_URL, exc)
 
 
 def refresh_site():
     """Best effort, after the transaction commits, without slowing down the admin."""
-    if settings.FRONTEND_URL and settings.REVALIDATE_SECRET:
+    if settings.FRONTEND_INTERNAL_URL and settings.REVALIDATE_SECRET:
         transaction.on_commit(lambda: threading.Thread(target=_post, daemon=True).start())
 
 

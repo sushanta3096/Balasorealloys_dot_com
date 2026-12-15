@@ -32,7 +32,7 @@ COPY . .
 #
 # Rebuild the image after changing any of them — docker compose up -d --build.
 ARG BACKEND_URL=http://127.0.0.1:8107
-ARG NEXT_PUBLIC_SITE_URL=http://192.168.10.29:3079
+ARG NEXT_PUBLIC_SITE_URL=https://balasorealloys.in
 ARG NEXT_PUBLIC_GA_ID=
 ENV BACKEND_URL=$BACKEND_URL \
     NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \

@@ -5,15 +5,167 @@
  */
 const SITE = /^https?:\/\/(www\.)?balasorealloys\.com(?=\/|$)/i;
 
-export function normalizeHtml(html: string | undefined | null): string {
+import { cardImageFor } from "./cardImages";
+import { HERO_FILLERS, heroImagePath, heroKeysFor } from "./heroImages";
+
+/**
+ * @param taken images already used on this page — the hero, typically — so the body does
+ *   not show the same photograph a second time.
+ */
+export function normalizeHtml(html: string | undefined | null, taken: Iterable<string> = []): string {
   if (!html) return "";
-  return documentTablesToCards(infoTablesToCards(html.replace(/<script[\s\S]*?<\/script>/gi, "")))
+  const cms = documentTablesToCards(infoTablesToCards(html.replace(/<script[\s\S]*?<\/script>/gi, "")));
+  return assignImages(iconCardsToPhotoCards(featureGridsToRows(cms)), taken)
     .replace(/\s(src|href)\s*=\s*(["'])\s*([^"']*)\2/gi, (_m, attr: string, q: string, url: string) => {
       let u = url.trim().replace(SITE, "");
       if (u === "") u = "/";
       if (!/^(\/|#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(u)) u = "/" + u.replace(/^\.\//, "");
       return ` ${attr}=${q}${u}${q}`;
     });
+}
+
+/* ---------------------------------------------------------------- feature rows
+ * Editors build feature blocks in the admin as a grid of narrow cards, each an emoji in
+ * a coloured tile beside an <h3> and a paragraph. Four of those side by side give every
+ * block the same cramped column and the same stock emoji.
+ *
+ * Here such a grid becomes a run of full-width rows that alternate: picture left and
+ * words right, then the other way about — the layout the corporate sites in ref_images
+ * use. The picture is chosen from the row's own heading, the way page heroes are.
+ *
+ * Deliberately narrow. Every child of the grid must parse as one of these cards — an
+ * emoji-only tile, a heading, and a body — or the grid is left exactly as written, which
+ * is what keeps the stat tiles (no heading) and every other editor table untouched.
+ */
+const EMOJI_TILE =
+  /<div\s+style="([^"]*?)"\s*>\s*((?:&#(?:x[0-9a-f]+|\d+);|[\s←-⯿\u{1F000}-\u{1FAFF}️‍])+)\s*<\/div>/giu;
+const H3 = /<h3\b[^>]*>([\s\S]*?)<\/h3>/i;
+
+/** The inner HTML of the <div> opening at `open`, and the offset just past its </div>. */
+function balancedDiv(html: string, open: number): { inner: string; end: number } | null {
+  const gt = html.indexOf(">", open);
+  if (gt < 0) return null;
+  const tags = /<\/?div\b/gi;
+  tags.lastIndex = gt + 1;
+  let depth = 1;
+  for (let m = tags.exec(html); m; m = tags.exec(html)) {
+    depth += m[0][1] === "/" ? -1 : 1;
+    if (depth === 0) {
+      const close = html.indexOf(">", m.index);
+      return close < 0 ? null : { inner: html.slice(gt + 1, m.index), end: close + 1 };
+    }
+  }
+  return null;
+}
+
+/** The <div> children of a block, each as its own inner HTML. */
+function childDivs(inner: string): string[] {
+  const out: string[] = [];
+  for (let i = 0; ; ) {
+    const open = inner.indexOf("<div", i);
+    if (open < 0) return out;
+    const block = balancedDiv(inner, open);
+    if (!block) return out;
+    out.push(block.inner);
+    i = block.end;
+  }
+}
+
+type Feature = { heading: string; body: string; glyph: string };
+
+/** A card is an emoji tile, a heading and something to read. Anything else is not. */
+function asFeature(card: string): Feature | null {
+  EMOJI_TILE.lastIndex = 0;
+  const tile = EMOJI_TILE.exec(card);
+  if (!tile) return null;
+  const [whole, style, glyph] = tile;
+  // a fixed-size box, not a paragraph that happens to open with an emoji
+  if (!/\bwidth\s*:/i.test(style) || !/\bheight\s*:/i.test(style)) return null;
+  if (!decodeEntities(glyph).replace(/[\s️‍]/g, "")) return null;
+  const h3 = card.match(H3);
+  if (!h3) return null;
+  const heading = textOf(h3[1]);
+  if (!heading) return null;
+  // Governance cards (board committees, directors) are lists of people: they stay a grid of
+  // cards (a photo band each, from iconCardsToPhotoCards) rather than becoming wide rows.
+  if (/committee|\bboard\b|director|governance|\bcouncil\b/i.test(heading)) return null;
+  const body = card.replace(whole, "").replace(h3[0], "")
+    .replace(/<div[^>]*>(?:\s|<br\s*\/?>)*<\/div>/gi, "")   // the flex row they shared
+    .trim();
+  return textOf(body) ? { heading, body, glyph } : null;
+}
+
+function featureGridsToRows(html: string): string {
+  const GRIDS = /<div\s+[^>]*style="[^"]*display:\s*grid[^"]*"[^>]*>/gi;
+  let out = "";
+  let cursor = 0;
+  for (let m = GRIDS.exec(html); m; m = GRIDS.exec(html)) {
+    if (m.index < cursor) continue;
+    const grid = balancedDiv(html, m.index);
+    if (!grid) continue;
+    const cards = childDivs(grid.inner);
+    if (cards.length < 2) continue;
+    const features = cards.map(asFeature);
+    if (features.some((f) => !f)) continue;
+
+    const rows = (features as Feature[]).map((f, i) =>
+      `<section class="feature-row">` +
+        `<figure class="feature-row-media" data-pick="${attr(f.heading)}"></figure>` +
+        `<div class="feature-row-body"><span class="feature-row-index">${String(i + 1).padStart(2, "0")}</span>` +
+        `<h3>${f.heading}</h3><div class="feature-row-text">${f.body}</div></div></section>`);
+    out += html.slice(cursor, m.index) + `<div class="feature-rows not-prose">${rows.join("")}</div>`;
+    cursor = grid.end;
+    GRIDS.lastIndex = grid.end;
+  }
+  return out + html.slice(cursor);
+}
+
+const attr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+/**
+ * Fills in the pictures once the page's shape is settled, left to right down the
+ * document, so the block a visitor meets first gets the closest match. One photograph
+ * per page: a heading whose own images are taken falls through to its rule's
+ * alternates, then to a filler, because the same picture twice reads as a slip.
+ */
+function assignImages(html: string, taken: Iterable<string>): string {
+  // The last few pictures placed, the page's hero among them. A photograph may come
+  // round again further down the page — a repeat of the right one beats a stand-in —
+  // but never close to itself, which is what reads as a mistake.
+  const recent = [...taken];
+  const apart = (k: string) => !recent.slice(-3).includes(k);
+
+  return html.replace(/<figure class="([^"]*)" data-pick="([^"]*)"><\/figure>/g, (_m, cls: string, heading: string) => {
+    const title = decodeEntities(heading);
+    // a picture made for this very heading wins, and spends no keyword photograph
+    let src = cardImageFor(title);
+    if (!src) {
+      const keys = heroKeysFor(title);
+      const key = keys.find(apart) ?? HERO_FILLERS.find(apart) ?? keys[0] ?? "default";
+      recent.push(key);
+      src = heroImagePath(key);
+    }
+    return `<figure class="${cls}"><img src="${src}" alt="" loading="lazy" decoding="async"></figure>`;
+  });
+}
+
+/**
+ * Emoji tiles outside such a grid — the numbered steps of a value-chain strip, say, which
+ * is a shape worth keeping — swap the emoji for a band of the same photography in place.
+ */
+function iconCardsToPhotoCards(html: string): string {
+  return html.replace(new RegExp(EMOJI_TILE.source + /\s*(<h3\b[^>]*>)([\s\S]*?)<\/h3>/.source, "giu"),
+    (whole, style: string, glyph: string, h3open: string, heading: string) => {
+      if (!/\bwidth\s*:/i.test(style) || !/\bheight\s*:/i.test(style)) return whole;
+      const title = textOf(heading);
+      if (!title || !decodeEntities(glyph).replace(/[\s️‍]/g, "")) return whole;
+      return `<figure class="cms-card-media not-prose" data-pick="${attr(title)}"></figure>${h3open}${heading}</h3>`;
+    })
+    // The row that sat the tile beside its heading: lift the photo out above it and keep the
+    // row around the heading alone. The row carries the editor's spacing and the divider
+    // under the title, so every card's title and content still line up across the grid.
+    .replace(/<div\s+(style="[^"]*display:\s*flex[^"]*")\s*>\s*(<figure class="cms-card-media[^>]*>[\s\S]*?<\/figure>)\s*(<h3\b[\s\S]*?<\/h3>)\s*<\/div>/gi,
+      "$2<div $1>$3</div>");
 }
 
 /* ---------------------------------------------------------------- document lists

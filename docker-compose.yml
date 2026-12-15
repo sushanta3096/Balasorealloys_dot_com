@@ -1,9 +1,11 @@
-# Deployment for the Balasore Alloys website on server 192.168.10.29 — reached directly by
-# IP, no domain/TLS in front by default (deploy/nginx/www.balasorealloys.com.host.conf adds
-# that later if wanted).
+# Deployment for the Balasore Alloys website on server 192.168.10.29, served as
+# https://balasorealloys.in. TLS ends at the HOST's nginx (deploy/nginx/balasorealloys.in.host.conf,
+# installed outside Docker), which forwards everything to the nginx container on 3079.
 #
-#   Website:  http://192.168.10.29:3079          (nginx -> Next.js + Django)
-#   Admin:    http://192.168.10.29:3079/wadmin/
+#   Website:  https://balasorealloys.in           (www.balasorealloys.in redirects here)
+#   Admin:    https://balasorealloys.in/wadmin/
+#   Internal: http://192.168.10.29:3079          (container nginx; with DJANGO_SECURE on, Django
+#                                                 redirects it to https, so use the domain)
 #   Backend:  http://192.168.10.29:8107          (Django direct, for debugging)
 #
 # ---------------------------------------------------------------------------------------
@@ -66,21 +68,25 @@ services:
       # variables already present in the environment, so whatever the server's .env happens
       # to say about DEBUG or hosts, the deployed stack still runs with these.
       DJANGO_DEBUG: "False"
-      # Every name/IP the site answers to. Add the hostname here too when putting a domain
-      # in front (deploy/nginx/www.balasorealloys.com.host.conf).
-      DJANGO_ALLOWED_HOSTS: "192.168.10.29,localhost,127.0.0.1"
+      # Every name/IP the site answers to: the domain (deploy/nginx/balasorealloys.in.host.conf),
+      # plus the server's IP and loopback for internal calls.
+      DJANGO_ALLOWED_HOSTS: "balasorealloys.in,www.balasorealloys.in,192.168.10.29,localhost,127.0.0.1"
       # Origins allowed to POST the admin and the website forms. The browser sends the
-      # address in its URL bar, which is the nginx port, not Django's.
-      DJANGO_CSRF_TRUSTED_ORIGINS: "http://192.168.10.29:3079,http://192.168.10.29:8107"
-      FRONTEND_ORIGINS: "http://192.168.10.29:3079"
-      # "View on site" links in the admin, and the target of the refresh-after-save call.
-      FRONTEND_URL: "http://192.168.10.29:3079"
+      # address in its URL bar, which is the domain, not Django's port.
+      DJANGO_CSRF_TRUSTED_ORIGINS: "https://balasorealloys.in,https://www.balasorealloys.in"
+      FRONTEND_ORIGINS: "https://balasorealloys.in"
+      # "View on site" links in the admin.
+      FRONTEND_URL: "https://balasorealloys.in"
+      # The refresh-after-save call goes straight to Next.js on loopback (the frontend
+      # service's PORT below), not out to the domain and back in.
+      FRONTEND_INTERNAL_URL: "http://127.0.0.1:3180"
       # From the .env file beside this one; must match the frontend service below and
       # Backend/.env. Never hard-code the value here — this file is committed.
       REVALIDATE_SECRET: "${REVALIDATE_SECRET}"
-      # Switch to "True" ONLY once HTTPS terminates in front (secure cookies, HSTS and an
-      # https redirect); over plain http on :3079 it would redirect in a loop.
-      DJANGO_SECURE: "False"
+      # Secure cookies, HSTS and an https redirect. Requires the host nginx with its TLS
+      # certificate in front (deploy/nginx/balasorealloys.in.host.conf). Set back to "False"
+      # to go back to plain http on :3079.
+      DJANGO_SECURE: "True"
 
       # Uploaded files. The default in settings.py is <repo>/upload, which inside the
       # container would resolve to /upload (one level above /app) — pinned here to the
@@ -109,7 +115,7 @@ services:
         # Compiled into the image by next build — see the long note in frontend/Dockerfile.
         # Changing any of these needs `docker compose up -d --build frontend`.
         BACKEND_URL: http://127.0.0.1:8107
-        NEXT_PUBLIC_SITE_URL: http://192.168.10.29:3079
+        NEXT_PUBLIC_SITE_URL: https://balasorealloys.in
         NEXT_PUBLIC_GA_ID: ""
     image: balasorealloys-frontend
     container_name: balasorealloys-frontend

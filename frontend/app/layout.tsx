@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import Script from "next/script";
 
 import Footer from "@/components/Footer";
@@ -11,8 +11,11 @@ import "./globals.css";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 // Self-hosted at build time by next/font (no request to Google from visitors' browsers).
+// Two families. Inter sets everything a visitor reads — body copy, the menu, forms — and
+// Montserrat, an open geometric sans, carries the headings at a light weight: large, airy
+// and crisp, after the Glencore reference, rather than heavy and bold.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", weight: ["500", "600", "700", "800"] });
+const display = Montserrat({ subsets: ["latin"], variable: "--font-display-face", display: "swap", weight: ["300", "400", "500", "600"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +32,7 @@ export const viewport: Viewport = { themeColor: "#143a7b" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
       <body className="flex min-h-screen flex-col">
         {/* without JavaScript, show content that would otherwise wait for its scroll animation */}
         <noscript>

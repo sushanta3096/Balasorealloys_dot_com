@@ -9,7 +9,7 @@ export default async function CareerApply({ searchParams }: PageProps<"/career-a
   const raw = (await searchParams).position;
   const position = (Array.isArray(raw) ? raw[0] : raw ?? "").slice(0, 200);
   return (
-    <PageShell title="Apply Online" banner="/images/banners/career.jpg" crumbs={[{ title: "Career", url: null }, { title: "Apply Online", url: null }]}>
+    <PageShell title="Apply Online" crumbs={[{ title: "Career", url: null }, { title: "Apply Online", url: null }]}>
       <DynamicForm formKey="career-apply" initial={position ? { position } : {}} />
     </PageShell>
   );

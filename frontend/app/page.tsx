@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import Link from "next/link";
@@ -7,22 +7,68 @@ import {
   Mountain, Newspaper, Recycle, Ship, Sparkles, Target, Users, Zap,
 } from "lucide-react";
 
-import HeroSlider from "@/components/HeroSlider";
+import HeroCopy from "@/components/HeroCopy";
+import HeroFill from "@/components/HeroFill";
+import ValueChain from "@/components/ValueChain";
 import MediaCard from "@/components/MediaCard";
-import { CountUp, LogoMarquee, Parallax, Reveal, RevealWords, Sparks } from "@/components/Motion";
+import { CountUp, LogoMarquee, Parallax, Reveal, Sparks } from "@/components/Motion";
 import Tabs from "@/components/Tabs";
 import { ArrowLink, Badge, SectionHeading } from "@/components/ui";
 import { api } from "@/lib/api";
 
 export const revalidate = 60;
 
+// The ferrochrome photograph asked for as the lead hero image. The copy in the project
+// (banners/products_new.jpg) is 892x453 with a "Products" panel baked into it, which is
+// too small and too busy for a window-height hero, so it is not used here. Drop the
+// original — at least 1800px wide, no baked text — at the path below and it becomes the
+// first slide, and takes precedence over the background film: no code change needed.
+const PRODUCT_HERO = "images/banners/products_hires.jpg";
+const PRODUCT_HERO_READY = existsSync(join(process.cwd(), "public", PRODUCT_HERO));
+
+// First one leads, and is the only slide fetched at high priority.
 const SLIDES = [
+  ...(PRODUCT_HERO_READY
+    ? [{ src: `/${PRODUCT_HERO}`, alt: "High carbon ferrochrome lumps produced at Balasore Alloys" }]
+    : []),
+  { src: "/images/banners/plant_exterior.jpg", alt: "Balasore Alloys Limited ferrochrome plant at Balasore, Odisha" },
   { src: "/images/banners/4.jpg", alt: "Balasore Connect – digital procurement platform", href: "https://connect.balasorealloys.in/" },
   { src: "/images/banners/advanced_tech.jpg", alt: "Advanced technology" },
   { src: "/images/banners/products_new.jpg", alt: "Our products" },
   { src: "/images/banners/3.jpg", alt: "Balasore Alloys plant" },
-  { src: "/images/banners/plant_exterior.jpg", alt: "Balasore Alloys Limited ferrochrome plant at Balasore, Odisha" },
 ];
+
+// Background film for the hero (public/videos). Replace hero.mp4 and hero-poster.jpg to change
+// it; if hero.mp4 is missing the hero falls back to the SLIDES photos above.
+// ?v= is the file's modified time, so browsers fetch a re-rendered film instead of a cached one.
+const HERO_MP4 = join(process.cwd(), "public", "videos", "hero.mp4");
+const HERO_WEBM = join(process.cwd(), "public", "videos", "hero.webm");
+// A function, read on each render (every 60 s at most), so a re-rendered film is picked up
+// without restarting the server.
+function heroVideo() {
+  const v = existsSync(HERO_MP4) ? Math.floor(statSync(HERO_MP4).mtimeMs / 1000) : 0;
+  if (!v) return null;
+  return {
+    src: `/videos/hero.mp4?v=${v}`,
+    webm: existsSync(HERO_WEBM) ? `/videos/hero.webm?v=${v}` : null,
+    poster: `/videos/hero-poster.jpg?v=${v}`,
+    label: "Balasore Alloys in film: chrome ore from the captive mines at Sukinda, the plant "
+      + "from the air, the furnace charge bed, tapping into the ladles, and the high carbon "
+      + "ferrochrome it yields",
+    description: "Mine to metal: Sukinda chrome ore, smelting and tapping at Balasore, "
+      + "and the ferrochrome it yields.",
+  };
+}
+
+// Photos for the "mine to metal" stages: public/images/mine-to-metal/<stage>.(jpg|jpeg|png|webp),
+// named after the stage slugs in components/ValueChain.tsx (mines, beneficiation, smelting,
+// quality, despatch, stainless).
+const STAGE_DIR = join(process.cwd(), "public", "images", "mine-to-metal");
+const STAGE_IMAGES: Record<string, string> = existsSync(STAGE_DIR)
+  ? Object.fromEntries(readdirSync(STAGE_DIR)
+      .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+      .map((f) => [f.replace(/\.[^.]+$/, "").toLowerCase(), `/images/mine-to-metal/${encodeURIComponent(f)}`]))
+  : {};
 
 // Figures from the Profile page in the CMS. Edit here when they change.
 const STATS = [
@@ -64,44 +110,71 @@ export default async function Home() {
 
   return (
     <>
-      {/* ---------------------------------------------------------------- hero */}
-      <section className="hero-bg relative overflow-hidden">
-        <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
-        {/* drifting glow */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <span className="orb -left-24 top-10 h-72 w-72 bg-gold-300/30" />
-          <span className="orb right-[8%] top-1/3 h-80 w-80 bg-logo-blue/15" style={{ animationDelay: "-6s" }} />
-          <span className="orb bottom-[-6rem] left-1/3 h-72 w-72 bg-gold-200/40" style={{ animationDelay: "-12s" }} />
-        </div>
-        <div className="container-x relative grid items-center gap-12 py-14 lg:grid-cols-[1fr_1.15fr] lg:py-20">
-          <div className="text-center lg:text-left">
-            <Reveal from="down" duration={700}>
-              <Badge icon={Sparkles}>Since 1984 · Balasore, Odisha</Badge>
-            </Reveal>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
-              <RevealWords parts={[
-                { text: "Powering" }, { text: "Stainless Steel", gold: true },
-                { text: "with Quality" }, { text: "Ferrochrome", gold: true },
-              ]} />
-            </h1>
-            <Reveal delay={650}>
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-500 lg:mx-0">
-                Part of the Ispat group, producing ferrochrome from captive chrome-ore mines since 1984. Two plants with a combined
-                capacity of 175,000 MTPA give us the flexibility to produce different grades as markets change.
-              </p>
-            </Reveal>
-            <Reveal delay={850} stagger={120} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/Products" className="btn-gold btn-sheen group px-6 py-3">
-                Explore products <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+      {/* ---------------------------------------------------------------- hero
+          One photograph, the height of the window, carrying the page on its own — after
+          the Triveni and Outokumpu references. No panel over it: the picture is darkened
+          evenly instead, so it stays legible as a picture while white type sits on it.
+          No grid, glow, ember or 3D either — restraint is the point.
+          74px is the header above it, so the hero ends exactly at the fold. */}
+      <section className="relative isolate flex min-h-svh w-full items-end overflow-hidden">
+        {/* The photograph wins over the film once it is in place — that is what the
+            file is dropped in for. Remove it again to get the film back. */}
+        <HeroFill slides={SLIDES} video={PRODUCT_HERO_READY ? null : heroVideo()} />
+        {/* The words sit along the foot of the picture, where the ground and the plant
+            are, and the sky is left alone. That lets the shading be a short rise from
+            the bottom edge — the way a caption sits under a photograph — instead of a
+            band drawn across the middle of the image, which read as a smear. Measured
+            on these frames it holds white type above 7:1 while the top two thirds of
+            the photograph are untouched. */}
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(9_40_82/0.92)_0%,rgb(9_40_82/0.78)_28%,rgb(9_40_82/0.42)_52%,rgb(9_40_82/0.12)_74%,transparent_90%)] lg:bg-[linear-gradient(to_top,rgb(9_40_82/0.92)_0%,rgb(9_40_82/0.74)_26%,rgb(9_40_82/0.34)_50%,transparent_78%)]" />
+        <div className="container-x relative w-full pb-16 pt-24 sm:pb-20 lg:pb-24 lg:pt-32">
+          {/* No text shadow anywhere in the hero: the type is held legible by the gradient
+              above, which is measured against these frames, not by a glow behind the glyphs. */}
+          <div className="max-w-[28.5rem]">
+            {/* Writes itself, holds, vanishes and writes again on a loop (components/HeroCopy).
+                Capitals, as on the reference: at this size it reads as a wordmark. */}
+            <HeroCopy
+              eyebrow="Since 1984 · Balasore, Odisha"
+              headline="Powering stainless steel with quality ferrochrome"
+              headlineClass="mt-4 text-[1.625rem] font-bold uppercase leading-[1.1] tracking-[0.005em] text-white sm:text-[2rem] xl:text-[2.25rem]"
+              leadClass="mt-4 text-base leading-[1.7] text-white/90 sm:text-[1.0625rem]"
+              lead={[
+                "Part of the Ispat group, producing ferrochrome from captive chrome-ore mines since ",
+                { count: 1984, from: 1900, grouping: false },
+                ". Two plants with a combined capacity of ",
+                { count: 175000, from: 0 },
+                " MTPA.",
+              ]}
+            />
+            <Reveal delay={600} stagger={120} className="mt-6 flex flex-wrap gap-2.5">
+              <Link href="/Products"
+                    className="group inline-flex items-center gap-2 bg-logo-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1774b4]">
+                Discover our offering <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
-              <a href="https://connect.balasorealloys.in/" target="_blank" rel="noopener" className="btn-outline px-6 py-3">
+              <a href="https://connect.balasorealloys.in/" target="_blank" rel="noopener"
+                 className="inline-flex items-center gap-2 border border-white/70 bg-transparent px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15">
                 Request a quote <ExternalLink className="h-4 w-4" />
               </a>
             </Reveal>
           </div>
-          <div className="relative">
-            <div aria-hidden className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-tr from-gold-200/40 via-transparent to-logo-blue/10 blur-2xl" />
-            <HeroSlider slides={SLIDES} />
+        </div>
+      </section>
+
+      {/* --------------------------------------------------------- value chain */}
+      <section className="bg-steel-50 py-20 sm:py-28">
+        <div className="container-x">
+          <Reveal from="down">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-600">The value chain</span>
+            <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-5xl">
+              From mine to metal, and the <span className="text-gold">stainless steel</span> it becomes
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-500">
+              Owning every step from the ore body to the despatched consignment is what lets us hold a grade
+              steady — and change it when a customer needs something different.
+            </p>
+          </Reveal>
+          <div className="mt-14 border border-steel-200">
+            <ValueChain images={STAGE_IMAGES} />
           </div>
         </div>
       </section>
@@ -112,7 +185,7 @@ export default async function Home() {
           {STATS.map(({ icon: Icon, value, from, grouping, unit, label }) => (
             <div key={label} className="group flex flex-col items-center px-4 py-10 text-center">
               <Icon className="h-6 w-6 text-gold-500 transition duration-500 group-hover:-translate-y-1 group-hover:scale-110" aria-hidden />
-              <dd className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+              <dd className="mt-3 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
                 <CountUp to={value} from={from} grouping={grouping} />
                 {unit && <span className="ml-1.5 text-2xl sm:text-3xl">{unit}</span>}
               </dd>
@@ -179,13 +252,13 @@ export default async function Home() {
       <section className="relative isolate overflow-hidden bg-ink-950 py-24 sm:py-32">
         <div aria-hidden className="absolute inset-0 -z-10">
           <span className="glow-breathe absolute bottom-[-30%] left-[55%] h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(240_150_40/0.45),rgb(200_80_20/0.15)_45%,transparent_70%)]" />
-          <span className="absolute inset-0 bg-[radial-gradient(50rem_20rem_at_10%_0%,rgb(214_176_67/0.12),transparent_70%)]" />
+          <span className="absolute inset-0 bg-[radial-gradient(50rem_20rem_at_10%_0%,rgb(29_143_216/0.14),transparent_70%)]" />
           <div className="hero-grid absolute inset-0 opacity-30 invert" />
         </div>
         <Sparks />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
           <Reveal stagger={140} from="left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
               <Flame className="h-3.5 w-3.5" /> Inside our plants
             </span>
             <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -218,7 +291,7 @@ export default async function Home() {
             </Parallax>
             <Parallax speed={0.22} className="absolute bottom-0 left-2 w-56 sm:left-6 sm:w-64">
               <Reveal from="zoom" duration={1100}>
-                <div className="float-turn rounded-3xl border border-gold-300/40 bg-gradient-to-br from-gold-300/25 via-gold-500/10 to-transparent p-6 shadow-[0_30px_60px_-20px_rgb(214_176_67/0.55)] backdrop-blur-md">
+                <div className="float-turn rounded-3xl border border-gold-300/40 bg-gradient-to-br from-gold-300/25 via-gold-500/10 to-transparent p-6 shadow-[0_30px_60px_-20px_rgb(29_143_216/0.5)] backdrop-blur-md">
                   <div className="flex justify-between text-base font-semibold text-gold-200"><span>24</span><span className="text-gold-300/80">51.996</span></div>
                   <div className="text-gold mt-4 font-display text-8xl font-extrabold leading-none">Cr</div>
                   <div className="mt-3 text-sm uppercase tracking-[0.25em] text-gold-200">Chromium</div>
@@ -342,12 +415,12 @@ export default async function Home() {
         <Reveal from="zoom" duration={1000}>
           {/* a light runs round the border */}
           <div className="relative overflow-hidden rounded-3xl p-0.5">
-            <span aria-hidden className="border-spin absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,rgb(227_199_102/0.9)_40deg,transparent_100deg,transparent_180deg,rgb(29_143_216/0.6)_220deg,transparent_280deg)]" style={{ transformOrigin: "center" }} />
+            <span aria-hidden className="border-spin absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,rgb(134_193_236/0.9)_40deg,transparent_100deg,transparent_180deg,rgb(29_143_216/0.6)_220deg,transparent_280deg)]" style={{ transformOrigin: "center" }} />
             <div className="relative overflow-hidden rounded-[calc(1.5rem-2px)] bg-ink-950 px-6 py-14 text-center sm:px-12 lg:py-20">
-              <div aria-hidden className="glow-breathe absolute inset-0 bg-[radial-gradient(40rem_20rem_at_50%_0%,rgb(214_176_67/0.25),transparent_70%)]" />
+              <div aria-hidden className="glow-breathe absolute inset-0 bg-[radial-gradient(40rem_20rem_at_50%_0%,rgb(29_143_216/0.25),transparent_70%)]" />
               <div aria-hidden className="hero-grid absolute inset-0 opacity-40 invert" />
               <Reveal stagger={120} delay={200} className="relative">
-                <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300">
+                <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
                   <Globe2 className="h-3.5 w-3.5" /> Balasore Connect
                 </span>
                 <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">

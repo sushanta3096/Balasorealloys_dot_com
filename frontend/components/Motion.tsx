@@ -77,8 +77,14 @@ export function Reveal({
   );
 }
 
-/** Headline that rises in word by word from behind a mask. `gold` parts use the gold gradient. */
-export function RevealWords({ parts, delay = 150, stagger = 75 }: { parts: { text: string; gold?: boolean }[]; delay?: number; stagger?: number }) {
+/** Headline that rises in word by word from behind a mask. `gold` parts use the accent:
+ *  the orange gradient by default, or the navy gradient with accent="blue". Over a
+ *  photograph use a flat colour — "solid" (orange) or "solidBlue" (the mark's blue,
+ *  lifted) — because a clipped gradient cannot take the text-shadow that keeps the rest
+ *  of the headline legible. */
+export function RevealWords({ parts, delay = 150, stagger = 75, accent = "gold" }: {
+  parts: { text: string; gold?: boolean }[]; delay?: number; stagger?: number; accent?: "gold" | "blue" | "solid" | "solidBlue";
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -94,13 +100,17 @@ export function RevealWords({ parts, delay = 150, stagger = 75 }: { parts: { tex
     setShown(true);
   }, [delay, stagger]);
 
+  const ACCENT = {
+    gold: "text-gold", blue: "text-blue",
+    solid: "text-gold-solid", solidBlue: "text-blue-solid",
+  } as const;
   const words = parts.flatMap((p) => p.text.split(/\s+/).filter(Boolean).map((w) => ({ w, gold: p.gold })));
   return (
     <span ref={ref} data-words="" data-shown={shown ? "" : undefined}>
       {words.map(({ w, gold }, i) => (
         <span key={i}>
           <span className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
-            <span data-word="" className={`inline-block ${gold ? "text-gold" : ""}`}>{w}</span>
+            <span data-word="" className={`inline-block ${gold ? ACCENT[accent] : ""}`}>{w}</span>
           </span>
           {i < words.length - 1 ? " " : ""}
         </span>
