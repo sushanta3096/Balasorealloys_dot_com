@@ -7,9 +7,12 @@ import DynamicForm from "@/components/DynamicForm";
 import Gallery from "@/components/Gallery";
 import MediaCard from "@/components/MediaCard";
 import PageShell from "@/components/PageShell";
+import TrainingGrid from "@/components/TrainingGrid";
+import { heroBannerFor, heroImageForTrail, heroKeysFor } from "@/lib/heroImages";
 import Pagination from "@/components/Pagination";
 import { NotFoundError, api } from "@/lib/api";
 import { normalizeHtml, stripHtml } from "@/lib/html";
+import { parseTrainings } from "@/lib/trainings";
 import type { SectionResponse } from "@/lib/types";
 import { Briefcase, CalendarDays, Camera, FileText, GraduationCap, MapPin, Sparkles } from "lucide-react";
 
@@ -61,6 +64,8 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   // CMS pages that bring their own designed layout get the full width and no extra card
   // (so do pages whose tables lib/html.ts turns into card grids, which also need no outer shadow box)
   const cardGrid = !!data.html && /class="(info-grid|doc-list)\b/.test(normalizeHtml(data.html));
+  // the hero has first claim on its photograph; the body then picks different ones
+  const heroKey = [section.title, ...parents.map((p) => p.title).reverse()].flatMap(heroKeysFor)[0] ?? "default";
   const richHtml = cardGrid || (!!data.html && /display:\s*(grid|flex)|linear-gradient|grid-template/i.test(data.html));
   const href = (q: Query) => {
     const qs = new URLSearchParams(Object.entries({ ...query, ...q }).filter(([, v]) => v) as [string, string][]).toString();
@@ -68,9 +73,13 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   };
 
   let body: React.ReactNode = null;
+  // the Learning & Development training table, shown as cards instead (lib/trainings.ts)
+  const trainings = parseTrainings(data.html);
 
-  if (data.html !== undefined) {
-    body = data.html ? <CmsHtml html={data.html} plain={richHtml} className={richHtml && !cardGrid ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
+  if (trainings) {
+    body = <TrainingGrid items={trainings} />;
+  } else if (data.html !== undefined) {
+    body = data.html ? <CmsHtml html={data.html} plain={richHtml} taken={[heroKey]} className={richHtml && !cardGrid ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
   } else if (data.media) {
     const m = data.media;
     body = (
@@ -194,6 +203,12 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
     <PageShell
       title={section.title}
       subtitle={subtitle}
+      /* A page called "Overview" says nothing; the section above it does. */
+      banner={heroImageForTrail(section.title, ...parents.map((p) => p.title).reverse())}
+      bannerCarriesTitle={heroBannerFor(section.title)?.carriesTitle}
+      bannerNarrow={heroBannerFor(section.title)?.narrow}
+      bannerNarrowCarriesTitle={heroBannerFor(section.title)?.narrowCarriesTitle}
+      bannerTextAt={heroBannerFor(section.title)?.textAt}
       badge={parents.at(-1)?.title ?? kindBadge}
       badgeIcon={data.gallery ? Camera : data.positions ? Briefcase : data.media ? CalendarDays : Sparkles}
       crumbs={crumbs}

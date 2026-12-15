@@ -21,7 +21,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
 ];
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const cls = "text-ink-400 transition hover:text-gold-300";
+  const cls = "text-ink-300 transition hover:text-gold-300";
   return href.startsWith("http") ? (
     <a href={href} target="_blank" rel="noopener" className={`${cls} inline-flex items-center gap-1`}>{children}<ArrowUpRight className="h-3 w-3" /></a>
   ) : (
@@ -31,7 +31,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 
 export default function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden bg-ink-950 text-sm">
+    <footer className="relative mt-24 overflow-hidden bg-navy-900 text-sm">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/60 to-transparent" />
 
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.1fr_3fr]">
@@ -40,14 +40,14 @@ export default function Footer() {
             <span className="rounded-xl bg-white p-1.5"><BalMark className="h-8 w-auto" /></span>
             <span className="font-display text-lg font-bold text-white">Balasore Alloys</span>
           </Link>
-          <p className="mt-5 max-w-xs leading-relaxed text-ink-400">
+          <p className="mt-5 max-w-xs leading-relaxed text-ink-300">
             One of India&apos;s leading producers of high carbon ferrochrome, from Balasore, Odisha, since 1984.
           </p>
-          <ul className="mt-5 space-y-2 text-ink-400">
+          <ul className="mt-5 space-y-2 text-ink-300">
             <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" /> <Link href="/Location-with-Road-Map" className="hover:text-gold-300">Balasore, Odisha, India</Link></li>
             <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" /> <a href="mailto:mail@balasorealloys.com" className="hover:text-gold-300">mail@balasorealloys.com</a></li>
           </ul>
-          <Social className="mt-6 text-ink-400" label="" />
+          <Social className="mt-6 text-ink-300" label="" />
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {COLUMNS.map((col) => (
@@ -61,25 +61,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/5">
-        <div className="container-x flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-2 text-ink-400">Suppliers:</span>
-            {[["Raw materials", "/vendor-offer-raw-materials"], ["Consumables", "/vendor-offer-consumables"],
-              ["Vendor registration", "https://balvendors.balasorealloys.in/"]].map(([label, href]) => {
-              const cls = "inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-ink-200 transition hover:border-gold-400/50 hover:text-gold-300";
-              return href.startsWith("http") ? (
-                <a key={href} href={href} target="_blank" rel="noopener" className={cls}>{label} <ArrowUpRight className="h-3 w-3" aria-hidden /></a>
-              ) : (
-                <Link key={href} href={href} className={cls}>{label}</Link>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-white/5 bg-black/20">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs text-ink-400 md:flex-row md:items-center md:justify-between">
+      <div className="border-t border-white/10 bg-navy-950">
+        <div className="container-x flex flex-col gap-2 py-5 text-xs text-ink-300 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Balasore Alloys Limited. All rights reserved. · CIN: L27101OR1984PLC001354</p>
           <p className="flex gap-5">
             <Link href="/site-map" className="hover:text-gold-300">Site Map</Link>

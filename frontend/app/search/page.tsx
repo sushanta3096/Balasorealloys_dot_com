@@ -35,7 +35,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
                 <Link href={r.url} className="card card-hover group flex gap-4 p-5">
                   <span className="icon-tile shrink-0">{r.kind === "Page" ? <FileText className="h-5 w-5" /> : <Newspaper className="h-5 w-5" />}</span>
                   <span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-700">{r.kind}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-gold-700">{r.kind}</span>
                     <span className="block font-display text-lg font-semibold text-ink-900 group-hover:text-gold-700">{r.title}</span>
                     <span className="mt-1 block text-sm text-ink-500">{r.snippet}</span>
                   </span>

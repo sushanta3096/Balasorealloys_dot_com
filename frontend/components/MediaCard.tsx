@@ -15,7 +15,7 @@ export default function MediaCard({ item, tag }: { item: MediaSummary; tag?: str
             <ImageIcon className="h-10 w-10" />
           </span>
         )}
-        {tag && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-700 backdrop-blur">{tag}</span>}
+        {tag && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-700 backdrop-blur">{tag}</span>}
       </Link>
       <div className="flex flex-1 flex-col p-5">
         {item.dateLabel && (

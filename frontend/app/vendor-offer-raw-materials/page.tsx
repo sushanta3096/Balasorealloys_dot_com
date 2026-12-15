@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Vendor Offer Form for Raw Materials"
 
 export default function FormPage() {
   return (
-    <PageShell title="Vendor Offer Form for Raw Materials" banner="/images/banners/vendor_offer.jpg" crumbs={[{ title: "Suppliers", url: null }, { title: "Vendor Offer Form for Raw Materials", url: null }]}>
+    <PageShell title="Vendor Offer Form for Raw Materials" crumbs={[{ title: "Suppliers", url: null }, { title: "Vendor Offer Form for Raw Materials", url: null }]}>
       <DynamicForm formKey="vendor-offer-raw-materials" />
     </PageShell>
   );

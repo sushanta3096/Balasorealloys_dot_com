@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   // `npm run build && npm start`, which behave exactly as before.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   poweredByHeader: false,
+  // No Next.js "N" badge in the corner during `next dev` (it never shows in production builds).
+  devIndicators: false,
   // Lets other machines on the LAN load `next dev` (scripts, hot reload). Dev only.
   allowedDevOrigins: ["192.168.2.161"],
   // Django (admin, legacy URLs) relies on trailing slashes; let each side handle its own.

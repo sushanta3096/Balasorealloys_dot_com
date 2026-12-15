@@ -63,35 +63,37 @@ export default function Nav({ items }: { items: NavItem[] }) {
     <>
       {/* desktop */}
       <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
-        <ul className="flex items-center">
+        <ul className="flex items-center gap-0">
           {items.map((item, index) => {
             const active = isActive(item);
             const align = index < items.length / 2 ? "left-0" : "right-0"; // keep dropdowns on screen
             return (
-              <li key={item.id} className="group relative" onMouseLeave={() => { if (dismissed === item.id) setDismissed(null); }}>
+              <li key={item.id} className="group relative py-4" onMouseLeave={() => { if (dismissed === item.id) setDismissed(null); }}>
                 <ItemLink
                   item={item}
                   onClick={item.children.length > 0 ? () => dismiss(item.id) : undefined}
-                  className={`relative flex items-center gap-1 whitespace-nowrap px-2.5 py-6 text-[13.5px] font-medium transition-colors 2xl:px-3.5 2xl:text-[14.5px]
-                    ${active ? "text-gold-600" : "text-ink-700 hover:text-gold-600"}`}
+                  className={`flex items-center gap-0.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium tracking-[0] transition-colors
+                    2xl:gap-1 2xl:px-3.5 2xl:text-[14px] 2xl:tracking-[0.005em]
+                    ${active ? "bg-logo-blue/10 text-[#13679f]" : "text-ink-800 hover:bg-ink-50 hover:text-[#13679f] group-hover:bg-ink-50 group-hover:text-[#13679f]"}`}
                 >
                   {item.title}
-                  {item.children.length > 0 && <ChevronDown className="h-3.5 w-3.5 transition group-hover:rotate-180" aria-hidden />}
-                  <span aria-hidden className={`absolute bottom-4 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-gold-500 transition-opacity
-                    ${active ? "opacity-100" : "opacity-0 group-hover:opacity-60"}`} />
+                  {item.children.length > 0 && <ChevronDown className="h-3 w-3 opacity-60 transition group-hover:rotate-180 group-hover:opacity-100 2xl:h-3.5 2xl:w-3.5" aria-hidden />}
                 </ItemLink>
                 {item.children.length > 0 && (
                   <div className={`invisible absolute ${align} top-full z-50 translate-y-1 pt-1 opacity-0 transition
                                   ${dismissed === item.id ? "" : `group-hover:visible group-hover:translate-y-0 group-hover:opacity-100
                                   group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100`}`}>
-                    <ul className={`card grid gap-0.5 p-2 ${item.children.length > 6 ? "w-[30rem] grid-cols-2" : "w-72"}`}>
+                    <ul className={`grid gap-0.5 rounded-2xl border border-ink-100 bg-white p-2 shadow-[0_18px_40px_-12px_rgb(12_20_40/0.28)]
+                                    ${item.children.length > 6 ? "w-[30rem] grid-cols-2" : "w-72"}`}>
                       {item.children.map((child) => (
                         <li key={child.id} className={child.highlight ? "col-span-full" : ""}>
                           {child.highlight ? <HighlightLink item={child} onClick={() => dismiss(item.id)} /> : <ItemLink
                             item={child}
                             onClick={() => dismiss(item.id)}
-                            className={`block rounded-lg px-3 py-2 text-sm transition hover:bg-gold-50 hover:text-gold-700
-                              ${isActive(child) ? "bg-gold-50 font-semibold text-gold-700" : "text-ink-700"}`}
+                            className={`block rounded-lg px-3.5 py-2.5 text-[14px] font-medium transition-colors
+                              ${isActive(child)
+                                ? "bg-[#eef6fc] font-semibold text-[#13679f] shadow-[inset_3px_0_0_var(--color-logo-blue)]"
+                                : "text-ink-800 hover:bg-ink-50 hover:text-ink-950"}`}
                           />}
                         </li>
                       ))}

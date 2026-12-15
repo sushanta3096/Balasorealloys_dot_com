@@ -10,13 +10,16 @@ export interface Slide {
 }
 
 /**
+ * "float": one large banner that drifts gently up and down; each new slide flies forward
+ *   out of depth towards the viewer.
  * "coverflow": the current banner in front, its neighbours angled at the sides; the row glides round.
  * "cube": the banners are faces of a cube that turns.
  */
-export type SliderEffect = "coverflow" | "cube";
+export type SliderEffect = "float" | "coverflow" | "cube";
 
 const CUBE_MS = 1200;
 const FLOW_MS = 900;
+const DEPTH_MS = 1050;
 const EASE = "cubic-bezier(.65,.05,.25,1)";
 const FLOW_EASE = "cubic-bezier(.25,.8,.25,1)";
 
@@ -41,7 +44,7 @@ function flowPose(o: number) {
  * Motion runs on the Web Animations API (not CSS transitions), so it plays reliably on every turn.
  * (Banners keep their own aspect ratio because they contain text.)
  */
-export default function HeroSlider({ slides, interval = 5000, effect = "coverflow" }:
+export default function HeroSlider({ slides, interval = 5000, effect = "float" }:
   { slides: Slide[]; interval?: number; effect?: SliderEffect }) {
   const n = slides.length;
   const [index, setIndex] = useState(0);
@@ -75,16 +78,22 @@ export default function HeroSlider({ slides, interval = 5000, effect = "coverflo
     return () => ro.disconnect();
   }, []);
 
-  // entrance: the stage swings in from the side in 3D
+  // entrance: the 3D stages swing in from the side; "float" simply rises into place, since
+  // a perspective swing would reintroduce exactly the 3D look it is meant to replace.
   useEffect(() => {
     stage.current?.animate(
-      [
-        { opacity: 0, transform: "rotateY(-32deg) rotateX(10deg) translateZ(-260px) translateX(60px)" },
-        { opacity: 1, transform: "rotateY(0) rotateX(0) translateZ(0) translateX(0)" },
-      ],
-      { duration: 1400, delay: 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" },
+      effect === "float"
+        ? [
+            { opacity: 0, transform: "perspective(1200px) translateZ(-620px)" },
+            { opacity: 1, transform: "perspective(1200px) translateZ(0)" },
+          ]
+        : [
+            { opacity: 0, transform: "rotateY(-32deg) rotateX(10deg) translateZ(-260px) translateX(60px)" },
+            { opacity: 1, transform: "rotateY(0) rotateX(0) translateZ(0) translateX(0)" },
+          ],
+      { duration: effect === "float" ? 1000 : 1400, delay: 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" },
     );
-  }, []);
+  }, [effect]);
 
   const cubeFace = useCallback((deg: number) => `translateZ(${-half}px) rotateY(${deg}deg) translateZ(${half}px)`, [half]);
 
@@ -119,6 +128,29 @@ export default function HeroSlider({ slides, interval = 5000, effect = "coverflo
           ],
           { duration: CUBE_MS, easing: "ease-in-out" },
         ),
+      ];
+    } else if (effect === "float") {
+      // The new banner travels toward the viewer: it starts far back down the z-axis —
+      // perspective makes that read as small and distant — rushes forward, overshoots
+      // very slightly past the frame, then settles. The outgoing one keeps coming and
+      // passes the viewer, fading as it goes, so the two read as a stack of images
+      // flying at you rather than a dissolve.
+      //
+      // The frame clips them (overflow-hidden), so it acts as a window onto that depth.
+      // The floating drift lives on a wrapper element above this one, which is why these
+      // keyframes can own `transform` outright without the two fighting over it.
+      const opts: KeyframeAnimationOptions = { duration: DEPTH_MS, easing: "cubic-bezier(.22,.7,.26,1)" };
+      anims = [
+        faces.current[from]?.animate([
+          { opacity: 1, transform: "translateZ(0)" },
+          { opacity: 0, transform: "translateZ(240px)" },
+        ], { ...opts, easing: "cubic-bezier(.5,0,.85,.4)" }),
+        faces.current[to]?.animate([
+          { opacity: 0, transform: "translateZ(-760px)", offset: 0 },
+          { opacity: 1, transform: "translateZ(-180px)", offset: 0.45 },
+          { opacity: 1, transform: "translateZ(54px)", offset: 0.78 },
+          { opacity: 1, transform: "translateZ(0)", offset: 1 },
+        ], opts),
       ];
     } else {
       const opts: KeyframeAnimationOptions = { duration: FLOW_MS, easing: FLOW_EASE };
@@ -165,6 +197,9 @@ export default function HeroSlider({ slides, interval = 5000, effect = "coverflo
   }
 
   const coverflow = effect === "coverflow";
+  const floating = effect === "float";
+  // coverflow and float both sit their dots under the image; the cube keeps them inside it
+  const controlsBelow = coverflow || floating;
 
   const controls = n > 1 && (
     <>
@@ -176,7 +211,7 @@ export default function HeroSlider({ slides, interval = 5000, effect = "coverflo
               className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink-800 opacity-0 shadow backdrop-blur transition hover:bg-white group-hover:opacity-100 focus:opacity-100">
         <ChevronRight className="h-5 w-5" />
       </button>
-      <div className={`absolute left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full px-2.5 py-1.5 backdrop-blur ${coverflow ? "-bottom-12 bg-ink-900/80" : "bottom-3 bg-black/30"}`}>
+      <div className={`absolute left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full px-2.5 py-1.5 backdrop-blur ${controlsBelow ? "-bottom-12 bg-ink-900/80" : "bottom-3 bg-black/30"}`}>
         <button type="button" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
                 className="mr-1 flex h-4 w-4 items-center justify-center text-white/80 hover:text-white">
           {stopped ? <Play className="h-3 w-3 fill-current" /> : <Pause className="h-3 w-3 fill-current" />}
@@ -191,22 +226,58 @@ export default function HeroSlider({ slides, interval = 5000, effect = "coverflo
   );
 
   return (
-    <div style={{ perspective: "1600px" }} className={coverflow ? "pb-14" : undefined}>
+    <div style={floating ? undefined : { perspective: "1600px" }} className={controlsBelow ? "pb-14" : undefined}>
       <section
         ref={stage}
         aria-roledescription="carousel"
         aria-label="Highlights"
         className="group relative"
-        style={{
+        style={floating ? undefined : {
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transition: hovered ? "transform 0.15s ease-out" : "transform 0.8s cubic-bezier(.2,.8,.2,1)",
           transformStyle: "preserve-3d",
         }}
         onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => { setHovered(false); setTilt({ x: 0, y: 0 }); }}
-        onMouseMove={onMove}
+        onMouseLeave={() => { setHovered(false); if (!floating) setTilt({ x: 0, y: 0 }); }}
+        onMouseMove={floating ? undefined : onMove}
       >
-        {coverflow ? (
+        {floating ? (
+          // ----------------------------------------------------------------- float
+          // One banner at full column width — no side cards and no 3D, so it reads much
+          // larger than coverflow, where the front card was inset 12% on each side.
+          <div ref={frame} className="relative aspect-[892/453] w-full">
+            {/* The drift sits on its own wrapper so the cross-fade below can animate the
+                slides' own transform without the two fighting over one property. */}
+            <div className="hero-float absolute inset-0">
+              {/* perspective makes the slides' translateZ read as real depth; without it
+                  they would simply fade. overflow-hidden turns this into a window onto it. */}
+              <div className="relative h-full w-full overflow-hidden rounded-3xl bg-ink-950 shadow-[0_50px_90px_-30px_rgb(15_22_38/0.55)] ring-1 ring-ink-900/10"
+                   style={{ perspective: "1200px" }}>
+                {slides.map((s, i) => {
+                  const img = <img src={s.src} alt={s.alt} draggable={false} className="h-full w-full object-cover"
+                                   fetchPriority={i === 0 ? "high" : "low"} />;
+                  return (
+                    <div
+                      key={s.src}
+                      ref={(el) => { faces.current[i] = el; }}
+                      aria-hidden={i !== index}
+                      className="absolute inset-0"
+                      style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? "auto" : "none" }}
+                    >
+                      {s.href
+                        ? <a href={s.href} target="_blank" rel="noopener" tabIndex={i === index ? 0 : -1}>{img}</a>
+                        : img}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {controls}
+            {/* Soft contact shadow, breathing in time with the drift so the banner looks
+                lifted off the page rather than sliding across it. */}
+            <div aria-hidden className="hero-float-shadow pointer-events-none absolute -bottom-7 left-[10%] right-[10%] h-10 rounded-[50%] bg-ink-900/30 blur-2xl" />
+          </div>
+        ) : coverflow ? (
           // ------------------------------------------------------------ coverflow
           <div ref={frame} className="relative aspect-[892/453] w-full" style={{ perspective: "1400px" }}>
             <div className="absolute inset-y-0 left-[12%] right-[12%]" style={{ transformStyle: "preserve-3d" }}>

@@ -2,64 +2,126 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* headings / dark surfaces */
-  --color-ink-50: #f6f7f9;
-  --color-ink-100: #eceef2;
-  --color-ink-200: #d5d9e1;
-  --color-ink-400: #8a93a6;
-  --color-ink-500: #5f6b80;
-  --color-ink-600: #475166;
-  --color-ink-700: #2c3548;
-  --color-ink-800: #1a2133;
-  --color-ink-900: #0f1626;
-  --color-ink-950: #0a0f1c;
+  /* ---------------------------------------------------------------- palette
+     Deep navy + steel grey + the logo blue.
 
-  /* accent gold */
-  --color-gold-50: #fcf8ec;
-  --color-gold-100: #f7eecf;
-  --color-gold-200: #eedc9c;
-  --color-gold-300: #e3c766;
-  --color-gold-400: #d6b043;
-  --color-gold-500: #c49a2c;
-  --color-gold-600: #a67f1f;
-  --color-gold-700: #86651a;
-  --color-gold-800: #6b5118;
+     The scale NAMES are unchanged on purpose: every component already says bg-gold-50,
+     text-ink-900, border-ink-100 and so on, so re-pointing the values here re-skins the
+     whole site in one place instead of touching twenty files. "gold" is the accent scale
+     — it was literally gold, then orange, and is now the logo blue. "ink" is the navy. */
 
-  /* logo colours */
+  /* deep navy — headings, dark surfaces, body text */
+  --color-ink-50: #f4f6fa;
+  --color-ink-100: #e5eaf2;
+  --color-ink-200: #c7d0e0;
+  --color-ink-400: #71809b;
+  --color-ink-500: #4d5c78;
+  --color-ink-600: #374459;
+  --color-ink-700: #243149;
+  --color-ink-800: #16203a;
+  --color-ink-900: #0c1428;
+  --color-ink-950: #070d1c;
+  /* the footer's blue: the same navy the hero scrims are mixed from, so the page ends in
+     brand colour rather than in black */
+  --color-ink-300: #9fb0cc;
+  --color-navy-900: #0b2a56;
+  --color-navy-950: #071c3c;
+
+  /* steel grey — industrial neutrals: panels, rules, secondary surfaces */
+  --color-steel-50: #f7f8f9;
+  --color-steel-100: #eef0f2;
+  --color-steel-200: #dcdfe4;
+  --color-steel-300: #c2c7ce;
+  --color-steel-400: #9aa2ad;
+  --color-steel-500: #78818e;
+  --color-steel-600: #5c6673;
+  --color-steel-700: #454e59;
+  --color-steel-800: #333a43;
+  --color-steel-900: #22272e;
+
+  /* accent: the logo blue (#1d8fd8 = 500), asked for in place of orange. 600 and 700 are
+     the ones dark enough to carry small text on white (600 ≈ 4.9:1, 700 ≈ 6.9:1); 500 and
+     lighter are for fills, borders and display type. */
+  --color-gold-50: #f0f7fd;
+  --color-gold-100: #ddeefb;
+  --color-gold-200: #b9dcf6;
+  --color-gold-300: #86c3ef;
+  --color-gold-400: #4ea8e4;
+  --color-gold-500: #1d8fd8;
+  --color-gold-600: #1774b4;
+  --color-gold-700: #145e92;
+  --color-gold-800: #134d76;
+
+  /* the logo's own colours, unchanged — they belong to the mark, not the palette */
   --color-logo-red: #e0262b;
   --color-logo-blue: #1d8fd8;
+  /* the mark's blue lifted for use on a photograph, where #1d8fd8 is too close in
+     weight to the blue of the plant buildings behind it */
+  --color-logo-blue-light: #6ec4f5;
+  --color-logo-red-light: #ff8275;
 
   --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --font-display: var(--font-outfit), var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-nav: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), "Segoe UI", system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(15 22 38 / 0.04), 0 10px 30px -14px rgb(15 22 38 / 0.18);
   --shadow-card-hover: 0 2px 4px rgb(15 22 38 / 0.05), 0 22px 44px -18px rgb(15 22 38 / 0.28);
-  --shadow-gold: 0 8px 22px -8px rgb(196 154 44 / 0.6);
+  --shadow-gold: 0 8px 22px -10px rgb(29 143 216 / 0.4);
 }
 
 /* in the base layer, so utility classes (text-white on dark sections) still win */
 @layer base {
   html { scroll-behavior: smooth; overflow-x: clip; }
   body { overflow-x: clip; }
-  body { @apply bg-ink-50 font-sans text-ink-700 antialiased; }
-  h1, h2, h3, h4 { @apply font-display text-ink-900; }
+  /* Easy reading: 16px body text with generous line spacing, a soft near-black rather than
+     pure black, and Inter's more open letterforms (cv11 = single-storey a, ss03 = round quotes). */
+  body {
+    @apply bg-ink-50 font-sans text-[16px] leading-[1.7] text-ink-700 antialiased;
+    font-feature-settings: "cv11", "ss03";
+    text-rendering: optimizeLegibility;
+  }
+  /* headings: slightly looser than the browser's tight default, never cramped */
+  h1, h2, h3, h4 { @apply font-display text-ink-900; line-height: 1.18; letter-spacing: -0.018em; text-wrap: balance; }
+  /* capitals need the space back that lower case does not */
+  .uppercase { letter-spacing: 0.01em; }
+  h1.uppercase, h2.uppercase { letter-spacing: 0.005em; }
+  p { text-wrap: pretty; }
   ::selection { @apply bg-gold-200 text-ink-900; }
 }
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8; }
 
-  /* gold text used to highlight words in headings */
+  /* accent (orange) text used to highlight words in headings */
   .text-gold {
-    background: linear-gradient(100deg, var(--color-gold-600), var(--color-gold-400) 55%, var(--color-gold-600));
+    background: linear-gradient(100deg, var(--color-gold-700), var(--color-gold-500) 55%, var(--color-gold-700));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  /* Flat orange for an accent word over a photograph. Not a gradient: background-clip
+     paints the gradient inside the glyphs with the fill transparent, so any text-shadow
+     the headline carries lands on top of it and the word goes muddy. gold-400 reads at
+     about 5:1 on the dark end of these pictures. */
+  .text-gold-solid { color: var(--color-gold-400); }
+  .text-blue-solid { color: var(--color-logo-blue-light); }
+
+  /* navy version, for headings that sit on white next to the orange accent */
+  .text-blue {
+    background: linear-gradient(100deg, var(--color-ink-800), var(--color-ink-600) 55%, var(--color-ink-800));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .badge-pill-blue {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-200 bg-ink-50/80 px-4 py-1.5
+           text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 backdrop-blur;
+  }
+
   .badge-pill {
     @apply inline-flex items-center gap-2 rounded-full border border-gold-200 bg-gold-50/80 px-4 py-1.5
-           text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-700 backdrop-blur;
+           text-xs font-semibold uppercase tracking-[0.14em] text-gold-700 backdrop-blur;
   }
 
   .card {
@@ -70,10 +132,11 @@
   .card-hover:hover { box-shadow: var(--shadow-card-hover); }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-ink-900
-           transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white
+           transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500
            disabled:opacity-60;
-    background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-300) 60%, var(--color-gold-400));
+    /* primary button: white on orange (600/700 keep the white text clearly readable) */
+    background: linear-gradient(135deg, var(--color-gold-600), var(--color-gold-500) 60%, var(--color-gold-600));
     box-shadow: var(--shadow-gold);
   }
   .btn-outline {
@@ -84,7 +147,7 @@
     @apply rounded-full border border-ink-200 bg-white px-4 py-1.5 text-sm font-medium text-ink-600 transition
            hover:border-gold-300 hover:text-gold-700;
   }
-  .chip-active { @apply border-gold-400 bg-gold-400 text-ink-900 hover:text-ink-900; }
+  .chip-active { @apply border-gold-600 bg-gold-600 text-white hover:text-white; }
 
   .icon-tile {
     @apply flex h-12 w-12 items-center justify-center rounded-xl border border-gold-100 bg-gold-50 text-gold-600;
@@ -100,8 +163,8 @@
 .hero-bg {
   background:
     radial-gradient(60rem 22rem at 50% -6rem, rgb(255 255 255 / 0.95), transparent 70%),
-    radial-gradient(28rem 18rem at 12% 30%, rgb(227 199 102 / 0.12), transparent 70%),
-    radial-gradient(30rem 20rem at 88% 10%, rgb(29 143 216 / 0.07), transparent 70%),
+    radial-gradient(28rem 18rem at 12% 30%, rgb(29 143 216 / 0.07), transparent 70%),
+    radial-gradient(30rem 20rem at 88% 10%, rgb(12 20 40 / 0.06), transparent 70%),
     var(--color-ink-50);
 }
 .hero-grid {
@@ -112,7 +175,16 @@
 }
 
 /* HTML coming from the CMS (legacy markup: tables, inline styles, images) */
-.cms-content { overflow-wrap: anywhere; }
+.cms-content {
+  overflow-wrap: anywhere;
+  /* same soft near-black text as the rest of the site (the typography plugin's default is slate) */
+  --tw-prose-body: var(--color-ink-600);
+  --tw-prose-headings: var(--color-ink-900);
+  --tw-prose-bold: var(--color-ink-800);
+  --tw-prose-bullets: var(--color-gold-400);
+  --tw-prose-counters: var(--color-ink-500);
+  line-height: 1.75;
+}
 .cms-content img { height: auto; max-width: 100%; display: inline-block; border-radius: 0.75rem; }
 .cms-content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .cms-content td, .cms-content th { border: 1px solid var(--color-ink-100); padding: 0.55rem 0.8rem; vertical-align: top; }
@@ -204,76 +276,79 @@ a.doc-card:hover .doc-card-cta svg { transform: translate(2px, -2px); }
   position: relative; display: flex; align-items: center; gap: 0.9rem; overflow: hidden;
   min-height: 5.25rem; padding: 1.15rem 1.4rem; background: linear-gradient(135deg, var(--color-ink-900), var(--color-ink-800));
 }
-/* soft gold glow in the corner, and a gold line along the bottom of the header */
+/* Black + logo blue: soft blue glow in the corner, and a blue line along the bottom of the header.
+   --info-blue-ink is the logo blue deepened just enough to read as text on white. */
+.info-grid { --info-blue: var(--color-logo-blue); --info-blue-ink: #1670b0; --info-blue-tint: #e9f4fc; --info-blue-line: #cce5f7; }
 .info-head::before {
   content: ""; position: absolute; right: -2.5rem; top: -2.5rem; height: 7rem; width: 7rem; border-radius: 999px;
-  background: rgb(214 176 67 / 0.22); filter: blur(24px);
+  background: rgb(29 143 216 / 0.3); filter: blur(24px);
 }
 .info-head::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 2px;
-  background: linear-gradient(90deg, var(--color-gold-300), var(--color-gold-600) 60%, transparent);
+  content: ""; position: absolute; inset: auto 0 0; height: 3px;
+  background: linear-gradient(90deg, var(--info-blue), #5cb3ea 60%, transparent);
 }
 .info-head h3 { position: relative; margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.3; }
 .info-head-icon {
   position: relative; display: flex; flex-shrink: 0; height: 2.6rem; width: 2.6rem; align-items: center; justify-content: center;
-  border-radius: 0.75rem; background: rgb(214 176 67 / 0.15); color: var(--color-gold-300);
-  transition: transform .5s;
+  border-radius: 0.75rem; background: rgb(29 143 216 / 0.18); color: #7cc3f0;
+  transition: transform .5s, background .3s, color .3s;
 }
-.info-card:hover .info-head-icon { transform: rotate(-8deg) scale(1.08); }
+.info-card:hover .info-head-icon { transform: rotate(-8deg) scale(1.08); background: var(--info-blue); color: #fff; }
 .info-head-icon svg { height: 1.3rem; width: 1.3rem; }
 .info-body { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1.35rem 1.4rem 1.5rem; }
 .info-row { display: flex; align-items: flex-start; gap: 0.85rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-ink-600); }
 .info-icon {
   display: flex; flex-shrink: 0; height: 2.1rem; width: 2.1rem; align-items: center; justify-content: center;
-  border-radius: 0.6rem; border: 1px solid var(--color-gold-100); background: var(--color-gold-50); color: var(--color-gold-600);
+  border-radius: 0.6rem; border: 1px solid var(--info-blue-line); background: var(--info-blue-tint); color: var(--info-blue);
 }
 .info-icon svg { height: 1rem; width: 1rem; }
+.info-card:hover { border-color: var(--info-blue-line); }
 .info-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-400); }
 .info-title { font-weight: 600; color: var(--color-ink-900); }
 .info-value { color: var(--color-ink-700); }
-.info-value a { display: inline-block; font-weight: 500; color: var(--color-gold-700); text-decoration: none; overflow-wrap: anywhere; }
-.info-value a:hover { color: var(--color-gold-600); text-decoration: underline; text-underline-offset: 3px; }
+.info-value a { display: inline-block; font-weight: 500; color: var(--info-blue-ink); text-decoration: none; overflow-wrap: anywhere; }
+.info-value a:hover { color: var(--info-blue); text-decoration: underline; text-underline-offset: 3px; }
 .doc-card-missing { opacity: 0.7; box-shadow: none; }
 .doc-card-missing .doc-card-cta { color: var(--color-ink-400); font-weight: 500; }
 
 /* --------------------------------------------- CMS numbered step timeline → grid of boxes
    (markup from the admin: a list of flex rows, each "round number badge + card"; used on Production Process).
    Inline styles in the stored HTML need !important to be overridden. */
-.cms-content div:has(> div > div[style*="border-radius: 50%"] + div[style*="flex: 1"]) {
+.cms-content div:has(> div > div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]) {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
   gap: 1.25rem;
   max-width: 1200px !important;
   counter-reset: none;
 }
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]) {
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]) {
   display: block !important;
   margin: 0 !important;
   position: relative;
 }
 /* the number: a badge in the card's top-right corner */
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]) > div[style*="border-radius: 50%"] {
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]) > div[style*="border-radius: 50%"] {
   position: absolute; top: 1.1rem; right: 1.1rem; z-index: 2;
   width: 2.6rem !important; height: 2.6rem !important; font-size: 1rem !important;
   transition: transform .4s cubic-bezier(.2,.8,.2,1), background .3s;
 }
 /* the card fills its grid cell; a gold bar draws in along the top on hover */
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]) > div[style*="flex: 1"] {
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]) > div[style*="flex: 1"][style*="background"] {
   height: 100%;
   padding: 1.6rem 1.5rem 1.4rem !important;
   padding-right: 4.2rem !important;
   position: relative; overflow: hidden;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
 }
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]) > div[style*="flex: 1"]::before {
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]) > div[style*="flex: 1"][style*="background"]::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 3px; transform: scaleX(0); transform-origin: left;
   background: linear-gradient(90deg, var(--color-gold-300), var(--color-gold-600)); transition: transform .5s ease;
 }
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]):hover > div[style*="flex: 1"] {
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]):hover > div[style*="flex: 1"][style*="background"] {
   transform: translateY(-4px); box-shadow: var(--shadow-card-hover) !important;
 }
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]):hover > div[style*="flex: 1"]::before { transform: scaleX(1); }
-.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"]):hover > div[style*="border-radius: 50%"] {
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]):hover > div[style*="flex: 1"][style*="background"]::before { transform: scaleX(1); }
+.cms-content div[style*="display: flex"]:has(> div[style*="border-radius: 50%"] + div[style*="flex: 1"][style*="background"]):hover > div[style*="border-radius: 50%"] {
   transform: translateY(-4px) rotate(-8deg) scale(1.08);
   background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-600)) !important;
 }
@@ -312,6 +387,231 @@ a.doc-card:hover .doc-card-cta svg { transform: translate(2px, -2px); }
 }
 .btn-sheen:hover::after { transform: translateX(120%) skewX(-20deg); }
 
+/* hero banner: drifts up and down, with a contact shadow breathing in time with it.
+   (The reduced-motion rule at the end of this file stops both.) */
+@keyframes hero-float { 0%, 100% { transform: translate3d(0, -11px, 0); } 50% { transform: translate3d(0, 11px, 0); } }
+.hero-float { animation: hero-float 7s ease-in-out infinite; }
+@keyframes hero-float-shadow { 0%, 100% { transform: scaleX(.9); opacity: .22; } 50% { transform: scaleX(1.06); opacity: .42; } }
+.hero-float-shadow { animation: hero-float-shadow 7s ease-in-out infinite; }
+
+/* ---- grids the editors build with inline styles ("repeat(3, 1fr)") ----------
+   A 1fr column will not shrink below its widest content, so one wide child (an image, a
+   long e-mail address) pushed the whole grid past the page edge. Let cells shrink, and drop
+   fixed 3- and 4-column grids to two columns on tablets and one on phones. */
+.cms-content [style*="grid-template-columns"] > * { min-width: 0; }
+
+/* Photo band that lib/html.ts puts at the top of an editor-built card in place of its emoji
+   tile (board committees, feature cards). One shape for all, so every card's title starts
+   at the same height across a row. */
+.cms-content .cms-card-media {
+  margin: 0 0 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.75rem;
+  background: var(--color-ink-100);
+}
+.cms-content .cms-card-media img {
+  display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; border-radius: 0;
+  transition: transform .7s cubic-bezier(.2,.7,.3,1);
+}
+.cms-content *:hover > .cms-card-media img { transform: scale(1.05); }
+@media (max-width: 1023px) {
+  .cms-content [style*="grid-template-columns: repeat(3"],
+  .cms-content [style*="grid-template-columns: repeat(4"],
+  .cms-content [style*="grid-template-columns:repeat(3"],
+  .cms-content [style*="grid-template-columns:repeat(4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 639px) {
+  .cms-content [style*="grid-template-columns: repeat("],
+  .cms-content [style*="grid-template-columns:repeat("] { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* ---- feature rows ------------------------------------------------------
+   lib/html.ts turns an editor's grid of emoji cards into .feature-rows: full-width
+   blocks that alternate picture-left and picture-right. */
+.feature-rows {
+  display: grid;
+  gap: 3.5rem;
+  margin: 2.5rem 0;
+}
+.feature-row {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .feature-rows { gap: 5rem; }
+  .feature-row { grid-template-columns: 1.08fr 1fr; gap: 4rem; }
+  /* every other row swaps sides — and the widths swap with them, so every picture
+     is the same size down the page */
+  .feature-row:nth-child(even) { grid-template-columns: 1fr 1.08fr; }
+  .feature-row:nth-child(even) .feature-row-media { order: 2; }
+  .feature-row:nth-child(even) .feature-row-body { padding-right: 0; padding-left: 1rem; }
+  .feature-row-body { padding-right: 1rem; }
+}
+.feature-row-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-steel-100);
+  box-shadow: 0 24px 60px -32px rgb(12 20 40 / 0.55);
+}
+.feature-row-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.feature-row:hover .feature-row-media img { transform: scale(1.05); }
+/* a thin steel edge, so a pale photograph still reads as a framed plate */
+.feature-row-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(12 20 40 / 0.08);
+}
+.feature-row-index {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--color-gold-500);
+}
+.feature-row-body h3 {
+  margin: 0.75rem 0 0 !important;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-900) !important;
+}
+/* the orange rule that ties the heading to the palette */
+.feature-row-body h3::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: var(--color-gold-500);
+}
+.feature-row-text {
+  margin-top: 1.25rem;
+  color: var(--color-steel-700);
+}
+.feature-row-text p {
+  margin: 0 0 0.85rem !important;
+  font-size: 0.95rem !important;
+  line-height: 1.75 !important;
+  color: var(--color-steel-700) !important;
+}
+.feature-row-text p:last-child { margin-bottom: 0 !important; }
+
+/* Revealed by components/CmsReveal.tsx, which only arms rows when it runs: with no
+   JavaScript, or with reduced motion asked for, they are simply visible. */
+.feature-row.reveal-armed { opacity: 0; transform: translate3d(0, 28px, 0); }
+.feature-row.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- page banners: floating as on water ---------------------------------
+   components/PageShell.tsx. The picture bobs and sways on slow, uneven swells, and a soft
+   band of light drifts across it. Scaled up 6% so the movement never shows an edge: the
+   furthest it travels (0.8% down plus what a 0.2deg tilt lifts a 3:1 banner's corner) stays
+   inside the 3% margin that leaves. Off for reduced-motion visitors (rule below). */
+@keyframes banner-float {
+  0%   { transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg); }
+  22%  { transform: scale(1.06) translate3d(-0.5%, -0.7%, 0) rotate(-0.15deg); }
+  48%  { transform: scale(1.06) translate3d(0.3%, 0.5%, 0) rotate(0.2deg); }
+  73%  { transform: scale(1.06) translate3d(0.6%, -0.4%, 0) rotate(-0.08deg); }
+  100% { transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg); }
+}
+.banner-float {
+  transform: scale(1.06);
+  animation: banner-float 16s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes banner-shimmer {
+  0%   { background-position: -60% 0, 160% 0; }
+  100% { background-position: 160% 0, -60% 0; }
+}
+.banner-shimmer {
+  background:
+    linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.10) 48%, rgb(255 255 255 / 0.16) 50%, rgb(255 255 255 / 0.10) 52%, transparent 65%),
+    linear-gradient(80deg, transparent 40%, rgb(160 210 255 / 0.08) 50%, transparent 60%);
+  background-size: 60% 100%, 45% 100%;
+  background-repeat: no-repeat;
+  mix-blend-mode: soft-light;
+  animation: banner-shimmer 11s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---- home page: header floating over the hero film ----------------------
+   components/HeaderShell.tsx marks the header data-home on "/" and data-overlay while the
+   page is at the very top. Over the film it is transparent with white type (a soft dark
+   fade behind keeps it legible on bright frames); scrolled, it is the usual white bar.
+   Dropdown cards and the mobile panel are white in both states and are left alone. */
+header[data-home] {
+  position: fixed; inset-inline: 0; top: 0;
+  transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+}
+/* No colour at all over the film: no wash, no rule (a background gradient here also repeated
+   its dark top row into the 1px border strip, which read as a black line under the menu).
+   The white menu keeps its legibility from a soft blue glow instead, as the hero text does. */
+header[data-overlay] {
+  background: transparent !important;
+  border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important;
+  text-shadow: 0 1px 2px rgb(12 62 118 / 0.8), 0 0 14px rgb(29 143 216 / 0.45);
+}
+/* brand name and the rule beside the logo */
+header[data-overlay] a[aria-label*="home"] .text-logo-blue { color: var(--color-logo-blue-light); }
+header[data-overlay] a[aria-label*="home"] .text-logo-red { color: var(--color-logo-red-light); }
+header[data-overlay] a[aria-label*="home"] .border-ink-100 { border-color: rgb(255 255 255 / 0.3); }
+/* top-level menu entries only: the dropdown cards under them stay dark-on-white */
+header[data-overlay] nav[aria-label="Main"] > ul > li > :is(a, span) { color: #fff !important; background: transparent !important; }
+header[data-overlay] nav[aria-label="Main"] > ul > li:hover > :is(a, span),
+header[data-overlay] nav[aria-label="Main"] > ul > li > :is(a, span):focus-visible { background: rgb(255 255 255 / 0.14) !important; }
+/* the current section keeps a mark, as an underline rather than a pale pill */
+header[data-overlay] nav[aria-label="Main"] > ul > li > [class*="bg-logo-blue"] { box-shadow: inset 0 -2px 0 var(--color-logo-blue); border-radius: 0 !important; }
+/* search and the mobile menu button: white outline */
+header[data-overlay] a[href="/search"],
+header[data-overlay] button[aria-controls="mobile-menu"] {
+  color: #fff !important; background: rgb(255 255 255 / 0.08) !important; border-color: rgb(255 255 255 / 0.35) !important;
+}
+/* the glow is for white type over the film only: the white dropdown cards and the mobile
+   panel inherit text-shadow from the header, which smudged their dark text */
+header[data-overlay] nav[aria-label="Main"] > ul > li > div,
+header[data-overlay] #mobile-menu { text-shadow: none; }
+/* the reading-progress line is meaningless at the very top */
+header[data-overlay] > .pointer-events-none.absolute.bottom-0 { opacity: 0; }
+
+/* the hero fills the first screen, starting under the floating header */
+/* (main > section, or main > the page-fade wrapper from app/template.tsx > section) */
+
+/* scroll-down cue at the foot of the hero (HeroFill) */
+@keyframes hero-cue { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(7px); opacity: 1; } }
+.hero-cue svg { animation: hero-cue 2.2s ease-in-out infinite; }
+.hero-cue svg + svg { margin-top: -0.85rem; animation-delay: .18s; }
+
+/* ---------------------------------------------------------------- clean type
+   After the Glencore reference: headings large and light rather than heavy, near-black on
+   white, a calm grey for body copy, and nothing doubled up (no bold on top of size). Kept
+   outside the layers on purpose, so it wins over the font-bold / font-extrabold utilities
+   the sections were written with; one place to tune the whole site's voice. */
+main :is(h1, h2) { font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; }
+main h3 { font-weight: 500; letter-spacing: -0.005em; line-height: 1.3; }
+main h4 { font-weight: 600; }
+/* the hero wordmark sits on moving film, so it keeps some weight to stay crisp */
+main section:first-child h1.uppercase { font-weight: 600; letter-spacing: 0; }
+/* CMS pages: the typography plugin sets its own heading weights */
+.cms-content :is(h1, h2) { font-weight: 400 !important; letter-spacing: -0.012em; color: #111827; }
+.cms-content :is(h3, h4) { font-weight: 500 !important; color: #111827; }
+.cms-content { color: var(--color-ink-700); }
+.cms-content strong { font-weight: 600; color: var(--color-ink-900); }
