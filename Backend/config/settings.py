@@ -180,6 +180,9 @@ ZOPIM_KEY = env("ZOPIM_KEY", "")
 # ---------------------------------------------------------------- page editor
 # Public website (Next.js) address: "View on site" links and instant refresh after edits.
 FRONTEND_URL = env("FRONTEND_URL", FRONTEND_ORIGINS[0] if FRONTEND_ORIGINS else "").rstrip("/")
+# Where Django sends the refresh call: the Next.js server directly, when the public address is
+# not reachable from the server itself (domain behind NAT/TLS). Defaults to FRONTEND_URL.
+FRONTEND_INTERNAL_URL = env("FRONTEND_INTERNAL_URL", FRONTEND_URL).rstrip("/")
 # Shared secret with frontend/.env.local REVALIDATE_SECRET. Empty = pages refresh within 60 s on their own.
 REVALIDATE_SECRET = env("REVALIDATE_SECRET", "")
 EDITOR_UPLOAD_MAX_BYTES = int(env("EDITOR_UPLOAD_MAX_MB", "25")) * 1024 * 1024

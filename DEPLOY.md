@@ -11,8 +11,8 @@ Three containers, started by one `docker compose up`:
 | `balasorealloys-backend` | Django 5.2 under waitress — API, admin, uploads, legacy `.php` redirects | **8107** |
 | `balasorealloys-frontend` | Next.js 16 (SSR, standalone build) — the public website | 3180, loopback only |
 
-- Website: <http://192.168.10.29:3079>
-- Admin: <http://192.168.10.29:3079/wadmin/>
+- Website: <https://balasorealloys.in> (`www.` and plain http redirect here)
+- Admin: <https://balasorealloys.in/wadmin/>
 - Backend direct (debugging only): <http://192.168.10.29:8107>
 
 The PostgreSQL database is **not** part of this stack. It stays on the shared dev server
@@ -31,7 +31,7 @@ Backend/Dockerfile, Backend/.dockerignore     Django image
 frontend/Dockerfile, frontend/.dockerignore   Next.js image
 deploy/nginx/balasorealloys.conf              the container nginx site (port 3079)
 deploy/nginx/proxy_headers.conf               shared proxy headers, included per location
-deploy/nginx/www.balasorealloys.com.host.conf OPTIONAL host-level site for a domain + TLS
+deploy/nginx/balasorealloys.in.host.conf     host-level site: balasorealloys.in + TLS
 ```
 
 One line was also added to `frontend/next.config.ts`: `output: "standalone"` when
@@ -76,7 +76,8 @@ Check it:
 ```bash
 docker compose ps
 docker compose logs -f backend
-curl -I http://192.168.10.29:3079/
+curl -I https://balasorealloys.in/
+curl -I -H "X-Forwarded-Proto: https" http://192.168.10.29:3079/   # container nginx, bypassing TLS
 curl -I http://192.168.10.29:8107/wadmin/
 ```
 
@@ -121,14 +122,15 @@ from outside the server. If 3180 is already taken on this host (it runs 30+ othe
 projects), change `PORT` in the frontend service and the `proxy_pass` target in
 `deploy/nginx/balasorealloys.conf` together.
 
-**Adding a domain and HTTPS later.** `deploy/nginx/www.balasorealloys.com.host.conf` is a
-host-level nginx site that forwards everything to `127.0.0.1:3079`; install it on the server
-as its header explains. It is not part of the Docker build and is not needed for access by
-IP. When you do switch to HTTPS, also set `DJANGO_SECURE: "True"`, add the hostname to
-`DJANGO_ALLOWED_HOSTS`, put the `https://` address into `DJANGO_CSRF_TRUSTED_ORIGINS`,
-`FRONTEND_ORIGINS` and `FRONTEND_URL`, and rebuild the frontend with the https
-`NEXT_PUBLIC_SITE_URL`. Miss those and admin logins fail CSRF checks while canonical URLs
-still advertise `:3079`.
+**Domain and HTTPS: https://balasorealloys.in.** `deploy/nginx/balasorealloys.in.host.conf`
+is a host-level nginx site that terminates TLS and forwards everything to `127.0.0.1:3079`;
+install it on the server as its header explains (DNS for both names, and a certificate
+covering `balasorealloys.in` and `www.balasorealloys.in`). It is not part of the Docker
+build. `docker-compose.yml` is already set for the domain: `DJANGO_SECURE: "True"`, the
+domain in `DJANGO_ALLOWED_HOSTS`, the `https://` origins in `DJANGO_CSRF_TRUSTED_ORIGINS`,
+`FRONTEND_ORIGINS` and `FRONTEND_URL`, and the https `NEXT_PUBLIC_SITE_URL` (rebuild the
+frontend after changing it). With `DJANGO_SECURE` on, the bare `http://192.168.10.29:3079`
+address redirects to https and no longer works on its own: use the domain.
 
 ## Not verified
 

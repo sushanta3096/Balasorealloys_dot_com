@@ -22,7 +22,7 @@ from django.urls import reverse
 YES, NO = "yes", "no"
 YES_NO = [(YES, "Yes"), (NO, "No")]
 ON_OFF = [(1, "Yes"), (0, "No")]
-SITE_HOSTS = ("balasorealloys.com", "www.balasorealloys.com")
+SITE_HOSTS = ("balasorealloys.com", "www.balasorealloys.com", "balasorealloys.in", "www.balasorealloys.in")
 
 
 def legacy_slugify(title: str) -> str:
