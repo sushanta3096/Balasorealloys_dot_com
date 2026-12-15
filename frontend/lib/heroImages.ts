@@ -173,6 +173,7 @@ const BY_HEADING: Record<string, HeroBanner> = {
   },
   // "Valued Customers" set on the pale left half; phones get the right half (globe, ore,
   // pouring ladle), with the page's own heading printed over it
+  "valued customers": VALUED_CUSTOMERS,   // the page's actual heading
   "our valued customers": VALUED_CUSTOMERS,
   "some valued customers": VALUED_CUSTOMERS,
   // pale empty panel on the left, ore → briquettes → ingots → molten metal on the right
