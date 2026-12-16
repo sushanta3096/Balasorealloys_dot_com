@@ -137,7 +137,7 @@ export default function ValueChain({ images = {} }: { images?: Record<string, st
             )}
             <div className="flex items-start justify-between gap-4">
               <span className={`flex h-12 w-12 shrink-0 items-center justify-center transition-colors duration-500
-                                ${on ? "bg-ink-900 text-gold-400" : "bg-steel-100 text-steel-400"}`}>
+                                ${on ? "bg-logo-blue text-white" : "bg-steel-100 text-steel-400"}`}>
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="font-display text-4xl font-bold leading-none text-steel-200 transition-colors duration-500 group-hover:text-gold-200">

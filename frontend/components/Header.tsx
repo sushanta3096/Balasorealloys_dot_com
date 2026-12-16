@@ -46,13 +46,13 @@ export default async function Header() {
     <HeaderShell className="sticky top-0 z-40 border-b border-ink-100 bg-white/95 font-nav shadow-[0_2px_16px_-8px_rgb(15_22_38/0.18)] backdrop-blur-md">
       {/* thin brand bar: logo blue into logo red */}
       <div aria-hidden className="h-[3px] bg-gradient-to-r from-logo-blue via-logo-blue to-logo-red" />
-      <div className="container-x flex h-[74px] min-w-0 items-center gap-3 2xl:gap-4">
+      <div className="container-x flex h-[74px] min-w-0 items-center gap-3 lg:max-xl:px-5 2xl:gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 2xl:gap-3" aria-label="Balasore Alloys Limited – home">
           <BalMark className="h-9 w-auto 2xl:h-10" />
           {/* The name and its strapline are shown at every width: the menu beside them is
               sized to leave room. Between xl and 2xl the strapline is set a little tighter,
               because it is wider than the name above it and that is what costs the space. */}
-          <span className="hidden border-l border-ink-100 pl-2.5 leading-none sm:block 2xl:pl-3">
+          <span className="hidden border-l border-ink-100 pl-2.5 leading-none sm:block lg:max-[1140px]:hidden 2xl:pl-3">
             <span className="block text-[15px] font-extrabold tracking-[-0.01em] text-logo-blue 2xl:text-[17px]">
               Balasore Alloys Ltd
             </span>
@@ -65,7 +65,7 @@ export default async function Header() {
 
         <Nav items={nav} />
 
-        <div className="ml-auto flex items-center gap-2 xl:ml-0">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <Link href="/search" aria-label="Search the site"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-100 text-ink-600 transition hover:border-logo-blue/40 hover:bg-logo-blue/10 hover:text-logo-blue">
             <Search className="h-4.5 w-4.5" aria-hidden />

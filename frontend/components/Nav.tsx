@@ -62,7 +62,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
   return (
     <>
       {/* desktop */}
-      <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
+      <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
         <ul className="flex items-center gap-0">
           {items.map((item, index) => {
             const active = isActive(item);
@@ -72,7 +72,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
                 <ItemLink
                   item={item}
                   onClick={item.children.length > 0 ? () => dismiss(item.id) : undefined}
-                  className={`flex items-center gap-0.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium tracking-[0] transition-colors
+                  className={`flex items-center gap-0.5 whitespace-nowrap rounded-full px-2 py-2 text-[13px] xl:px-2.5 font-medium tracking-[0] transition-colors
                     2xl:gap-1 2xl:px-3.5 2xl:text-[14px] 2xl:tracking-[0.005em]
                     ${active ? "bg-logo-blue/10 text-[#13679f]" : "text-ink-800 hover:bg-ink-50 hover:text-[#13679f] group-hover:bg-ink-50 group-hover:text-[#13679f]"}`}
                 >
@@ -109,7 +109,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
       {/* mobile */}
       <button
         type="button"
-        className="order-last flex h-10 w-10 items-center justify-center rounded-xl border border-ink-100 bg-ink-50 text-ink-700 xl:hidden"
+        className="order-last flex h-10 w-10 items-center justify-center rounded-xl border border-ink-100 bg-ink-50 text-ink-700 lg:hidden"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -118,7 +118,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-0 top-full max-h-[calc(100vh-76px)] overflow-y-auto border-b border-ink-100 bg-white shadow-xl xl:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-0 top-full max-h-[calc(100vh-76px)] overflow-y-auto border-b border-ink-100 bg-white shadow-xl lg:hidden">
           <ul className="container-x divide-y divide-ink-100 py-2">
             <li><Link href="/" className="block py-3 font-medium text-ink-800">Home</Link></li>
             {items.map((item) => (
