@@ -9,6 +9,7 @@ import MediaCard from "@/components/MediaCard";
 import PageShell from "@/components/PageShell";
 import AwardsShowcase from "@/components/AwardsShowcase";
 import TrainingGrid from "@/components/TrainingGrid";
+import VisionMissionValues from "@/components/VisionMissionValues";
 import { heroBannerFor, heroImageForTrail, heroKeysFor } from "@/lib/heroImages";
 import Pagination from "@/components/Pagination";
 import { NotFoundError, api } from "@/lib/api";
@@ -79,11 +80,16 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   const trainings = parseTrainings(data.html);
   // the Award & Recognition table, shown as a featured award and a timeline (lib/awards.ts)
   const awards = trainings ? null : parseAwards(data.html);
+  // Vision, Mission & Values is two pictures of text in the CMS; while it still is, their words
+  // are shown as a designed page instead (components/VisionMissionValues.tsx)
+  const visionPictures = /Vision2030ImageWebsite|CoreValuesImage/i.test(data.html ?? "");
 
   if (trainings) {
     body = <TrainingGrid items={trainings} />;
   } else if (awards) {
     body = <AwardsShowcase items={awards} />;
+  } else if (visionPictures) {
+    body = <VisionMissionValues />;
   } else if (data.html !== undefined) {
     body = data.html ? <CmsHtml html={data.html} plain={richHtml} taken={[heroKey]} className={richHtml && !cardGrid ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
   } else if (data.media) {
