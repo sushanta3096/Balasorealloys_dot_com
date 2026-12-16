@@ -8,6 +8,7 @@ import Gallery from "@/components/Gallery";
 import MediaCard from "@/components/MediaCard";
 import PageShell from "@/components/PageShell";
 import AwardsShowcase from "@/components/AwardsShowcase";
+import CustomersShowcase from "@/components/CustomersShowcase";
 import TrainingGrid from "@/components/TrainingGrid";
 import VisionMissionValues from "@/components/VisionMissionValues";
 import { heroBannerFor, heroImageForTrail, heroKeysFor } from "@/lib/heroImages";
@@ -15,6 +16,7 @@ import Pagination from "@/components/Pagination";
 import { NotFoundError, api } from "@/lib/api";
 import { normalizeHtml, stripHtml } from "@/lib/html";
 import { parseAwards } from "@/lib/awards";
+import { parseCustomers } from "@/lib/customers";
 import { parseTrainings } from "@/lib/trainings";
 import type { SectionResponse } from "@/lib/types";
 import { Briefcase, CalendarDays, Camera, FileText, GraduationCap, MapPin, Sparkles } from "lucide-react";
@@ -83,6 +85,8 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   // Vision, Mission & Values is two pictures of text in the CMS; while it still is, their words
   // are shown as a designed page instead (components/VisionMissionValues.tsx)
   const visionPictures = /Vision2030ImageWebsite|CoreValuesImage/i.test(data.html ?? "");
+  // the Valued Customers logo strip, shown as a customer directory and map (lib/customers.ts)
+  const customers = trainings || awards ? null : parseCustomers(data.html);
 
   if (trainings) {
     body = <TrainingGrid items={trainings} />;
@@ -90,6 +94,8 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
     body = <AwardsShowcase items={awards} />;
   } else if (visionPictures) {
     body = <VisionMissionValues />;
+  } else if (customers) {
+    body = <CustomersShowcase data={customers} />;
   } else if (data.html !== undefined) {
     body = data.html ? <CmsHtml html={data.html} plain={richHtml} taken={[heroKey]} className={richHtml && !cardGrid ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
   } else if (data.media) {
