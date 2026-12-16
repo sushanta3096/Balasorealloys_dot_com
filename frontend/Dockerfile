@@ -5,7 +5,7 @@
 # inside its own container), this app renders on the server: it fetches the Django API in
 # server components and revalidates pages on demand, so it needs a live Node process. nginx
 # therefore sits in FRONT of this container as a separate service rather than inside it —
-# see ../deploy/nginx/balasorealloys.conf.
+# see ../deploy/nginx/container/balasorealloys.conf.
 
 # ----------------------------------------------------------------- build stage
 FROM node:22-alpine AS build

@@ -120,16 +120,8 @@ export default async function Home() {
         {/* The photograph wins over the film once it is in place — that is what the
             file is dropped in for. Remove it again to get the film back. */}
         <HeroFill slides={SLIDES} video={PRODUCT_HERO_READY ? null : heroVideo()} />
-        {/* The words sit along the foot of the picture, where the ground and the plant
-            are, and the sky is left alone. That lets the shading be a short rise from
-            the bottom edge — the way a caption sits under a photograph — instead of a
-            band drawn across the middle of the image, which read as a smear. Measured
-            on these frames it holds white type above 7:1 while the top two thirds of
-            the photograph are untouched. */}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(9_40_82/0.92)_0%,rgb(9_40_82/0.78)_28%,rgb(9_40_82/0.42)_52%,rgb(9_40_82/0.12)_74%,transparent_90%)] lg:bg-[linear-gradient(to_top,rgb(9_40_82/0.92)_0%,rgb(9_40_82/0.74)_26%,rgb(9_40_82/0.34)_50%,transparent_78%)]" />
+        {/* No shading over the film: the picture is shown as it is. */}
         <div className="container-x relative w-full pb-16 pt-24 sm:pb-20 lg:pb-24 lg:pt-32">
-          {/* No text shadow anywhere in the hero: the type is held legible by the gradient
-              above, which is measured against these frames, not by a glow behind the glyphs. */}
           <div className="max-w-[28.5rem]">
             {/* Writes itself, holds, vanishes and writes again on a loop (components/HeroCopy).
                 Capitals, as on the reference: at this size it reads as a wordmark. */}

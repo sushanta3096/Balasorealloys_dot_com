@@ -7,11 +7,13 @@ import DynamicForm from "@/components/DynamicForm";
 import Gallery from "@/components/Gallery";
 import MediaCard from "@/components/MediaCard";
 import PageShell from "@/components/PageShell";
+import AwardsShowcase from "@/components/AwardsShowcase";
 import TrainingGrid from "@/components/TrainingGrid";
 import { heroBannerFor, heroImageForTrail, heroKeysFor } from "@/lib/heroImages";
 import Pagination from "@/components/Pagination";
 import { NotFoundError, api } from "@/lib/api";
 import { normalizeHtml, stripHtml } from "@/lib/html";
+import { parseAwards } from "@/lib/awards";
 import { parseTrainings } from "@/lib/trainings";
 import type { SectionResponse } from "@/lib/types";
 import { Briefcase, CalendarDays, Camera, FileText, GraduationCap, MapPin, Sparkles } from "lucide-react";
@@ -75,9 +77,13 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   let body: React.ReactNode = null;
   // the Learning & Development training table, shown as cards instead (lib/trainings.ts)
   const trainings = parseTrainings(data.html);
+  // the Award & Recognition table, shown as a featured award and a timeline (lib/awards.ts)
+  const awards = trainings ? null : parseAwards(data.html);
 
   if (trainings) {
     body = <TrainingGrid items={trainings} />;
+  } else if (awards) {
+    body = <AwardsShowcase items={awards} />;
   } else if (data.html !== undefined) {
     body = data.html ? <CmsHtml html={data.html} plain={richHtml} taken={[heroKey]} className={richHtml && !cardGrid ? "overflow-hidden rounded-3xl shadow-[var(--shadow-card)]" : ""} /> : <p className="card p-10 text-center text-ink-500">This page has no content yet.</p>;
   } else if (data.media) {

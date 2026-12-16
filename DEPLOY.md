@@ -29,8 +29,9 @@ docker-compose.yml                            the stack
 .env.deploy.example                           template for the compose .env (REVALIDATE_SECRET)
 Backend/Dockerfile, Backend/.dockerignore     Django image
 frontend/Dockerfile, frontend/.dockerignore   Next.js image
-deploy/nginx/balasorealloys.conf              the container nginx site (port 3079)
-deploy/nginx/proxy_headers.conf               shared proxy headers, included per location
+deploy/nginx/container/balasorealloys.conf    the container nginx site (port 3079)
+deploy/nginx/container/proxy_headers.inc      shared proxy headers, included per location
+deploy.sh                                     pull, rebuild, and reload nginx (every update)
 deploy/nginx/balasorealloys.in.host.conf     host-level site: balasorealloys.in + TLS
 ```
 
@@ -120,7 +121,7 @@ stay in `.env` and only there.
 **Port 3079 is nginx, not Next.js.** Next.js binds `127.0.0.1:3180` and is not reachable
 from outside the server. If 3180 is already taken on this host (it runs 30+ other compose
 projects), change `PORT` in the frontend service and the `proxy_pass` target in
-`deploy/nginx/balasorealloys.conf` together.
+`deploy/nginx/container/balasorealloys.conf` together.
 
 **Domain and HTTPS: https://balasorealloys.in.** `deploy/nginx/balasorealloys.in.host.conf`
 is a host-level nginx site that terminates TLS and forwards everything to `127.0.0.1:3079`;

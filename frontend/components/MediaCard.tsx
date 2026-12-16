@@ -9,7 +9,14 @@ export default function MediaCard({ item, tag }: { item: MediaSummary; tag?: str
     <article className="card card-hover group flex flex-col overflow-hidden">
       <Link href={item.url} tabIndex={-1} aria-hidden className="relative block aspect-[16/10] overflow-hidden bg-ink-100">
         {item.image ? (
-          <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <>
+            {/* News images are often press clippings or posters with text to the edges: show
+                the whole picture, over a blurred copy of itself so the frame is never empty. */}
+            <img src={item.image} alt="" aria-hidden loading="lazy"
+                 className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            <img src={item.image} alt="" loading="lazy"
+                 className="relative h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]" />
+          </>
         ) : (
           <span className="flex h-full items-center justify-center bg-gradient-to-br from-ink-50 to-gold-50 text-gold-300">
             <ImageIcon className="h-10 w-10" />

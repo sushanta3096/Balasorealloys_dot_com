@@ -75,32 +75,15 @@ export interface HeroBanner {
   textAt?: "sky" | "panel";
 }
 
-// the title sits right of centre, so the narrow crop is centred on it rather than on
-// the picture, and it still carries the title
-const AWARDS: HeroBanner = {
-  src: `${HERO_DIR}/awards-recognition.jpg`,
-  narrow: `${HERO_DIR}/awards-recognition-narrow.jpg`,
-  carriesTitle: true,
-  narrowCarriesTitle: true,
-};
-
 /**
- * The Facilities pages share one banner design: the title set in white on the navy panel
- * at the left, a photograph to the right of a gold diagonal. Phones get the photograph
- * alone (the right 550px of the 1600px banner), with the page's own heading over it.
+ * The current banner set (Dec 2026): no text set into it, a pale empty panel at the left
+ * with a faint silhouette, photographs in gold-edged strips at the right, a navy wave along
+ * the foot. 2400x1029. The page prints its own heading on the panel (see textAt "panel").
  */
-const facility = (name: string): HeroBanner => ({
-  src: `${HERO_DIR}/facility-${name}.jpg`,
-  narrow: `${HERO_DIR}/facility-${name}-photo.jpg`,
-  carriesTitle: true,
-});
+const panel = (name: string): HeroBanner => ({ src: `${HERO_DIR}/pb-${name}.jpg`, textAt: "panel" });
 
-// the CMS section is "Our Valued Customers"; the old menu called it "Some Valued Customers"
-const VALUED_CUSTOMERS: HeroBanner = {
-  src: `${HERO_DIR}/valued-customers.jpg`,
-  narrow: `${HERO_DIR}/valued-customers-photo.jpg`,
-  carriesTitle: true,
-};
+const VALUED_CUSTOMERS = panel("valued-customers");
+const AWARDS = panel("award-recognition");
 
 /**
  * The Investors pages share one banner design: the title set in navy on a pale panel at the
@@ -112,19 +95,55 @@ const investor = (name: string): HeroBanner => ({
   carriesTitle: true,
 });
 
-/** Sustainability pages: title in navy on a pale wave at the left, artwork at the right. */
-const sustainability = (name: string): HeroBanner => ({
-  src: `${HERO_DIR}/sus-${name}.jpg`,
-  narrow: `${HERO_DIR}/sus-${name}-photo.jpg`,
-  carriesTitle: true,
-});
-
 const BY_HEADING: Record<string, HeroBanner> = {
-  // ---- Sustainability menu
-  "occupational health": sustainability("occupational-health"),
-  "csr": sustainability("csr"),
-  "environmental policy": sustainability("environmental-policy"),
-  "sustainability in action": sustainability("sustainability-in-action"),
+  // ---- About Us
+  "profile": panel("profile"),                          // plant overview, engineer, furnace
+  "vision mission values": panel("vision-mission-values"), // hills, walkway, green plant
+  "vision and mission": panel("vision-mission-values"),
+  "board of directors": panel("board-of-directors"),    // boardroom, office tower
+  // the menu's page is headed "Award & Recognition"; a second section spells it in the plural
+  "award and recognition": AWARDS,
+  "awards and recognition": AWARDS,
+  // nothing in the current set for this one: "Leadership" is set into the left of it, and
+  // phones get the people only, with the page's own heading printed over them
+  "committees of board of directors": {
+    src: `${HERO_DIR}/committees-leadership.jpg`,
+    narrow: `${HERO_DIR}/committees-leadership-photo.jpg`,
+    carriesTitle: true,
+  },
+
+  // ---- Facilities
+  "business activities": panel("business-activities"), // ore → furnace → lumps → stainless
+  "technology adoption": panel("technology-adoption"),  // control room
+  "production process": panel("production-process"),   // electrodes, tapping, slag
+  "ore mining facilities": panel("ore-mining"),
+  // the CMS spells this page "Benefication"
+  "benefication facilities": panel("beneficiation"),
+  "beneficiation facilities": panel("beneficiation"),
+  "metal recovery facilities": panel("metal-recovery"), // jigs, recovered metal
+  "port facility": panel("port-facility"),
+
+  // ---- Products, Quality, Customers
+  "products": panel("products"),                        // lumps, chips, fines, pour
+  "quality assurance": panel("quality-assurance"),      // laboratory
+  "valued customers": VALUED_CUSTOMERS,                 // the page's actual heading
+  "our valued customers": VALUED_CUSTOMERS,
+  "some valued customers": VALUED_CUSTOMERS,
+
+  // ---- Sustainability
+  "occupational health": panel("occupational-health"),  // doctor, ambulance
+  "csr": panel("csr"),                                  // village water, saplings, solar
+  "environmental policy": panel("environmental-policy"),
+  "sustainability in action": panel("sustainability-in-action"), // mine reclamation
+
+  // ---- Media, Careers, Contact (the CMS heads these "News" and "Location")
+  "media": panel("media"),
+  "news": panel("media"),
+  "current news": panel("media"),
+  "events": panel("media"),
+  "learning and development": panel("learning-development"),
+  "location": panel("location"),
+  "location with road map": panel("location"),
 
   // ---- Investors menu (headings as the CMS spells them)
   "board meeting intimations": investor("board-meeting"),
@@ -139,55 +158,6 @@ const BY_HEADING: Record<string, HeroBanner> = {
   "shareholder pattern": investor("shareholding-pattern"),
   "shareholding pattern": investor("shareholding-pattern"),
   "smart odr portal": investor("smart-odr"),
-
-  // ---- Facilities menu
-  "business activities": facility("business-activities"),
-  "technology adoption": facility("technology-adoption"),
-  "production process": facility("production-process"),
-  "ore mining facilities": facility("ore-mining"),
-  // the CMS spells this page "Benefication"; the banner spells it correctly
-  "benefication facilities": facility("beneficiation"),
-  "beneficiation facilities": facility("beneficiation"),
-  "metal recovery facilities": facility("metal-recovery"),
-  "port facility": facility("port-facility"),
-
-  "board of directors": {
-    src: `${HERO_DIR}/board-of-directors.jpg`,
-    narrow: `${HERO_DIR}/board-of-directors-photo.jpg`,
-    carriesTitle: true,
-  },
-  // the title is set across the middle of this one, so it survives being cropped
-  // the menu's page is headed "Award & Recognition"; a second section spells it in the
-  // plural, so both are keyed here
-  "award and recognition": AWARDS,
-  "awards and recognition": AWARDS,
-  // binoculars (vision) and target (mission) over mine → green plant; no text set into it
-  "vision mission values": { src: `${HERO_DIR}/vision-mission-values.jpg` },
-  "vision and mission": { src: `${HERO_DIR}/vision-mission-values.jpg` },
-  // "Quality Assurance" and its strapline set on the pale left half; phones get the right
-  // half (microscope, ore, checklist), with the page's own heading printed over it
-  "quality assurance": {
-    src: `${HERO_DIR}/quality-assurance.jpg`,
-    narrow: `${HERO_DIR}/quality-assurance-photo.jpg`,
-    carriesTitle: true,
-  },
-  // "Valued Customers" set on the pale left half; phones get the right half (globe, ore,
-  // pouring ladle), with the page's own heading printed over it
-  "valued customers": VALUED_CUSTOMERS,   // the page's actual heading
-  "our valued customers": VALUED_CUSTOMERS,
-  "some valued customers": VALUED_CUSTOMERS,
-  // pale empty panel on the left, ore → briquettes → ingots → molten metal on the right
-  "products": { src: `${HERO_DIR}/products-banner.jpg`, textAt: "panel" },
-  // pale open sky on the left, boardroom → glass offices → plant on the right: the title
-  // goes on the pale panel (phones crop to the offices)
-  "profile": { src: `${HERO_DIR}/profile-corporate.jpg`, textAt: "panel" },
-  // "Leadership" is set into the left of this one; phones get the people only, with the
-  // page's own heading printed over them
-  "committees of board of directors": {
-    src: `${HERO_DIR}/committees-leadership.jpg`,
-    narrow: `${HERO_DIR}/committees-leadership-photo.jpg`,
-    carriesTitle: true,
-  },
 };
 
 /** "Vision, Mission & Values" → "vision mission and values": the spelling of the keys above. */

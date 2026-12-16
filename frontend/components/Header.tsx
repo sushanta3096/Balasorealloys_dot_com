@@ -54,7 +54,7 @@ export default async function Header() {
               because it is wider than the name above it and that is what costs the space. */}
           <span className="hidden border-l border-ink-100 pl-2.5 leading-none sm:block 2xl:pl-3">
             <span className="block text-[15px] font-extrabold tracking-[-0.01em] text-logo-blue 2xl:text-[17px]">
-              Balasore Alloys LTD
+              Balasore Alloys Ltd
             </span>
             <span className="mt-1 block text-[8.5px] font-bold uppercase tracking-[0.12em] text-logo-blue
                              sm:max-xl:text-[9px] sm:max-xl:tracking-[0.2em] 2xl:mt-1.5 2xl:text-[9.5px] 2xl:tracking-[0.24em]">

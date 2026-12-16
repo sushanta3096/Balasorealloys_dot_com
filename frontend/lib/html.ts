@@ -329,7 +329,7 @@ function infoTablesToCards(html: string): string {
     .replace(/<\/section><\/div>((?:\s|<!--[\s\S]*?-->)*)<div class="info-grid not-prose">/g, "</section>$1");
 }
 
-const NAMED: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
+const NAMED: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…", middot: "·", bull: "•", laquo: "«", raquo: "»", times: "×", deg: "°" };
 
 /** Decode HTML entities (numeric ones too: old CMS rows store Hindi/Odia text as &#2309;…). */
 export function decodeEntities(text: string): string {

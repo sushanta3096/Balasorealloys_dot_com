@@ -523,18 +523,34 @@ a.doc-card:hover .doc-card-cta svg { transform: translate(2px, -2px); }
    band of light drifts across it. Scaled up 6% so the movement never shows an edge: the
    furthest it travels (0.8% down plus what a 0.2deg tilt lifts a 3:1 banner's corner) stays
    inside the 3% margin that leaves. Off for reduced-motion visitors (rule below). */
-@keyframes banner-float {
-  0%   { transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg); }
-  22%  { transform: scale(1.06) translate3d(-0.5%, -0.7%, 0) rotate(-0.15deg); }
-  48%  { transform: scale(1.06) translate3d(0.3%, 0.5%, 0) rotate(0.2deg); }
-  73%  { transform: scale(1.06) translate3d(0.6%, -0.4%, 0) rotate(-0.08deg); }
-  100% { transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg); }
+/* Page banners come towards the viewer in depth: on load the picture flies in from behind
+   the page with a slight turn (banner-approach), then keeps up a slow dolly towards the
+   viewer and back, tilting a little in perspective (banner-dolly). The title follows it
+   forward (banner-rise). The picture is kept scaled up so the turn never shows an edge.
+   All of it stops under prefers-reduced-motion (below). */
+@keyframes banner-approach {
+  from { transform: perspective(1200px) translate3d(0, 0, -50px) rotateY(-4deg) rotateX(1.2deg) scale(1.12); filter: blur(4px) brightness(.85); }
+  to   { transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1.12); filter: none; }
 }
-.banner-float {
-  transform: scale(1.06);
-  animation: banner-float 16s ease-in-out infinite;
+@keyframes banner-dolly {
+  0%   { transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1.12); }
+  50%  { transform: perspective(1200px) translate3d(-0.6%, -0.4%, 55px) rotateY(1.6deg) rotateX(-0.8deg) scale(1.12); }
+  100% { transform: perspective(1200px) translate3d(0.4%, 0.3%, 95px) rotateY(-1.2deg) rotateX(0.6deg) scale(1.12); }
+}
+.banner-3d {
+  transform: perspective(1200px) scale(1.12);
+  transform-origin: 66% 82%;
+  animation:
+    banner-approach 1.8s cubic-bezier(.16, 1, .3, 1) both,
+    banner-dolly 14s ease-in-out 1.8s infinite alternate;
   will-change: transform;
+  backface-visibility: hidden;
 }
+@keyframes banner-rise {
+  from { opacity: 0; transform: perspective(900px) translate3d(0, 18px, -90px); }
+  to   { opacity: 1; transform: none; }
+}
+.banner-rise { animation: banner-rise 1.1s cubic-bezier(.16, 1, .3, 1) .35s both; }
 @keyframes banner-shimmer {
   0%   { background-position: -60% 0, 160% 0; }
   100% { background-position: 160% 0, -60% 0; }

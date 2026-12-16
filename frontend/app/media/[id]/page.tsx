@@ -33,7 +33,19 @@ export default async function MediaPage({ params }: PageProps<"/media/[id]">) {
   return (
     <PageShell title={item.title} crumbs={crumbs} badge={item.section?.title ?? "News"} badgeIcon={CalendarDays}
       subtitle={item.dateLabel}>
-      {item.image && <img src={item.image} alt="" className="mb-8 max-h-[520px] w-full rounded-3xl object-cover shadow-[var(--shadow-card-hover)]" />}
+      {/* the whole picture, never cropped: news images are often clippings with text to the edges */}
+      {/* set in a frame: white mat, fine double rule, soft shadow. Kept to a moderate size so
+          small originals are not blown up; the full file opens on click (clippings stay readable). */}
+      {item.image && (
+        <figure className="mx-auto mb-10 w-fit max-w-full">
+          <a href={item.image} target="_blank" rel="noopener" aria-label="Open the full picture"
+             className="group block rounded-[4px] bg-white p-3 shadow-[0_1px_2px_rgb(15_22_38/0.06),0_22px_48px_-24px_rgb(15_22_38/0.35)] ring-1 ring-ink-100 sm:p-5">
+            <span className="block border border-ink-100 p-2 sm:p-3">
+              <img src={item.image} alt="" className="block h-auto max-h-[440px] w-auto max-w-full transition duration-500 group-hover:opacity-95" />
+            </span>
+          </a>
+        </figure>
+      )}
       <CmsHtml html={item.content || item.brief} />
       {item.section?.url && (
         <Link href={item.section.url} className="btn-outline mt-10">

@@ -42,14 +42,13 @@ MID = 2560          # intermediate width the camera move runs on
 FADE = 0.7
 
 # (start s, end s, slow-down, crop x,y,w,h in source pixels, motion, extra grade)
-# Mine, plant, furnace, tapping, sparks, molten metal, and the product the plant exists
+# Mine, plant, furnace, tapping, molten metal, and the product the plant exists
 # to make -- the film ends on the ferrochrome itself and fades back into the mine.
 SHOTS = [
     (47.0, 50.1, 1.0, (300, 360, 1114, 627), "in", None),      # mine: the haul road, truck descending
     (42.0, 44.2, 1.35, (0, 282, 1104, 621), "in", None),      # the plant from the air, pushing in
     (198.0, 201.4, 1.25, (480, 160, 1114, 627), "in", None),   # furnace: the burning charge bed
     (185.4, 188.1, 1.5, (420, 150, 1114, 627), "up", None),    # tapping: metal into the ladles
-    (20.8, 22.7, 2.0, (560, 140, 1114, 627), "right", None),   # sparks over the ladles
     (209.1, 210.8, 2.0, (480, 160, 1114, 627), "in", None),    # the molten metal river
     # the product shot is lit white on white; it is settled a little so the hero's own
     # white type still reads over it

@@ -1,4 +1,5 @@
 # Shared proxy headers, included by every location in balasorealloys.conf.
+# Named .inc, not .conf, so the image does not auto-include it at http level.
 #
 # X-Forwarded-Proto matters to Django: with DJANGO_SECURE=True, settings.py trusts it via
 # SECURE_PROXY_SSL_HEADER to decide whether the original request was already HTTPS —

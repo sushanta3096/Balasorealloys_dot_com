@@ -55,15 +55,15 @@ export default function PageShell({
   // the hero is then as tall as the banner is, a third of its width, so little is cropped
   const sky = Boolean(image) && !owned && bannerTextAt === "sky";
   // light banner, empty pale panel on the left: dark heading there with no scrim (wide
-  // screens; the hero is as tall as the banner, 701/2244 of its width). Phones crop to the
+  // screens; the hero is 30vw tall, cropped from the top so the wave at the foot stays). Phones crop to the
   // artwork on the right and keep the white heading over the usual scrim.
   const panel = Boolean(image) && !owned && bannerTextAt === "panel";
   return (
     <>
       <section className={`relative isolate flex min-h-[18rem] w-full items-end overflow-hidden lg:min-h-[26rem]
                            ${sky ? "lg:min-h-[33.33vw] lg:items-center" : ""}
-                           ${panel ? "lg:min-h-[31.25vw] lg:items-center" : ""}
-                           ${ownedWhenWide ? "xl:min-h-[31.25vw]" : ""}
+                           ${panel ? "lg:min-h-[30vw] lg:items-center" : ""}
+                           ${ownedWhenWide ? "xl:min-h-[27vw]" : ""}
                            ${image ? "bg-ink-950" : "hero-bg border-b border-ink-100"}`}>
         {image ? (
           <>
@@ -71,7 +71,7 @@ export default function PageShell({
               {owned && bannerNarrow ? <source media="(min-width: 1280px)" srcSet={image} /> : null}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={owned && bannerNarrow ? bannerNarrow : image} alt="" aria-hidden
-                   className={`banner-float absolute inset-0 -z-10 h-full w-full object-cover ${sky ? "object-[64%_50%] lg:object-center" : ""} ${panel ? "object-[78%_50%] lg:object-center" : ""}`} />
+                   className={`banner-3d absolute inset-0 -z-10 h-full w-full object-cover ${sky ? "object-[64%_50%] lg:object-center" : ""} ${panel ? "object-[78%_50%] lg:object-[50%_85%]" : ""}`} />
             </picture>
             {/* light moving across the picture, as on water (globals.css .banner-shimmer) */}
             <div aria-hidden className="banner-shimmer pointer-events-none absolute inset-0 -z-10" />
@@ -93,10 +93,10 @@ export default function PageShell({
         ) : (
           <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
         )}
-        <div className={`container-x relative py-12 sm:py-16
+        <div className={`container-x relative py-12 sm:py-16 ${image ? "banner-rise" : ""}
                          ${sky ? "lg:pl-[37%] [text-shadow:0_1px_2px_rgb(12_62_118/0.8),0_2px_22px_rgb(29_143_216/0.5)]" : ""}
                          ${ownedWhenWide ? "xl:py-7" : ""}
-                         ${panel ? `lg:[&_h1]:max-w-[38%] lg:[&_h1]:text-ink-900 lg:[&>span]:text-[#13679f] lg:[&_p]:text-ink-600
+                         ${panel ? `lg:[&_h1]:max-w-[38%] lg:[&_h1]:text-ink-900 lg:[&>span]:text-[#13679f] lg:[&_p]:max-w-[38%] lg:[&_p]:text-ink-600
                                     lg:[&_ol]:text-ink-500 lg:[&_ol_span]:text-ink-800 lg:[&_a:hover]:text-[#13679f]` : ""}`}>
           {/* With the banner carrying the title there is nothing to label, and the breadcrumb
               right below already names the section; on a narrow screen the pill lands on the
