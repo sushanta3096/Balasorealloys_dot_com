@@ -18,19 +18,19 @@ echo "==> reload the container nginx"
 docker compose exec -T nginx nginx -t
 docker compose exec -T nginx nginx -s reload
 
-# The host-level site (TLS for balasorealloys.in) lives outside Docker and is copied by hand.
+# The host-level site (TLS for balasorealloys.com) lives outside Docker and is copied by hand.
 # Say so when the repo's copy has moved on from the installed one.
 HOST_CONF=/etc/nginx/sites-available/balasorealloys
-if [ -f "$HOST_CONF" ] && ! cmp -s deploy/nginx/balasorealloys.in.host.conf "$HOST_CONF"; then
+if [ -f "$HOST_CONF" ] && ! cmp -s deploy/nginx/balasorealloys.com.host.conf "$HOST_CONF"; then
   echo
-  echo "!!  deploy/nginx/balasorealloys.in.host.conf differs from $HOST_CONF."
+  echo "!!  deploy/nginx/balasorealloys.com.host.conf differs from $HOST_CONF."
   echo "    If the change is wanted:"
-  echo "      sudo cp deploy/nginx/balasorealloys.in.host.conf $HOST_CONF && sudo nginx -t && sudo systemctl reload nginx"
+  echo "      sudo cp deploy/nginx/balasorealloys.com.host.conf $HOST_CONF && sudo nginx -t && sudo systemctl reload nginx"
 fi
 
 echo
 echo "==> check"
 docker compose ps
-printf 'home      '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/ -H 'Host: balasorealloys.in' || true
-printf 'api/site  '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/api/site -H 'Host: balasorealloys.in' || true
+printf 'home      '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/ -H 'Host: balasorealloys.com' || true
+printf 'api/site  '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/api/site -H 'Host: balasorealloys.com' || true
 echo "(both should be 200)"

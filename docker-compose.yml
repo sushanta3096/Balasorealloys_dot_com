@@ -1,9 +1,9 @@
 # Deployment for the Balasore Alloys website on server 192.168.10.29, served as
-# https://balasorealloys.in. TLS ends at the HOST's nginx (deploy/nginx/balasorealloys.in.host.conf,
+# https://balasorealloys.com. TLS ends at the HOST's nginx (deploy/nginx/balasorealloys.com.host.conf,
 # installed outside Docker), which forwards everything to the nginx container on 3079.
 #
-#   Website:  https://balasorealloys.in           (www.balasorealloys.in redirects here)
-#   Admin:    https://balasorealloys.in/wadmin/
+#   Website:  https://balasorealloys.com           (www. and the old balasorealloys.in redirect here)
+#   Admin:    https://balasorealloys.com/wadmin/
 #   Internal: http://192.168.10.29:3079          (container nginx; with DJANGO_SECURE on, Django
 #                                                 redirects it to https, so use the domain)
 #   Backend:  http://127.0.0.1:8107              (Django/waitress. The frontend container
@@ -72,15 +72,16 @@ services:
       # variables already present in the environment, so whatever the server's .env happens
       # to say about DEBUG or hosts, the deployed stack still runs with these.
       DJANGO_DEBUG: "False"
-      # Every name/IP the site answers to: the domain (deploy/nginx/balasorealloys.in.host.conf),
+      # Every name/IP the site answers to: the domain (deploy/nginx/balasorealloys.com.host.conf;
+      # the old .in names are redirected there by the host nginx, and kept here in case),
       # plus the server's IP and loopback for internal calls.
-      DJANGO_ALLOWED_HOSTS: "balasorealloys.in,www.balasorealloys.in,192.168.10.29,localhost,127.0.0.1"
+      DJANGO_ALLOWED_HOSTS: "balasorealloys.com,www.balasorealloys.com,balasorealloys.in,www.balasorealloys.in,192.168.10.29,localhost,127.0.0.1"
       # Origins allowed to POST the admin and the website forms. The browser sends the
       # address in its URL bar, which is the domain, not Django's port.
-      DJANGO_CSRF_TRUSTED_ORIGINS: "https://balasorealloys.in,https://www.balasorealloys.in"
-      FRONTEND_ORIGINS: "https://balasorealloys.in"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "https://balasorealloys.com,https://www.balasorealloys.com"
+      FRONTEND_ORIGINS: "https://balasorealloys.com"
       # "View on site" links in the admin.
-      FRONTEND_URL: "https://balasorealloys.in"
+      FRONTEND_URL: "https://balasorealloys.com"
       # The refresh-after-save call goes straight to Next.js on loopback (the frontend
       # service's PORT below), not out to the domain and back in.
       FRONTEND_INTERNAL_URL: "http://127.0.0.1:3180"
@@ -88,7 +89,7 @@ services:
       # Backend/.env. Never hard-code the value here — this file is committed.
       REVALIDATE_SECRET: "${REVALIDATE_SECRET}"
       # Secure cookies, HSTS and an https redirect. Requires the host nginx with its TLS
-      # certificate in front (deploy/nginx/balasorealloys.in.host.conf). Set back to "False"
+      # certificate in front (deploy/nginx/balasorealloys.com.host.conf). Set back to "False"
       # to go back to plain http on :3079.
       DJANGO_SECURE: "True"
 
@@ -119,7 +120,7 @@ services:
         # Compiled into the image by next build — see the long note in frontend/Dockerfile.
         # Changing any of these needs `docker compose up -d --build frontend`.
         BACKEND_URL: http://127.0.0.1:8107
-        NEXT_PUBLIC_SITE_URL: https://balasorealloys.in
+        NEXT_PUBLIC_SITE_URL: https://balasorealloys.com
         NEXT_PUBLIC_GA_ID: ""
     image: balasorealloys-frontend
     container_name: balasorealloys-frontend

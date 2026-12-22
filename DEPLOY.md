@@ -11,8 +11,8 @@ Three containers, started by one `docker compose up`:
 | `balasorealloys-backend` | Django 5.2 under waitress — API, admin, uploads, legacy `.php` redirects | **8107** |
 | `balasorealloys-frontend` | Next.js 16 (SSR, standalone build) — the public website | 3180, loopback only |
 
-- Website: <https://balasorealloys.in> (`www.` and plain http redirect here)
-- Admin: <https://balasorealloys.in/wadmin/>
+- Website: <https://balasorealloys.com> (`www.` and plain http redirect here)
+- Admin: <https://balasorealloys.com/wadmin/>
 - Backend direct (debugging only): <http://192.168.10.29:8107>
 
 The PostgreSQL database is **not** part of this stack. It stays on the shared dev server
@@ -32,7 +32,7 @@ frontend/Dockerfile, frontend/.dockerignore   Next.js image
 deploy/nginx/container/balasorealloys.conf    the container nginx site (port 3079)
 deploy/nginx/container/proxy_headers.inc      shared proxy headers, included per location
 deploy.sh                                     pull, rebuild, and reload nginx (every update)
-deploy/nginx/balasorealloys.in.host.conf     host-level site: balasorealloys.in + TLS
+deploy/nginx/balasorealloys.com.host.conf     host-level site: balasorealloys.com + TLS
 ```
 
 One line was also added to `frontend/next.config.ts`: `output: "standalone"` when
@@ -77,7 +77,7 @@ Check it:
 ```bash
 docker compose ps
 docker compose logs -f backend
-curl -I https://balasorealloys.in/
+curl -I https://balasorealloys.com/
 curl -I -H "X-Forwarded-Proto: https" http://192.168.10.29:3079/   # container nginx, bypassing TLS
 curl -I http://192.168.10.29:8107/wadmin/
 ```
@@ -123,10 +123,10 @@ from outside the server. If 3180 is already taken on this host (it runs 30+ othe
 projects), change `PORT` in the frontend service and the `proxy_pass` target in
 `deploy/nginx/container/balasorealloys.conf` together.
 
-**Domain and HTTPS: https://balasorealloys.in.** `deploy/nginx/balasorealloys.in.host.conf`
+**Domain and HTTPS: https://balasorealloys.com.** `deploy/nginx/balasorealloys.com.host.conf`
 is a host-level nginx site that terminates TLS and forwards everything to `127.0.0.1:3079`;
 install it on the server as its header explains (DNS for both names, and a certificate
-covering `balasorealloys.in` and `www.balasorealloys.in`). It is not part of the Docker
+covering `balasorealloys.com` and `www.balasorealloys.com`). It is not part of the Docker
 build. `docker-compose.yml` is already set for the domain: `DJANGO_SECURE: "True"`, the
 domain in `DJANGO_ALLOWED_HOSTS`, the `https://` origins in `DJANGO_CSRF_TRUSTED_ORIGINS`,
 `FRONTEND_ORIGINS` and `FRONTEND_URL`, and the https `NEXT_PUBLIC_SITE_URL` (rebuild the
