@@ -1,9 +1,9 @@
 # Deployment for the Balasore Alloys website on server 192.168.10.29, served as
-# https://balasorealloys.com. TLS ends at the HOST's nginx (deploy/nginx/balasorealloys.com.host.conf,
+# https://www.balasorealloys.com. TLS ends at the HOST's nginx (deploy/nginx/balasorealloys.com.host.conf,
 # installed outside Docker), which forwards everything to the nginx container on 3079.
 #
-#   Website:  https://balasorealloys.com           (www. and the old balasorealloys.in redirect here)
-#   Admin:    https://balasorealloys.com/wadmin/
+#   Website:  https://www.balasorealloys.com           (balasorealloys.com and the old .in redirect here)
+#   Admin:    https://www.balasorealloys.com/wadmin/
 #   Internal: http://192.168.10.29:3079          (container nginx; with DJANGO_SECURE on, Django
 #                                                 redirects it to https, so use the domain)
 #   Backend:  http://127.0.0.1:8107              (Django/waitress. The frontend container
@@ -79,9 +79,9 @@ services:
       # Origins allowed to POST the admin and the website forms. The browser sends the
       # address in its URL bar, which is the domain, not Django's port.
       DJANGO_CSRF_TRUSTED_ORIGINS: "https://balasorealloys.com,https://www.balasorealloys.com"
-      FRONTEND_ORIGINS: "https://balasorealloys.com"
+      FRONTEND_ORIGINS: "https://www.balasorealloys.com"
       # "View on site" links in the admin.
-      FRONTEND_URL: "https://balasorealloys.com"
+      FRONTEND_URL: "https://www.balasorealloys.com"
       # The refresh-after-save call goes straight to Next.js on loopback (the frontend
       # service's PORT below), not out to the domain and back in.
       FRONTEND_INTERNAL_URL: "http://127.0.0.1:3180"
@@ -120,7 +120,7 @@ services:
         # Compiled into the image by next build — see the long note in frontend/Dockerfile.
         # Changing any of these needs `docker compose up -d --build frontend`.
         BACKEND_URL: http://127.0.0.1:8107
-        NEXT_PUBLIC_SITE_URL: https://balasorealloys.com
+        NEXT_PUBLIC_SITE_URL: https://www.balasorealloys.com
         NEXT_PUBLIC_GA_ID: ""
     image: balasorealloys-frontend
     container_name: balasorealloys-frontend

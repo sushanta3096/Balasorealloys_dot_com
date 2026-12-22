@@ -31,6 +31,6 @@ fi
 echo
 echo "==> check"
 docker compose ps
-printf 'home      '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/ -H 'Host: balasorealloys.com' || true
-printf 'api/site  '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/api/site -H 'Host: balasorealloys.com' || true
+printf 'home      '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/ -H 'Host: www.balasorealloys.com' || true
+printf 'api/site  '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/api/site -H 'Host: www.balasorealloys.com' || true
 echo "(both should be 200)"
