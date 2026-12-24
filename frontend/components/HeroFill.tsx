@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Pause, Play } from "lucide-react";
 
 export interface FillSlide {
@@ -59,22 +59,31 @@ interface HeroVideoProps {
   label: string;
   /** One short line naming what the film shows, set beside the pause button. */
   description?: string;
+  /** Upright cut for phones and tablets held upright: smaller, and framed for a tall screen. */
+  mobile?: { src: string; poster: string } | null;
 }
 
-function HeroVideo({ src, webm, poster, label, description }: HeroVideoProps) {
+/** Screens that get the upright cut: phones, and tablets held upright. */
+const UPRIGHT = "(orientation: portrait) and (max-width: 1024px)";
+
+/** The choice is made once per page view, so there is nothing to subscribe to. */
+const noSubscribe = () => () => {};
+
+function pickCut(hasUpright: boolean): "wide" | "upright" | null {
+  const no = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  if (no) return null;
+  return hasUpright && window.matchMedia(UPRIGHT).matches ? "upright" : "wide";
+}
+
+function HeroVideo({ src, webm, poster, label, description, mobile }: HeroVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  // The film is a 1080p master, which is the point of it, but that is not something to
-  // push down a phone or a metered connection: those get the poster frame instead. The
-  // first render is the poster either way, so the markup matches the server's.
-  const [wanted, setWanted] = useState(false);
-
-  useEffect(() => {
-    const no = window.matchMedia("(max-width: 640px)").matches
-      || window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (!no) setWanted(true);
-  }, []);
+  // Which film to play, read once in the browser: the upright cut on an upright phone or
+  // tablet, the 1080p film elsewhere. Visitors who ask for reduced motion or for data saving
+  // keep the poster frame. The server (and hydration) render the poster, so the markup matches.
+  const cut = useSyncExternalStore(noSubscribe, () => pickCut(!!mobile), () => null);
+  const wanted = cut !== null;
 
   useEffect(() => {
     const v = ref.current;
@@ -94,16 +103,24 @@ function HeroVideo({ src, webm, poster, label, description }: HeroVideoProps) {
   return (
     <>
       <div className="absolute inset-0 -z-10 bg-ink-950">
-        {wanted ? (
-          <video ref={ref} poster={poster} autoPlay muted loop playsInline preload="auto"
+        {cut === "upright" && mobile ? (
+          // muted + playsInline is what lets phones (iOS included) start it without a tap
+          <video key="upright" ref={ref} poster={mobile.poster} autoPlay muted loop playsInline preload="auto"
+                 aria-label={label} className="h-full w-full object-cover">
+            <source src={mobile.src} type="video/mp4" />
+          </video>
+        ) : cut === "wide" ? (
+          <video key="wide" ref={ref} poster={poster} autoPlay muted loop playsInline preload="auto"
                  aria-label={label} className="h-full w-full object-cover">
             {webm ? <source src={webm} type="video/webm" /> : null}
             <source src={src} type="video/mp4" />
           </video>
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={poster} alt={label} className="h-full w-full object-cover"
-               fetchPriority="high" />
+          <picture className="contents">
+            {mobile ? <source media={UPRIGHT} srcSet={mobile.poster} /> : null}
+            <img src={poster} alt={label} className="h-full w-full object-cover"
+                 fetchPriority="high" />
+          </picture>
         )}
       </div>
       <div className="absolute bottom-6 right-6 z-20 flex items-center gap-3 sm:bottom-8 sm:right-10">

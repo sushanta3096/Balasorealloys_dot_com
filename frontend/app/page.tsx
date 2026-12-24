@@ -43,6 +43,8 @@ const SLIDES = [
 // ?v= is the file's modified time, so browsers fetch a re-rendered film instead of a cached one.
 const HERO_MP4 = join(process.cwd(), "public", "videos", "hero.mp4");
 const HERO_WEBM = join(process.cwd(), "public", "videos", "hero.webm");
+const HERO_MOBILE = join(process.cwd(), "public", "videos", "hero-mobile.mp4");
+const mtime = (f: string) => Math.floor(statSync(f).mtimeMs / 1000);
 // A function, read on each render (every 60 s at most), so a re-rendered film is picked up
 // without restarting the server.
 function heroVideo() {
@@ -52,6 +54,11 @@ function heroVideo() {
     src: `/videos/hero.mp4?v=${v}`,
     webm: existsSync(HERO_WEBM) ? `/videos/hero.webm?v=${v}` : null,
     poster: `/videos/hero-poster.jpg?v=${v}`,
+    // Upright 9:16 cut of the same film for phones, each shot framed for a tall screen, at
+    // well under half the size of the 1080p film. Without the file, phones play the wide one.
+    mobile: existsSync(HERO_MOBILE)
+      ? { src: `/videos/hero-mobile.mp4?v=${mtime(HERO_MOBILE)}`, poster: `/videos/hero-mobile-poster.jpg?v=${mtime(HERO_MOBILE)}` }
+      : null,
     label: "Balasore Alloys in film: chrome ore from the captive mines at Sukinda, the plant "
       + "from the air, the furnace charge bed, tapping into the ladles, and the high carbon "
       + "ferrochrome it yields",
@@ -250,7 +257,7 @@ export default async function Home() {
         <Sparks />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
           <Reveal stagger={140} from="left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white">
               <Flame className="h-3.5 w-3.5" /> Inside our plants
             </span>
             <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -264,7 +271,7 @@ export default async function Home() {
               <Link href="/Production-Process" className="btn-gold btn-sheen group px-6 py-3">
                 See the production process <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
-              <Link href="/Products" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+              <Link href="/Products" className="inline-flex items-center gap-2 rounded-xl border border-white/45 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
                 Product specifications
               </Link>
             </div>
@@ -408,24 +415,24 @@ export default async function Home() {
           {/* a light runs round the border */}
           <div className="relative overflow-hidden rounded-3xl p-0.5">
             <span aria-hidden className="border-spin absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,rgb(134_193_236/0.9)_40deg,transparent_100deg,transparent_180deg,rgb(29_143_216/0.6)_220deg,transparent_280deg)]" style={{ transformOrigin: "center" }} />
-            <div className="relative overflow-hidden rounded-[calc(1.5rem-2px)] bg-ink-950 px-6 py-14 text-center sm:px-12 lg:py-20">
-              <div aria-hidden className="glow-breathe absolute inset-0 bg-[radial-gradient(40rem_20rem_at_50%_0%,rgb(29_143_216/0.25),transparent_70%)]" />
+            <div className="relative overflow-hidden rounded-[calc(1.5rem-2px)] bg-[linear-gradient(135deg,#1d8fd8_0%,#1670b0_60%,#125f99_100%)] px-6 py-14 text-center sm:px-12 lg:py-20">
+              <div aria-hidden className="glow-breathe absolute inset-0 bg-[radial-gradient(40rem_20rem_at_50%_0%,rgb(255_255_255/0.18),transparent_70%)]" />
               <div aria-hidden className="hero-grid absolute inset-0 opacity-40 invert" />
               <Reveal stagger={120} delay={200} className="relative">
-                <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white">
                   <Globe2 className="h-3.5 w-3.5" /> Balasore Connect
                 </span>
                 <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                  Source ferrochrome <span className="text-gold">smarter &amp; faster</span>
+                  Source ferrochrome <span className="text-[#cdeafc]">smarter &amp; faster</span>
                 </h2>
-                <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-200">
+                <p className="mx-auto mt-5 max-w-2xl text-lg text-white/90">
                   Our digital procurement platform: structured enquiries, faster commercial responses, product visibility and order tracking.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
-                  <a href="https://connect.balasorealloys.in/" target="_blank" rel="noopener" className="btn-gold btn-sheen px-6 py-3">
+                  <a href="https://connect.balasorealloys.in/" target="_blank" rel="noopener" className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#1670b0] shadow-[0_14px_30px_-14px_rgb(8_40_80/0.7)] transition hover:bg-[#e9f4fc]">
                     Open Balasore Connect <ExternalLink className="h-4 w-4" />
                   </a>
-                  <Link href="/customer-connect" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                  <Link href="/customer-connect" className="inline-flex items-center gap-2 rounded-xl border border-white/45 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
                     Talk to our account managers
                   </Link>
                 </div>
