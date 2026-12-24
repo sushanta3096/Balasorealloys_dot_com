@@ -148,7 +148,16 @@ const BY_HEADING: Record<string, HeroBanner> = {
   // ---- Investors menu (headings as the CMS spells them)
   "board meeting intimations": investor("board-meeting"),
   "board meeting intimation": investor("board-meeting"),
-  "performance": investor("performance"),
+  // Financial Performance: one banner, "Financial Performance & Annual Report" set into it,
+  // for the menu group and its report pages
+  "performance": investor("financial-performance"),
+  "financial performance": investor("financial-performance"),
+  "financial reports": investor("financial-performance"),
+  "annual reports": investor("financial-performance"),
+  // the subsidiaries print their own names, so they get the picture without the set title
+  "financial statement of subsidiaries": { src: `${HERO_DIR}/inv-financial-performance-photo.jpg` },
+  "milton holdings limited": { src: `${HERO_DIR}/inv-financial-performance-photo.jpg` },
+  "balasore metals pte limited": { src: `${HERO_DIR}/inv-financial-performance-photo.jpg` },
   "stock exchange": investor("stock-exchange"),
   "corporate governance": investor("corporate-governance"),
   "shareholders information": investor("shareholders-information"),
