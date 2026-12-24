@@ -9,12 +9,19 @@ import { decodeEntities } from "./html";
  */
 export interface TechMilestone { year: string; title: string; text: string }
 
+export interface TechStat { value: string; unit: string; label: string }
+
 export interface TechCapability {
   title: string;
+  /** the card's paragraphs */
   paragraphs: string[];
+  /** its bullet points, each split into a short lead ("Metal recovery plant") and the rest */
+  points: { lead: string | null; text: string }[];
   tags: string[];
-  /** a figure such as "20 MT/Hr Beneficiation Throughput" */
-  stat: { value: string; unit: string; label: string } | null;
+  /** the first figure, such as "20 MT/Hr Beneficiation Throughput" */
+  stat: TechStat | null;
+  /** every figure in the card */
+  stats: TechStat[];
   image: string | null;
 }
 
@@ -29,8 +36,10 @@ export interface TechnologyPage {
   closing: string[];
 }
 
-/** A photograph for each capability, matched by its title (public/images/technology). */
+/** A photograph for each capability, matched by its title (public/images/technology, or a full path). */
 const PICTURES: [RegExp, string][] = [
+  [/electri|\bmine\b|mining fleet/i, "/images/hero/mining.jpg"],          // the electric excavator at the mine
+  [/automated plants|\bplants\b/i, "/images/hero/ai-plant.jpg"],
   [/process technology|world.class/i, "process-technology"],
   [/automat|control/i, "automated-control"],
   [/monitor/i, "global-monitoring"],
@@ -41,8 +50,12 @@ const PICTURES: [RegExp, string][] = [
 
 const EMOJI = /[\p{Extended_Pictographic}️‍]/gu;
 
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
 const text = (html: string) =>
-  decodeEntities(html.replace(/<[^>]+>/g, " ")).replace(EMOJI, "").replace(/\s+/g, " ").trim();
+  decodeEntities(html
+    // CO<sub>2</sub> → CO₂, so a formula is not broken up by the spaces put in for tags
+    .replace(/<sub[^>]*>\s*(\d+)\s*<\/sub>/gi, (_, d: string) => [...d].map((c) => SUB[+c]).join(""))
+    .replace(/<[^>]+>/g, " ")).replace(EMOJI, "").replace(/\s+/g, " ").trim();
 
 const all = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => text(m[1])).filter(Boolean);
 
@@ -69,21 +82,31 @@ export function parseTechnology(html: string | null | undefined): TechnologyPage
     const cut = rest.search(/linear-gradient/i);
     const body = cut >= 0 ? rest.slice(0, cut) : rest;
     const paragraphs = all(body, /<p\b[^>]*>([\s\S]*?)<\/p>/gi);
+    // bullet points: "Metal recovery plant. Fully automated, ..." → a short lead and the rest
+    const points = all(body, /<li\b[^>]*>([\s\S]*?)<\/li>/gi).map((t) => {
+      const m = t.match(/^([^.]{3,70})\.\s+(.+)$/);
+      return m ? { lead: m[1], text: m[2] } : { lead: null, text: t };
+    });
     if (!title) continue;
 
     const mark = text(before);
-    if (/^(\d{4}|now|today)$/i.test(mark)) {
-      milestones.push({ year: mark.toUpperCase() === "NOW" ? "Now" : mark, title, text: paragraphs.join(" ") });
+    // a year in the circle, or a short label ("SAP", "LIVE", "AI") while still in the timeline;
+    // capability cards carry an emoji there, which text() strips to nothing
+    if (/^(\d{4}|now|today)$/i.test(mark) || (mark.length > 0 && mark.length <= 6 && !capabilities.length)) {
+      milestones.push({ year: mark.toUpperCase() === "NOW" ? "Now" : mark, title, text: [...paragraphs, ...points.map((p) => p.text)].join(" ") });
     } else {
-      const stat = body.match(/>\s*([\d][\d.,]*)\s*<span[^>]*>([\s\S]*?)<\/span>\s*<\/div>\s*<div[^>]*>([\s\S]*?)<\/div>/i);
+      const stats = [...body.matchAll(/>\s*([\d][\d.,]*)\s*<span[^>]*>([\s\S]*?)<\/span>\s*<\/div>\s*<div[^>]*>([\s\S]*?)<\/div>/gi)]
+        .map((m) => ({ value: text(m[1]), unit: text(m[2]), label: text(m[3]) }));
       const picture = PICTURES.find(([re, name]) => !used.has(name) && re.test(title))?.[1] ?? null;
       if (picture) used.add(picture);
       capabilities.push({
         title,
         paragraphs,
+        points,
         tags: all(body, /<span\b[^>]*border-radius:\s*20px[^>]*>([\s\S]*?)<\/span>/gi),
-        stat: stat ? { value: text(stat[1]), unit: text(stat[2]), label: text(stat[3]) } : null,
-        image: picture ? `/images/technology/${picture}.jpg` : null,
+        stat: stats[0] ?? null,
+        stats,
+        image: picture ? (picture.startsWith("/") ? picture : `/images/technology/${picture}.jpg`) : null,
       });
     }
     if (i === segs.length - 1 && cut >= 0) {
