@@ -253,7 +253,7 @@ export function LogoMarquee({ logos, speed = 45, reverse = false }: { logos: { s
           <span key={i} aria-hidden={i >= logos.length}
                 className="group flex h-16 w-36 shrink-0 items-center justify-center rounded-xl bg-white px-3 ring-1 ring-ink-100 transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
             <img src={l.src} alt={i < logos.length ? l.alt : ""} loading="lazy"
-                 className="max-h-11 max-w-full object-contain grayscale transition duration-300 group-hover:grayscale-0" />
+                 className="max-h-11 max-w-full object-contain transition duration-300 group-hover:scale-105" />
           </span>
         ))}
       </div>

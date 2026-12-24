@@ -64,7 +64,7 @@ export default function CustomersShowcase({ data }: { data: CustomersPage }) {
               <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-logo-blue transition-transform duration-500 group-hover:scale-x-100" />
               <span className="flex h-24 items-center justify-center">
                 <img src={src(c.logo)} alt={c.name} loading="lazy"
-                     className="max-h-16 max-w-[80%] object-contain opacity-80 grayscale transition duration-500 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0" />
+                     className="max-h-16 max-w-[80%] object-contain transition duration-500 group-hover:scale-105" />
               </span>
               <span className="mt-4 text-sm font-semibold leading-snug text-ink-900">{c.name}</span>
               {c.country && <span className="mt-1 text-xs text-ink-500">{c.country}</span>}
