@@ -28,9 +28,21 @@ if [ -f "$HOST_CONF" ] && ! cmp -s deploy/nginx/balasorealloys.com.host.conf "$H
   echo "      sudo cp deploy/nginx/balasorealloys.com.host.conf $HOST_CONF && sudo nginx -t && sudo systemctl reload nginx"
 fi
 
+# Warm the pre-rendered pages. If the backend was down while they were built, the first
+# request serves that copy and refreshes it in the background; take that request here,
+# not a visitor. (Each page is fetched twice: the second gets the refreshed copy.)
+echo "==> warm the pages"
+sleep 5
+for path in / /enquiry /enquiry-feedback /customer-connect /customer-feedback /product-enquiry /career-apply \
+            /shareholder /shareholder-due /disclaimer /privacy-policy /site-map /vendor-registration \
+            /vendor-offer-consumables /vendor-offer-raw-materials /sitemap.xml; do
+  for _ in 1 2; do curl -sk -o /dev/null https://127.0.0.1$path -H 'Host: www.balasorealloys.com' || true; done
+done
+
 echo
 echo "==> check"
 docker compose ps
 printf 'home      '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/ -H 'Host: www.balasorealloys.com' || true
+printf 'menu      '; curl -sk https://127.0.0.1/ -H 'Host: www.balasorealloys.com' | grep -q 'About Us' && echo ok || echo 'MISSING - reload the page once a minute has passed'
 printf 'api/site  '; curl -sk -o /dev/null -w '%{http_code}\n' https://127.0.0.1/api/site -H 'Host: www.balasorealloys.com' || true
 echo "(both should be 200)"

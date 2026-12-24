@@ -116,6 +116,11 @@ services:
   frontend:
     build:
       context: ./frontend
+      # Build on the host network, so next build reaches the running backend on 127.0.0.1:8107.
+      # Pages it pre-renders (the home page among them) carry the menu from the API; from the
+      # default build network that address is unreachable, the menu comes back empty, and the
+      # first visitors after a deploy saw a page with no menu until it refreshed.
+      network: host
       args:
         # Compiled into the image by next build — see the long note in frontend/Dockerfile.
         # Changing any of these needs `docker compose up -d --build frontend`.
